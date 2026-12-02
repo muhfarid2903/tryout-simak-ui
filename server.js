@@ -5,12 +5,15 @@ import bcrypt from "bcryptjs";
 import pg from "pg";
 import { fileURLToPath } from "url";
 import path from "path";
+import crypto from "crypto";
+import { startTelegramBot, telegramBotUsername, telegramNotify, TELEGRAM_LINK_TTL_MS } from "./bot/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-ganti-di-produksi";
 const DATABASE_URL = process.env.DATABASE_URL;
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+const TELEGRAM_BOT_TOKEN = (process.env.TELEGRAM_BOT_TOKEN || "").trim();
 
 if (!process.env.JWT_SECRET) console.warn("⚠️  JWT_SECRET belum di-set — set di environment untuk produksi.");
 if (!DATABASE_URL) console.warn("⚠️  DATABASE_URL belum di-set — fitur akun/sync akan gagal sampai DB tersedia.");
@@ -40,6 +43,22 @@ const SCHEMA_SQL = `
     id INTEGER PRIMARY KEY DEFAULT 1,
     data JSONB,
     updated_at BIGINT NOT NULL DEFAULT 0
+  );
+  -- bot Telegram: satu akun <-> satu chat, plus sesi latihan berjalan & jam pengingat harian
+  CREATE TABLE IF NOT EXISTS telegram_accounts (
+    chat_id BIGINT PRIMARY KEY,
+    user_id INTEGER UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    tg_username TEXT,
+    remind_hour INTEGER,
+    last_remind_day TEXT,
+    session JSONB,
+    linked_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  );
+  -- kode sekali pakai (berlaku 15 menit) untuk menautkan akun web ke Telegram
+  CREATE TABLE IF NOT EXISTS telegram_link_codes (
+    code TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    expires_at BIGINT NOT NULL
   );
 `;
 async function initDb(retries = 15) {
@@ -220,10 +239,56 @@ app.get("/api/admin/results", requireDb, auth, adminOnly, async (_req, res) => {
   } catch (e) { console.error(e); res.status(500).json({ error: "Gagal memuat hasil ujian" }); }
 });
 
+// ---------- API: bot Telegram (penautan akun) ----------
+app.get("/api/telegram/status", requireDb, auth, async (req, res) => {
+  try {
+    const botUsername = telegramBotUsername();
+    if (!botUsername) return res.json({ enabled: false });
+    const { rows } = await pool.query("SELECT tg_username FROM telegram_accounts WHERE user_id=$1", [req.user.uid]);
+    res.json({ enabled: true, botUsername, linked: !!rows[0], tgUsername: (rows[0] && rows[0].tg_username) || null });
+  } catch (e) { console.error(e); res.status(500).json({ error: "Gagal memuat status Telegram" }); }
+});
+
+// Buat tautan sekali pakai t.me/<bot>?start=<kode>; bot menautkan chat ke akun ini saat dibuka.
+app.post("/api/telegram/link", requireDb, auth, async (req, res) => {
+  try {
+    const botUsername = telegramBotUsername();
+    if (!botUsername) return res.status(503).json({ error: "Bot Telegram belum aktif di server" });
+    const code = crypto.randomBytes(16).toString("base64url");
+    const expiresAt = Date.now() + TELEGRAM_LINK_TTL_MS;
+    await pool.query("DELETE FROM telegram_link_codes WHERE user_id=$1 OR expires_at<$2", [req.user.uid, Date.now()]);
+    await pool.query("INSERT INTO telegram_link_codes (code, user_id, expires_at) VALUES ($1,$2,$3)", [code, req.user.uid, expiresAt]);
+    res.json({ url: `https://t.me/${botUsername}?start=${code}`, code, botUsername, expiresAt });
+  } catch (e) { console.error(e); res.status(500).json({ error: "Gagal membuat tautan Telegram" }); }
+});
+
+app.delete("/api/telegram/link", requireDb, auth, async (req, res) => {
+  try {
+    const { rows } = await pool.query("DELETE FROM telegram_accounts WHERE user_id=$1 RETURNING chat_id", [req.user.uid]);
+    if (rows[0]) telegramNotify(Number(rows[0].chat_id), "🔌 Akun Tryout Superr diputus dari Telegram lewat web.");
+    res.json({ ok: true });
+  } catch (e) { console.error(e); res.status(500).json({ error: "Gagal memutus Telegram" }); }
+});
+
 // ---------- Static frontend ----------
 app.use(express.static(path.join(__dirname, "public"), { extensions: ["html"] }));
 app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
 initDb()
   .catch((e) => console.error("Gagal init DB:", e.message))
-  .finally(() => app.listen(PORT, () => console.log(`🚀 Server jalan di port ${PORT}`)));
+  .finally(() => {
+    app.listen(PORT, () => console.log(`🚀 Server jalan di port ${PORT}`));
+    if (!TELEGRAM_BOT_TOKEN) return;
+    if (!pool) { console.warn("⚠️  TELEGRAM_BOT_TOKEN di-set tapi DATABASE_URL belum — bot Telegram tidak dijalankan."); return; }
+    const remindHour = parseInt(process.env.BOT_REMIND_HOUR, 10);
+    startTelegramBot({
+      pool,
+      token: TELEGRAM_BOT_TOKEN,
+      tz: process.env.BOT_TZ || "Asia/Jakarta",
+      webUrl: process.env.PUBLIC_URL || "",
+      apiBase: process.env.TELEGRAM_API_BASE || undefined,
+      defaultRemindHour: remindHour >= 0 && remindHour <= 23 ? remindHour : 19,
+    })
+      .then((b) => console.log(`🤖 Bot Telegram aktif: @${b.me.username}`))
+      .catch((e) => console.error("❌ Gagal menyalakan bot Telegram:", e.message));
+  });

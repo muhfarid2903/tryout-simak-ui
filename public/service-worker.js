@@ -1,6 +1,6 @@
 /* Service worker Tryout SIMAK UI — cache app-shell agar bisa dibuka offline.
    Naikkan CACHE_VERSION tiap kali aset inti berubah agar klien mengambil versi baru. */
-const CACHE_VERSION = "tryout-simak-v2";
+const CACHE_VERSION = "tryout-simak-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",

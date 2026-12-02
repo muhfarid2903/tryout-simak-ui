@@ -34,6 +34,22 @@ Buka file **`index.html`** dengan klik dua kali (atau klik kanan → Open With �
 - **Rekor & Pencapaian** — setiap tryout dicatat: skor tertinggi (record high) per paket muncul di kartu Beranda dan di menu **Pencapaian**, lengkap dengan notifikasi *Rekor Baru!* saat skor terlampaui. Kumpulkan juga **badge achievement** (mis. *Langkah Pertama*, *Tanpa Cela*, *Juara ≥80%*, *Maraton 10 tryout*) yang terbuka otomatis sesuai capaianmu. Rekor bisa dihapus per paket, atau direset seluruhnya, di menu Pencapaian.
 - **Export / Import** — backup atau pindahkan data lewat file JSON (di menu Input Soal). Rekor & pencapaian ikut tersimpan dalam file export.
 
+## Bot Telegram (baru)
+Versi Telegram untuk belajar di sela kesibukan. **Progresnya menyatu dengan web**: bot membaca & menulis baris progres yang sama, jadi jadwal review, streak, target harian, kalibrasi, dan bookmark selalu sama di kedua tempat.
+
+- **Latihan di chat** — semua mode latihan web: *Review hari ini*, *Review 5 menit* (7 soal prioritas), *Campur cerdas*, *Soal yang salah*, *Soal baru*, *Soal ditandai*, *Yakin tapi salah*, *Soal bandel*, *Latih kelemahanku*, dan *per mata uji*. Jawab dengan tombol atau ketik hurufnya.
+- **Mode keyakinan** (💪 Yakin / 🤔 Ragu / 🎲 Tebak) sebelum kunci dibuka, lalu umpan balik lengkap: kenapa pilihanmu keliru, kenapa kunci benar, pembahasan, langkah penyelesaian, jebakan langganan, dan cepat-vs-ceroboh.
+- **Statistik**: streak, target harian, akurasi, penguasaan per mata uji, jadwal review 7 hari, dan kalibrasi.
+- **Pengingat harian** pada jam pilihanmu, hanya bila ada review jatuh tempo atau target hari ini belum tercapai.
+- Rumus `$...$` tampil sebagai teks Unicode (mis. `3/4`, `x²`, `√(x+1)`); gambar soal dikirim sebagai foto; bacaan panjang dipecah otomatis.
+- **Tetap di web:** simulasi tryout berwaktu, materi, input soal & panel admin.
+
+**Menghubungkan:** di web buka **Akun → Hubungkan Telegram**, lalu tekan tombolnya. Telegram terbuka dan chat langsung tertaut ke akunmu (kode sekali pakai, berlaku 15 menit). Bisa diputus dari web atau lewat `/pengaturan` di bot.
+
+**Perintah bot:** `/menu`, `/review`, `/kilat`, `/latihan`, `/statistik`, `/ruangan`, `/pengaturan`, `/akhiri`, `/bantuan`.
+
+**Menyalakan bot (server):** buat bot di [@BotFather](https://t.me/BotFather) (`/newbot`), lalu set env `TELEGRAM_BOT_TOKEN`. Bot berjalan di proses server yang sama (long polling, tanpa webhook/domain tambahan) dan butuh `DATABASE_URL`. Opsional: `PUBLIC_URL` (alamat web untuk tombol "Buka web" & gambar relatif), `BOT_TZ` (default `Asia/Jakarta`, menentukan "hari ini" untuk review & streak), dan `BOT_REMIND_HOUR` (jam pengingat awal, default `19`). Jalankan **satu instance saja** per token. Kode bot ada di folder `bot/`.
+
 ## Mata uji standar SIMAK UI Pascasarjana
 Form input menyarankan tiga mata uji: **Kemampuan Verbal**, **Kemampuan Kuantitatif**, dan **Bahasa Inggris** (bisa ditambah/diganti sesuai kebutuhan).
 
