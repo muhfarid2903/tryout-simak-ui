@@ -4223,6 +4223,7 @@ function renderAccount() {
       ]));
     }
     root.appendChild(panel);
+    root.appendChild(telegramCard());
     return;
   }
 
@@ -4288,6 +4289,56 @@ function renderAccount() {
     el("div", { class: "auth-decor", "aria-hidden": "true" }),
     card,
   ]));
+}
+
+/* ---------- Bot Telegram: hubungkan akun ini ke chat Telegram ----------
+   Kartu hanya tampil bila server menjalankan bot (TELEGRAM_BOT_TOKEN di-set).
+   Tautan berisi kode sekali pakai (15 menit); bot menautkan chat saat tautan dibuka. */
+function telegramCard() {
+  const card = el("div", { class: "card", style: "max-width:520px;margin-top:16px;display:none" });
+  async function load() {
+    try { paint(await api("/telegram/status", { token: authToken() })); } catch (e) { paint(null); }
+  }
+  function paint(st) {
+    card.innerHTML = "";
+    if (!st || !st.enabled) { card.style.display = "none"; return; }
+    card.style.display = "";
+    card.appendChild(el("h3", { style: "margin:0 0 4px" }, "🤖 Bot Telegram"));
+    if (st.linked) {
+      card.appendChild(el("div", { class: "q-meta", style: "margin-bottom:12px" },
+        `Terhubung${st.tgUsername ? " sebagai @" + st.tgUsername : ""} ✓ — latihan, review jatuh tempo, & pengingat harian di Telegram menyatu dengan progresmu di sini.`));
+      card.appendChild(el("div", { class: "btn-row" }, [
+        el("a", { class: "btn primary", href: "https://t.me/" + st.botUsername, target: "_blank", rel: "noopener" }, "Buka @" + st.botUsername),
+        el("button", { class: "btn danger", onclick: () => confirmModal("Putuskan Telegram?",
+          "Bot berhenti mengakses progresmu & mengirim pengingat sampai dihubungkan lagi. Progres tetap aman.",
+          async () => {
+            try { await api("/telegram/link", { method: "DELETE", token: authToken() }); toast("Telegram diputus"); load(); }
+            catch (e) { toast(e.message); }
+          }, "Ya, putuskan") }, "Putuskan"),
+      ]));
+      return;
+    }
+    card.appendChild(el("div", { class: "q-meta", style: "margin-bottom:12px" },
+      "Latihan soal, review jatuh tempo, statistik, & pengingat harian langsung dari Telegram — progresnya menyatu dengan akun ini."));
+    const row = el("div", { class: "btn-row" });
+    const hint = el("div", { class: "q-meta", style: "margin-top:10px" });
+    const makeLink = async () => {
+      try {
+        const out = await api("/telegram/link", { method: "POST", token: authToken() });
+        // Tautan ditampilkan sebagai tombol (bukan window.open) agar tak diblokir popup blocker.
+        row.replaceChildren(
+          el("a", { class: "btn primary", href: out.url, target: "_blank", rel: "noopener" }, "📲 Buka Telegram & hubungkan"),
+          el("button", { class: "btn", onclick: load }, "Sudah, cek status"));
+        hint.replaceChildren("Telegram tidak terbuka? Kirim ", el("code", {}, "/start " + out.code),
+          ` ke @${out.botUsername}. Berlaku 15 menit.`);
+      } catch (e) { toast(e.message); }
+    };
+    row.appendChild(el("button", { class: "btn primary", onclick: makeLink }, "Hubungkan Telegram"));
+    card.appendChild(row);
+    card.appendChild(hint);
+  }
+  load();
+  return card;
 }
 
 /* ---------- Admin: kelola user ---------- */
@@ -4507,6 +4558,23 @@ function toggleTheme() {
   // Tombol Esc menutup drawer.
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 })();
+
+/* ---------- Tarik progres saat tab kembali aktif ----------
+   Progres bisa berubah di tempat lain selagi tab ini terbuka (bot Telegram, perangkat lain).
+   Tarik versi server bila lebih baru agar salinan lama di tab ini tidak menimpanya. */
+let lastVisiblePull = 0;
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState !== "visible" || !isLoggedIn() || examState) return;
+  if (Date.now() - lastVisiblePull < 15000) return;
+  lastVisiblePull = Date.now();
+  try {
+    const p = await api("/progress", { token: authToken() });
+    if (!p.data || typeof p.data !== "object" || (p.updatedAt || 0) <= (store._updatedAt || 0)) return;
+    applyProgress(p.data, p.updatedAt);
+    // Render ulang hanya di halaman baca-saja; jangan ganggu sesi latihan / form yang sedang diisi.
+    if (!practiceState && ["home", "stats", "practice", "achievements"].includes(currentView)) go(currentView);
+  } catch (e) { /* diam: dicoba lagi saat tab aktif berikutnya */ }
+});
 
 /* ---------- boot ---------- */
 updateAccountNav();

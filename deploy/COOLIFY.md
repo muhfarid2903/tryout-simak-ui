@@ -43,6 +43,18 @@ ssh root@82.197.71.187 'docker rm -f tryout-simak-ui'
 Aktifkan **Auto Deploy** (webhook) di Coolify → tiap `git push` ke `main`
 otomatis ter-deploy. Untuk update kode: edit lokal → `git push`.
 
+## 5) (Opsional) Bot Telegram
+1. Di Telegram, chat **@BotFather** → `/newbot` → beri nama & username (harus berakhiran `bot`) → salin **token**.
+2. Di Coolify, tab **Environment** aplikasi, tambahkan:
+   - `TELEGRAM_BOT_TOKEN` = token dari BotFather
+   - `PUBLIC_URL` = `https://tryout.balanglompo.com` (untuk tombol "Buka web")
+3. **Redeploy**. Log harus menampilkan `🤖 Bot Telegram aktif: @namabot`.
+4. Di web: **Akun → Hubungkan Telegram**.
+
+> Bot memakai *long polling* dari dalam container yang sama, jadi tidak perlu domain,
+> port, atau webhook tambahan. Jangan menjalankan token yang sama di dua tempat sekaligus
+> (mis. lokal + server): Telegram hanya melayani satu poller, dan log akan memperingatkan (409).
+
 ---
 
 ### Variabel lingkungan yang dibaca server
@@ -52,6 +64,10 @@ otomatis ter-deploy. Untuk update kode: edit lokal → `git push`.
 | `JWT_SECRET` | ya (produksi) | Kunci tanda tangan token. |
 | `PORT` | tidak | Default `3000`. |
 | `PGSSL` | tidak | Set `true` jika DB butuh SSL (umumnya tidak untuk DB internal Coolify). |
+| `TELEGRAM_BOT_TOKEN` | tidak | Token dari @BotFather. Bila di-set (dan `DATABASE_URL` ada), bot Telegram ikut berjalan. |
+| `PUBLIC_URL` | tidak | Alamat publik web (https) untuk tombol "Buka web" di bot & gambar soal berpath relatif. |
+| `BOT_TZ` | tidak | Zona waktu penentu "hari ini" (review, streak, pengingat). Default `Asia/Jakarta`. |
+| `BOT_REMIND_HOUR` | tidak | Jam pengingat harian awal (0–23) untuk akun yang baru terhubung. Default `19`. |
 
 ### Catatan data & keamanan
 - **Wajib login**: konten (paket & soal) dikelola admin secara terpusat; progres tiap

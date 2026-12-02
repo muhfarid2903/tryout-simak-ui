@@ -1,0 +1,369 @@
+// Logika belajar untuk bot Telegram — port murni (tanpa DOM / global `store`) dari public/app.js.
+// PENTING: fungsi di sini sengaja sejalan dengan fungsi bernama sama di public/app.js
+// (scheduleSrs, migrateSrs, recordQStat, srsPriority, dueQuestionIds, weakQuestionIds,
+// leechQuestionIds, hcMissQuestionIds, interleaveBySubject, computeStreak, subjectMastery,
+// subjectTimeRef, errorKind, speedHint, startPractice). Bila salah satunya diubah di web,
+// ubah juga di sini — progres disimpan di baris user_data yang sama, jadi jadwal review
+// harus dihitung dengan cara yang identik di kedua sisi.
+
+export const OPT_KEYS = ["A", "B", "C", "D", "E"];
+export const PROGRAMS = ["SIMAK UI", "SIMAK UI Pascasarjana", "TOEFL", "SBMPTN", "UKMPPD (Dokter)", "Latihan IQ"];
+export const PROGRAM_OTHER = "Lainnya";
+export const ROOM_ICONS = {
+  "SIMAK UI": "🏛️", "SIMAK UI Pascasarjana": "🎓", "TOEFL": "🌐", "SBMPTN": "📚",
+  "UKMPPD (Dokter)": "🩺", "Latihan IQ": "🧠", [PROGRAM_OTHER]: "📦",
+};
+export const DIFFICULTY = { 1: { label: "Mudah", icon: "🟢" }, 2: { label: "Sedang", icon: "🟡" }, 3: { label: "Sulit", icon: "🔴" } };
+export const CONF_META = { sure: { label: "Yakin", icon: "💪" }, unsure: { label: "Ragu", icon: "🤔" }, guess: { label: "Tebak", icon: "🎲" } };
+export const SRS_DAY = 86400000;
+export function programOf(p) { return (p && p.program) ? p.program : PROGRAM_OTHER; }
+
+export function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+/* ---------- Waktu di zona pengguna ----------
+   Web memakai jam lokal browser (dayKey, endOfToday). Server bisa berada di zona lain,
+   jadi bot menghitung "hari ini" pada zona BOT_TZ (default Asia/Jakarta) lewat Intl —
+   tetap jalan di image Alpine tanpa tzdata karena ICU sudah dibundel di Node. */
+export function makeClock(tz = "Asia/Jakarta") {
+  const dtf = new Intl.DateTimeFormat("en-US", {
+    timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric",
+    hour: "numeric", minute: "numeric", second: "numeric",
+  });
+  const offset = (ts) => {
+    const p = {};
+    dtf.formatToParts(new Date(ts)).forEach(x => { p[x.type] = x.value; });
+    const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
+    return asUtc - Math.floor(ts / 1000) * 1000;
+  };
+  const local = (ts) => new Date(ts + offset(ts));
+  return {
+    tz,
+    // Format kunci hari SAMA dengan app.js: `${tahun}-${bulan 0-11}-${tanggal}`.
+    dayKey(ts) { const d = local(ts); return `${d.getUTCFullYear()}-${d.getUTCMonth()}-${d.getUTCDate()}`; },
+    endOfToday(ts = Date.now()) {
+      // Jam dinding 23:59:59.999 hari ini → instan; offset dihitung ulang di titik akhir hari
+      // agar tetap tepat pada hari pergantian DST (bila BOT_TZ memakai DST).
+      const wall = Math.floor((ts + offset(ts)) / SRS_DAY) * SRS_DAY + SRS_DAY - 1;
+      return wall - offset(wall - offset(ts));
+    },
+    hour(ts = Date.now()) { return local(ts).getUTCHours(); },
+    weekday(ts = Date.now()) { return local(ts).getUTCDay(); }, // 0 = Minggu
+  };
+}
+
+/* ---------- Normalisasi data (setara normalizeStore di app.js) ---------- */
+export function normalizeContent(data) {
+  const c = data && typeof data === "object" ? data : {};
+  c.packages = Array.isArray(c.packages) ? c.packages : [];
+  c.questions = Array.isArray(c.questions) ? c.questions : [];
+  c.questions.forEach(q => {
+    if (!Array.isArray(q.options)) q.options = [];
+    if (q.subtopic == null) q.subtopic = "";
+    if (q.difficulty !== 1 && q.difficulty !== 2 && q.difficulty !== 3) q.difficulty = null;
+    if (typeof q.answer === "string") {
+      const k = OPT_KEYS.indexOf(q.answer.trim().toUpperCase());
+      q.answer = k >= 0 ? k : parseInt(q.answer, 10);
+    }
+    if (!Number.isInteger(q.answer)) q.answer = 0;
+  });
+  return c;
+}
+
+export function normalizeProgress(data) {
+  const p = data && typeof data === "object" ? data : {};
+  for (const k of ["records", "achievements", "qstats", "bookmarks", "daily", "dailyMs", "qnotes", "reports"])
+    if (!p[k] || typeof p[k] !== "object") p[k] = {};
+  if (!Array.isArray(p.practiceLog)) p.practiceLog = [];
+  p.settings = p.settings && typeof p.settings === "object" ? p.settings : {};
+  const s = p.settings;
+  if (s.calibrate == null) s.calibrate = true;
+  if (s.dailyGoal == null) s.dailyGoal = 20;
+  if (s.dailyGoalType == null) s.dailyGoalType = "count";
+  if (s.dailyGoalMin == null) s.dailyGoalMin = 15;
+  if (s.activeProgram == null) s.activeProgram = "";
+  if (!p.calib || typeof p.calib !== "object") p.calib = {};
+  for (const k of ["sure", "unsure", "guess"]) if (!p.calib[k]) p.calib[k] = { n: 0, correct: 0 };
+  Object.values(p.qstats).forEach(st => { if (st && typeof st === "object") migrateSrs(st); });
+  return p;
+}
+
+/* ---------- Spaced repetition (identik dengan app.js) ---------- */
+export function scheduleSrs(st, outcome, now = Date.now()) {
+  st.ease = st.ease || 2.5;
+  st.reps = st.reps || 0;
+  st.interval = st.interval || 0;
+  if (outcome === "correct") {
+    st.reps += 1;
+    if (st.reps === 1) st.interval = 1;
+    else if (st.reps === 2) st.interval = 3;
+    else st.interval = Math.max(1, Math.round(st.interval * st.ease));
+    st.ease = Math.min(2.8, st.ease + 0.1);
+    st.due = now + st.interval * SRS_DAY;
+  } else {
+    st.reps = 0;
+    st.interval = 0;
+    st.ease = Math.max(1.3, st.ease - (outcome === "wrong" ? 0.2 : 0.15));
+    st.due = now;
+  }
+}
+export function migrateSrs(st, now = Date.now()) {
+  if (st.due != null) return;
+  st.ease = 2.5; st.reps = 0; st.interval = 0;
+  if (st.lastResult === "correct" && st.correct > st.wrong) {
+    st.reps = Math.min(4, st.correct - st.wrong);
+    st.interval = st.reps >= 2 ? 3 : 1;
+    st.due = (st.lastSeen || now) + st.interval * SRS_DAY;
+  } else {
+    st.due = now;
+  }
+}
+
+/* ---------- Learner: satu pengguna pada satu ruangan ----------
+   content  = { packages, questions } (konten pusat)
+   progress = isi user_data.data (dimutasi langsung oleh recordAnswer, dll.) */
+export class Learner {
+  constructor(content, progress, clock) {
+    this.content = normalizeContent(content);
+    this.p = normalizeProgress(progress);
+    this.clock = clock;
+    this.byId = new Map(this.content.questions.map(q => [q.id, q]));
+    this._room = null;
+  }
+  get program() { return this.p.settings.activeProgram || ""; }
+  setProgram(prog) { this.p.settings.activeProgram = prog || ""; this._room = null; }
+  availablePrograms() {
+    const have = new Set(this.content.packages.map(programOf));
+    const list = PROGRAMS.filter(p => have.has(p));
+    if (have.has(PROGRAM_OTHER)) list.push(PROGRAM_OTHER);
+    return list;
+  }
+  // Soal di ruangan aktif ("" = semua ruangan), setara roomQuestions() di web.
+  roomQuestions() {
+    if (this._room) return this._room;
+    const ap = this.program;
+    const ids = new Set(this.content.packages.filter(p => !ap || programOf(p) === ap).map(p => p.id));
+    this._room = this.content.questions.filter(q => ids.has(q.packageId));
+    return this._room;
+  }
+  st(id) { return this.p.qstats[id]; }
+  isDue(id) { const st = this.st(id); return !!(st && st.due != null && st.due <= this.clock.endOfToday()); }
+
+  srsPriority(qId) {
+    const st = this.st(qId);
+    if (!st || !st.seen) return 100;
+    let p = 0;
+    if (st.lastResult === "wrong") p += 50;
+    else if (st.lastResult === "empty") p += 30;
+    p += Math.max(0, st.wrong - st.correct) * 12;
+    const days = (Date.now() - st.lastSeen) / 86400000;
+    p += Math.min(25, days * 3);
+    if (st.correct >= 2 && st.lastResult === "correct" && st.wrong === 0) p -= 30;
+    if (st.hcFlag) p += 35;
+    if (st.due != null) {
+      const overdue = (Date.now() - st.due) / SRS_DAY;
+      p += overdue >= 0 ? Math.min(40, 20 + overdue * 4) : Math.max(-40, overdue * 4);
+    }
+    return p;
+  }
+  byPriority(ids) { return ids.sort((a, b) => this.srsPriority(b) - this.srsPriority(a)); }
+
+  dueIds() { return this.byPriority(this.roomQuestions().filter(q => this.isDue(q.id)).map(q => q.id)); }
+  newIds() { return this.roomQuestions().filter(q => !(this.st(q.id) && this.st(q.id).seen)).map(q => q.id); }
+  weakIds() {
+    return this.roomQuestions().filter(q => {
+      const st = this.st(q.id);
+      if (!st || !st.seen) return false;
+      return st.lastResult === "wrong" || st.lastResult === "empty" || st.wrong > st.correct;
+    }).map(q => q.id);
+  }
+  hcMissIds() { return this.byPriority(this.roomQuestions().filter(q => { const st = this.st(q.id); return st && st.hcFlag; }).map(q => q.id)); }
+  isLeech(qId) {
+    const st = this.st(qId);
+    if (!st || st.seen < 3) return false;
+    const fails = (st.wrong || 0) + (st.empty || 0);
+    return fails >= 3 && fails > (st.correct || 0) && st.lastResult !== "correct";
+  }
+  leechIds() { return this.byPriority(this.roomQuestions().filter(q => this.isLeech(q.id)).map(q => q.id)); }
+  bookmarkIds() {
+    const room = new Set(this.roomQuestions().map(q => q.id));
+    return Object.keys(this.p.bookmarks).filter(id => room.has(id));
+  }
+  subjects() { return [...new Set(this.roomQuestions().map(q => q.subject || "Lainnya"))]; }
+
+  // Pilih & urutkan soal untuk satu sesi latihan — setara bagian awal startPractice() di web.
+  pick(mode, opts = {}) {
+    let ids;
+    if (mode === "wrong") ids = this.weakIds();
+    else if (mode === "bookmark") ids = this.bookmarkIds();
+    else if (mode === "due") ids = this.dueIds();
+    else if (mode === "new") ids = this.newIds();
+    else if (mode === "leech") ids = this.leechIds();
+    else if (mode === "hcmiss") ids = this.hcMissIds();
+    else if (mode === "micro") {
+      const set = new Set([...this.dueIds(), ...this.leechIds(), ...this.weakIds()]);
+      if (set.size < 7) for (const id of this.newIds()) { set.add(id); if (set.size >= 7) break; }
+      ids = [...set];
+    } else if (mode === "subject") ids = this.roomQuestions().filter(q => (q.subject || "Lainnya") === opts.subject).map(q => q.id);
+    else if (mode === "weakness") { const subs = new Set(this.weakestSubjects(3)); ids = this.roomQuestions().filter(q => subs.has(q.subject || "Lainnya")).map(q => q.id); }
+    else ids = this.roomQuestions().map(q => q.id); // "mix" — campur cerdas
+
+    let qs = ids.map(id => this.byId.get(id)).filter(Boolean);
+    if (mode === "subject" || mode === "new") qs = shuffle(qs);
+    else qs = interleaveBySubject(qs.slice().sort((a, b) => this.srsPriority(b.id) - this.srsPriority(a.id)));
+    return qs.slice(0, mode === "micro" ? 7 : 25).map(q => q.id);
+  }
+
+  /* ----- Mencatat jawaban (setara recordQStat + recordCalibration) ----- */
+  recordAnswer(qId, outcome, timeMs, pickedOrig, conf) {
+    const now = Date.now();
+    const st = this.p.qstats[qId] || { seen: 0, correct: 0, wrong: 0, empty: 0, lastResult: null, lastSeen: 0, timeMs: 0 };
+    st.seen++;
+    st[outcome] = (st[outcome] || 0) + 1;
+    st.lastResult = outcome;
+    st.lastSeen = now;
+    st.timeMs += timeMs || 0;
+    if (outcome === "wrong" && conf === "sure") { st.hcFlag = true; st.hcMiss = (st.hcMiss || 0) + 1; }
+    else if (outcome === "correct") { st.hcFlag = false; }
+    if (pickedOrig != null && pickedOrig >= 0) {
+      if (!Array.isArray(st.picks)) st.picks = [];
+      st.picks[pickedOrig] = (st.picks[pickedOrig] || 0) + 1;
+    }
+    scheduleSrs(st, outcome, now);
+    this.p.qstats[qId] = st;
+    const dk = this.clock.dayKey(now);
+    this.p.daily[dk] = (this.p.daily[dk] || 0) + 1;
+    this.p.dailyMs[dk] = (this.p.dailyMs[dk] || 0) + (timeMs || 0);
+  }
+  recordCalibration(conf, ok) {
+    const c = this.p.calib[conf];
+    if (!c) return;
+    c.n++; if (ok) c.correct++;
+  }
+  logPracticeSession() { // dipakai streak (finishPractice di web)
+    this.p.practiceLog.push(Date.now());
+    if (this.p.practiceLog.length > 500) this.p.practiceLog = this.p.practiceLog.slice(-500);
+  }
+  isBookmarked(qId) { return !!this.p.bookmarks[qId]; }
+  toggleBookmark(qId) {
+    if (this.p.bookmarks[qId]) delete this.p.bookmarks[qId];
+    else this.p.bookmarks[qId] = Date.now();
+    return !!this.p.bookmarks[qId];
+  }
+
+  /* ----- Statistik ----- */
+  streak() { // computeStreak di web: satu hari bolong dimaafkan
+    const days = new Set();
+    Object.values(this.p.records).forEach(r => ((r && r.history) || []).forEach(h => days.add(this.clock.dayKey(h.date))));
+    this.p.practiceLog.forEach(ts => days.add(this.clock.dayKey(ts)));
+    if (!days.size) return 0;
+    // Langkah per hari dari ~tengah hari lokal, supaya mundur 24 jam selalu jatuh di hari kalender sebelumnya.
+    let streak = 0, graceUsed = false, cur = this.clock.endOfToday() - SRS_DAY / 2;
+    if (!days.has(this.clock.dayKey(cur))) cur -= SRS_DAY;
+    while (true) {
+      if (days.has(this.clock.dayKey(cur))) { streak++; cur -= SRS_DAY; }
+      else if (!graceUsed && streak > 0) {
+        graceUsed = true; cur -= SRS_DAY;
+        if (!days.has(this.clock.dayKey(cur))) break;
+      } else break;
+    }
+    return streak;
+  }
+  dailyGoal() {
+    const s = this.p.settings, dk = this.clock.dayKey(Date.now());
+    if (s.dailyGoalType === "minutes")
+      return { type: "minutes", target: Math.max(1, s.dailyGoalMin || 15), done: Math.round((this.p.dailyMs[dk] || 0) / 60000) };
+    return { type: "count", target: Math.max(1, s.dailyGoal || 20), done: this.p.daily[dk] || 0 };
+  }
+  subjectMastery() {
+    const subjOf = new Map(this.roomQuestions().map(q => [q.id, q.subject || "Lainnya"]));
+    const qBySubj = {};
+    this.roomQuestions().forEach(q => { const s = q.subject || "Lainnya"; qBySubj[s] = (qBySubj[s] || 0) + 1; });
+    const agg = {};
+    Object.entries(this.p.qstats).forEach(([qId, st]) => {
+      const s = subjOf.get(qId); if (!s) return;
+      const a = agg[s] || (agg[s] = { subject: s, attempts: 0, correct: 0, wrong: 0, empty: 0, timeMs: 0, answered: 0 });
+      a.attempts += st.seen; a.correct += st.correct; a.wrong += st.wrong; a.empty += st.empty;
+      a.timeMs += st.timeMs; a.answered += st.correct + st.wrong;
+    });
+    return Object.values(agg).map(a => ({
+      ...a, qCount: qBySubj[a.subject] || 0,
+      accuracy: a.answered > 0 ? Math.round((a.correct / a.answered) * 100) : null,
+      avgMs: a.attempts > 0 ? a.timeMs / a.attempts : 0,
+    }));
+  }
+  weakestSubjects(limit = 3) {
+    return this.subjectMastery().filter(m => m.attempts > 0 && m.accuracy != null)
+      .sort((a, b) => a.accuracy - b.accuracy).slice(0, limit).map(m => m.subject);
+  }
+  srsForecast(days = 7) {
+    const out = [], today = this.clock.endOfToday();
+    for (let i = 0; i < days; i++) {
+      const upper = today + i * SRS_DAY, lower = i === 0 ? -Infinity : today + (i - 1) * SRS_DAY;
+      let n = 0;
+      this.roomQuestions().forEach(q => { const st = this.st(q.id); if (st && st.due != null && st.due > lower && st.due <= upper) n++; });
+      out.push(n);
+    }
+    return out;
+  }
+  coverage() { // bankCoverage di web: dicoba & dikuasai (reps ≥ 2 & terakhir benar)
+    const qs = this.roomQuestions();
+    let seen = 0, mastered = 0, correct = 0, answered = 0;
+    qs.forEach(q => {
+      const st = this.st(q.id); if (!st || !st.seen) return;
+      seen++;
+      if ((st.reps || 0) >= 2 && st.lastResult === "correct") mastered++;
+      correct += st.correct; answered += st.correct + st.wrong;
+    });
+    return { total: qs.length, seen, mastered, answered, accuracy: answered ? Math.round((correct / answered) * 100) : null };
+  }
+
+  /* ----- Umpan balik per soal (errorKind, speedHint, recurringTrap) ----- */
+  subjectTimeRef(subject) {
+    const times = [];
+    this.roomQuestions().forEach(q => {
+      if ((q.subject || "Lainnya") !== subject) return;
+      const st = this.st(q.id);
+      if (st && st.seen) times.push(st.timeMs / st.seen);
+    });
+    if (times.length < 3) return 0;
+    times.sort((a, b) => a - b);
+    return times[Math.floor(times.length / 2)];
+  }
+  errorKind(q, timeMs) {
+    const med = this.subjectTimeRef(q.subject || "Lainnya");
+    if (!med || !timeMs) return null;
+    if (timeMs <= med * 0.7)
+      return { icon: "⚡", label: "Cepat tapi salah — kemungkinan ceroboh", tip: "Baca soal & semua pilihan sampai tuntas sebelum mengunci jawaban." };
+    return { icon: "🐢", label: "Lambat & salah — konsepnya belum kuat", tip: "Buka materi mata uji ini, lalu ulangi soal serupa." };
+  }
+  speedRatio(q, timeMs) {
+    const med = this.subjectTimeRef(q.subject || "Lainnya");
+    if (!med || !timeMs) return null;
+    return { med, ratio: timeMs / med };
+  }
+  recurringTrap(q) {
+    const st = this.st(q.id);
+    if (!st || !Array.isArray(st.picks)) return null;
+    let idx = -1, n = 0;
+    st.picks.forEach((c, k) => { if (k !== q.answer && (c || 0) > n) { n = c || 0; idx = k; } });
+    return idx < 0 || n < 2 ? null : { idx, n };
+  }
+}
+
+// Selang-seling antar mata uji (round-robin), urutan di dalam tiap mata uji tetap.
+export function interleaveBySubject(qs) {
+  const groups = new Map();
+  qs.forEach(q => { const s = q.subject || "Lainnya"; if (!groups.has(s)) groups.set(s, []); groups.get(s).push(q); });
+  if (groups.size <= 1) return qs;
+  const buckets = [...groups.values()];
+  const out = [];
+  for (let any = true; any;) {
+    any = false;
+    for (const b of buckets) if (b.length) { out.push(b.shift()); any = true; }
+  }
+  return out;
+}
