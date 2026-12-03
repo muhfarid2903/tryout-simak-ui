@@ -5,7 +5,9 @@ siap **Input Soal → ⬆ Import**. Program/ruangan: **TOEFL Bappenas**.
 
 > Format: Listening 50 soal/35 menit, Structure & Written Expression 40 soal/25 menit,
 > Reading 50 soal/55 menit, **4 pilihan (A–D)**, skala 310–677.
-> Listening butuh audio. Prompt ini hanya membuat **Structure & Written Expression** dan **Reading**.
+> Listening butuh file audio yang dibuat di luar LLM (rekaman sendiri atau TTS dua suara, MP3/M4A/Opus
+> 48–64 kbps, disimpan di `public/audio/` atau URL https). Prompt ini membuat naskah + soalnya; lihat
+> bagian **Listening** di bawah. Jangan memakai audio dari buku latihan berhak cipta.
 
 === MULAI PROMPT ===
 
@@ -55,6 +57,13 @@ academic register, and difficulty.
   "in line 8" questions stay correct. Each question sets `"passageId": "<id>"` and its
   `text` contains only the question. Cover main idea, detail, inference, vocabulary in
   context, reference, NOT/EXCEPT. Aim for 8–10 questions per passage.
+
+- **Listening (if requested):** `subject` = `"Listening Comprehension"`. Short conversations (Part A):
+  put `"audio": { "src": "audio/<file>.mp3", "durationSec": <n>, "transcript": "Man: ...\nWoman: ...\nNarrator: <question>" }`
+  on the item. Longer talks/lectures (Part B/C): put the audio once in `packages[0].passages` as
+  `{ "id": "l1", "title": "...", "audio": { "src": ..., "transcript": ... } }` and give each question `"passageId": "l1"`.
+  Wrap the sentence that proves the key in `[[...]]` inside `transcript` (the app highlights it after answering).
+  `text` is only the printed question. In exam mode the audio plays once; give 4 options as usual.
 
 ### Quality rules (mandatory)
 1. Exactly one defensible key. No two equivalent options.

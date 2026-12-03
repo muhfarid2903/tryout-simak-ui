@@ -1,6 +1,9 @@
 /* Service worker Tryout SIMAK UI — cache app-shell agar bisa dibuka offline.
    Naikkan CACHE_VERSION tiap kali aset inti berubah agar klien mengambil versi baru. */
-const CACHE_VERSION = "tryout-simak-v4";
+const CACHE_VERSION = "tryout-simak-v5";
+// Audio Listening disimpan terpisah (bertahan antar-versi), dibatasi jumlah filenya.
+const AUDIO_CACHE = "tryout-audio-v1";
+const AUDIO_MAX_ENTRIES = 80;
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -20,7 +23,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_VERSION && k !== AUDIO_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -36,6 +39,26 @@ self.addEventListener("fetch", (event) => {
   if (req.mode === "navigate") {
     event.respondWith(
       fetch(req).catch(() => caches.match("./index.html").then((r) => r || caches.match("./")))
+    );
+    return;
+  }
+
+  // Audio Listening: cache-first saat pertama diputar; buang yang tertua bila melebihi batas.
+  // Permintaan Range (seek) tak bisa disajikan dari cache.put → biarkan ke jaringan.
+  if (/\.(?:mp3|m4a|aac|ogg|opus|wav)$/i.test(url.pathname)) {
+    if (req.headers.has("range")) return;
+    event.respondWith(
+      caches.open(AUDIO_CACHE).then(async (cache) => {
+        const hit = await cache.match(req);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res && res.ok && res.status === 200) {
+          await cache.put(req, res.clone());
+          const keys = await cache.keys();
+          for (let i = 0; i < keys.length - AUDIO_MAX_ENTRIES; i++) await cache.delete(keys[i]);
+        }
+        return res;
+      })
     );
     return;
   }

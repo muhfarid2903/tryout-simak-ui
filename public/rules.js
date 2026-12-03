@@ -167,6 +167,8 @@
         issues.push(`opsi ${OPT_KEYS[i]} dan ${OPT_KEYS[j]} bernilai sama (${+nums[i].toFixed(6)})`);
     if (/\bJawaban(?:nya)?\s*:\s*\(?[A-E]\)?\.?(?=\s|$)/.test(String(q.pembahasan || "")))
       issues.push("pembahasan menyebut huruf kunci (\"Jawaban: X\") — huruf berubah saat opsi diacak");
+    if (q.audio != null && (typeof q.audio !== "object" || !String(q.audio.src || "").trim()))
+      issues.push("audio tanpa src (isi { src, durationSec, transcript })");
     if (room && Array.isArray(room.subjects) && room.subjects.length && q.subject && !room.subjects.includes(q.subject))
       issues.push(`mata uji "${q.subject}" tidak ada di ruangan ini`);
     return issues;

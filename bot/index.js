@@ -58,6 +58,19 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
     }
     return send(ctx.chatId, view.text, view.reply_markup);
   }
+  async function sendAudio(chatId, src) {
+    try {
+      let url = String(src);
+      if (!/^https?:\/\//.test(url)) {
+        if (!publicUrl) throw new Error("URL audio relatif butuh PUBLIC_URL");
+        url = new URL(url, publicUrl + "/").href;
+      }
+      return await api.call("sendAudio", { chat_id: chatId, audio: url, title: "Listening" });
+    } catch (e) {
+      log.warn("⚠️  Audio soal gagal dikirim:", e.message);
+      return send(chatId, `🎧 <i>Soal ini memakai audio yang tidak bisa diputar di Telegram${btnUrl ? " — kerjakan di web" : ""}.</i>`);
+    }
+  }
   async function sendImage(chatId, src) {
     try {
       const m = /^data:(image\/[\w.+-]+);base64,(.+)$/s.exec(src);
@@ -202,9 +215,13 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
     if (sess.idx >= sess.qids.length) return finishSession(ctx, sess, L);
     const q = L.byId.get(sess.qids[sess.idx]);
     const order = L.optionOrder(q);
-    const passage = L.passageOf(q);
+    const passage = L.passageOf(q), audio = L.audioOf(q);
     sess.passages = sess.passages || [];
-    if (passage && !sess.passages.includes(passage.id)) { // bacaan dikirim sekali per sesi, bernomor tiap 5 baris
+    if (audio && !sess.passages.includes(audio.key)) { // Listening: kirim audio sekali per sesi (bisa diulang di Telegram)
+      sess.passages.push(audio.key);
+      await sendAudio(ctx.chatId, audio.src);
+    }
+    if (passage && !(passage.audio && passage.audio.src) && !sess.passages.includes(passage.id)) { // bacaan dikirim sekali per sesi, bernomor tiap 5 baris
       sess.passages.push(passage.id);
       const numbered = String(passage.text || "").split("\n").map((ln, i) => ((i + 1) % 5 === 0 ? String(i + 1).padStart(3) : "   ") + "  " + plain(ln)).join("\n");
       await send(ctx.chatId, `📖 <b>${esc(passage.title || "Bacaan")}</b>`);
