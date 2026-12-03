@@ -60,7 +60,8 @@ export function helpView() {
       "/statistik — penguasaan, jadwal review, kalibrasi\n" +
       "/ruangan — ganti ruangan (program)\n" +
       "/pengaturan — mode keyakinan &amp; jam pengingat\n" +
-      "/akhiri — akhiri sesi latihan berjalan\n\n" +
+      "/akhiri — akhiri sesi latihan berjalan\n" +
+      "/sandi — lupa sandi web? minta tautan reset\n\n" +
       "<b>Saat latihan</b>\nTekan huruf jawaban (atau ketik A–E). Bila mode keyakinan aktif, nilai dulu " +
       "💪 Yakin / 🤔 Ragu / 🎲 Tebak sebelum kunci dibuka — ini melatih kesadaran apa yang benar-benar kamu kuasai.\n\n" +
       "Progres, jadwal review (spaced repetition), streak, dan bookmark menyatu dengan web. " +
