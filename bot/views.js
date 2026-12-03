@@ -1,6 +1,6 @@
 // Penyusun pesan bot (HTML Telegram) + papan tombol inline. Tidak menyentuh DB / jaringan.
 import { esc, rich, plain, packBlocks, fmtDur } from "./text.js";
-import { OPT_KEYS, DIFFICULTY, CONF_META, ROOM_ICONS, PROGRAM_OTHER, SRS_DAY } from "./core.js";
+import { OPT_KEYS, DIFFICULTY, CONF_META, ROOM_ICONS, PROGRAM_OTHER, SRS_DAY, TSRules } from "./core.js";
 
 const btn = (text, data) => ({ text, callback_data: data });
 const kb = (rows) => ({ inline_keyboard: rows.filter(r => r && r.length) });
@@ -205,7 +205,8 @@ export function feedbackView(L, sess, q, { outcome, timeMs, webUrl }) {
   if (outcome === "wrong" && note(chosenOrig) && (!trap || trap.idx !== chosenOrig))
     blocks.push(`❌ <b>Kenapa ${OPT_KEYS[cur.chosen]} keliru:</b> ${rich(note(chosenOrig))}`);
   if (note(q.answer)) blocks.push(`✅ <b>Kenapa ${keyLetter} benar:</b> ${rich(note(q.answer))}`);
-  if (q.pembahasan && String(q.pembahasan).trim()) blocks.push(`💡 <b>Pembahasan</b>\n${rich(q.pembahasan)}`);
+  const pemb = TSRules.stripAnswerLetter(q.pembahasan); // "Jawaban: C" basi setelah opsi diacak
+  if (pemb) blocks.push(`💡 <b>Pembahasan</b>\n${rich(pemb)}`);
   const steps = Array.isArray(q.steps) ? q.steps.filter(s => String(s || "").trim()) : [];
   if (steps.length) blocks.push(`🪜 <b>Langkah penyelesaian (${steps.length})</b>\n<blockquote expandable>${steps.map((s, i) => `${i + 1}. ${rich(s)}`).join("\n")}</blockquote>`);
   if (outcome !== "correct") blocks.push(`📘 Perkuat ${q.subtopic ? "topik" : "mata uji"}: <b>${esc(q.subtopic || q.subject || "ini")}</b>` + (webUrl ? " — buka menu Materi di web." : "."));
@@ -263,7 +264,7 @@ export function statsView(L) {
     lines.push("", "<b>Jadwal review 7 hari</b>");
     lines.push(fc.map((n, i) => `${i === 0 ? "Hari ini" : i === 1 ? "Besok" : HARI[L.clock.weekday(now + i * SRS_DAY)]} ${n}`).join(" · "));
   }
-  const cal = L.p.calib, totalCal = cal.sure.n + cal.unsure.n + cal.guess.n;
+  const cal = L.roomCalib(), totalCal = cal.sure.n + cal.unsure.n + cal.guess.n;
   if (totalCal >= 5) { // sama dengan kartu Kalibrasi Keyakinan di web
     const accOf = c => c.n ? Math.round((c.correct / c.n) * 100) : null;
     const sureAcc = accOf(cal.sure), guessAcc = accOf(cal.guess);

@@ -5,11 +5,15 @@
 // subjectTimeRef, errorKind, speedHint, startPractice). Bila salah satunya diubah di web,
 // ubah juga di sini — progres disimpan di baris user_data yang sama, jadi jadwal review
 // harus dihitung dengan cara yang identik di kedua sisi.
+// Aturan ujian murni (skor, acak opsi aman, buang "Jawaban: X") dipakai bersama lewat public/rules.js.
+import "../public/rules.js";
+export const TSRules = globalThis.TSRules;
 
 export const OPT_KEYS = ["A", "B", "C", "D", "E"];
-export const PROGRAMS = ["SIMAK UI", "SIMAK UI Pascasarjana", "TOEFL", "SBMPTN", "UKMPPD (Dokter)", "Latihan IQ"];
+export const PROGRAMS = ["TPA Bappenas", "TOEFL Bappenas", "SIMAK UI", "SIMAK UI Pascasarjana", "TOEFL", "SBMPTN", "UKMPPD (Dokter)", "Latihan IQ"];
 export const PROGRAM_OTHER = "Lainnya";
 export const ROOM_ICONS = {
+  "TPA Bappenas": "⚖️", "TOEFL Bappenas": "🗣️",
   "SIMAK UI": "🏛️", "SIMAK UI Pascasarjana": "🎓", "TOEFL": "🌐", "SBMPTN": "📚",
   "UKMPPD (Dokter)": "🩺", "Latihan IQ": "🧠", [PROGRAM_OTHER]: "📦",
 };
@@ -87,6 +91,7 @@ export function normalizeProgress(data) {
   if (s.activeProgram == null) s.activeProgram = "";
   if (!p.calib || typeof p.calib !== "object") p.calib = {};
   for (const k of ["sure", "unsure", "guess"]) if (!p.calib[k]) p.calib[k] = { n: 0, correct: 0 };
+  if (!p.calibByRoom || typeof p.calibByRoom !== "object") p.calibByRoom = {}; // kalibrasi per ruangan (sama dgn web)
   Object.values(p.qstats).forEach(st => { if (st && typeof st === "object") migrateSrs(st); });
   return p;
 }
@@ -242,6 +247,30 @@ export class Learner {
     const c = this.p.calib[conf];
     if (!c) return;
     c.n++; if (ok) c.correct++;
+    const prog = this.program;
+    if (prog) { // per ruangan, sejalan dengan recordCalibration di web
+      const rc = this.p.calibByRoom[prog] = this.p.calibByRoom[prog] || { sure: { n: 0, correct: 0 }, unsure: { n: 0, correct: 0 }, guess: { n: 0, correct: 0 } };
+      rc[conf].n++; if (ok) rc[conf].correct++;
+    }
+  }
+  // Kalibrasi ruangan aktif (tanpa ruangan → gabungan), setara roomCalib() di web.
+  roomCalib() {
+    const prog = this.program;
+    if (!prog) return this.p.calib;
+    return this.p.calibByRoom[prog] || { sure: { n: 0, correct: 0 }, unsure: { n: 0, correct: 0 }, guess: { n: 0, correct: 0 } };
+  }
+  pkgOf(q) { return this.content.packages.find(p => p.id === q.packageId) || null; }
+  // Bacaan berkelompok (pkg.passages + q.passageId), setara passageOf() di web.
+  passageOf(q) {
+    if (!q || !q.passageId) return null;
+    const pkg = this.pkgOf(q);
+    return pkg && Array.isArray(pkg.passages) ? pkg.passages.find(p => p.id === q.passageId) || null : null;
+  }
+  // Urutan opsi tampil: diacak kecuali paket/soal melarang atau opsinya berurutan (sama dgn web).
+  optionOrder(q) {
+    const imgs = Array.isArray(q.optionImages) ? q.optionImages : [];
+    const order = q.options.map((o, i) => i).filter(i => String(q.options[i] == null ? "" : q.options[i]).trim() !== "" || String(imgs[i] || "").trim() !== "");
+    return TSRules.shouldShuffle(q, this.pkgOf(q)) ? shuffle(order) : order;
   }
   logPracticeSession() { // dipakai streak (finishPractice di web)
     this.p.practiceLog.push(Date.now());

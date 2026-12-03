@@ -559,6 +559,9 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--u
 }
 .stat-row { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin-top: 12px; font-size: 14px; }
 .stat-row b { display: block; font-size: 22px; }
+.stat-row b.res-ok { color: #86efac; }
+.stat-row b.res-bad { color: #fca5a5; }
+.stat-row b.res-empty { color: #cbd5e1; }
 
 table.subj { width: 100%; border-collapse: collapse; }
 table.subj th, table.subj td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
@@ -1035,3 +1038,19 @@ body.auth-screen main { max-width: none; margin: 0; padding: 0; }
 .rebal { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .rebal-chip { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--ui-ink); cursor: pointer; }
 .rebal-chip:hover { border-color: var(--ui-yellow-dark); }
+
+/* ---------- Format soal ujian asli (P0-5): Written Expression, bacaan bernomor, opsi gambar ---------- */
+.we-seg { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; vertical-align: top; margin: 0 2px; }
+.we-seg u { text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.we-k { font-size: 11px; font-weight: 700; color: var(--ui-ink-soft); }
+.passage { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); padding: 10px 14px; margin-bottom: 14px; }
+.passage summary { cursor: pointer; font-weight: 600; }
+.passage-lines { margin-top: 8px; font-size: 16px; line-height: 1.65; max-width: 70ch; }
+.pl { display: grid; grid-template-columns: 2.2em 1fr; gap: 8px; }
+.pl-no { color: var(--ui-ink-soft); font-size: 12px; text-align: right; font-variant-numeric: tabular-nums; padding-top: 3px; user-select: none; }
+.pl-t { padding-left: 1em; text-indent: -1em; } /* indentasi gantung: baris terbungkus tidak mengubah nomor baris */
+.opt-img { display: block; max-width: 100%; max-height: 160px; margin-top: 6px; border-radius: var(--radius-sm); }
+@media (min-width: 1024px) {
+  .q-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .q-split .passage { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; margin-bottom: 0; }
+}
