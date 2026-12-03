@@ -1,0 +1,145 @@
+{
+  "packages": [
+    {
+      "id": "contoh-tpa-bappenas",
+      "name": "Contoh Tryout TPA Bappenas — Mini (9 soal)",
+      "program": "TPA Bappenas",
+      "mode": "sections",
+      "durationMin": 9,
+      "sectionMinutes": { "Kemampuan Verbal": 3, "Kemampuan Kuantitatif": 3, "Kemampuan Penalaran": 3 },
+      "shuffleQuestions": true,
+      "shuffleOptions": true
+    },
+    {
+      "id": "contoh-toefl-bappenas",
+      "name": "Contoh Tryout TOEFL Bappenas — Structure & Reading (6 soal)",
+      "program": "TOEFL Bappenas",
+      "mode": "sections",
+      "durationMin": 12,
+      "sectionMinutes": { "Structure & Written Expression": 4, "Reading Comprehension": 8 },
+      "shuffleQuestions": false,
+      "shuffleOptions": true,
+      "passages": [
+        {
+          "id": "p-urban-trees",
+          "title": "Urban Trees",
+          "lang": "en",
+          "text": "City planners have long treated trees as decoration, but recent\nresearch suggests they are closer to infrastructure. A mature tree\ncan lower the temperature of the street beneath it by several\ndegrees, which reduces the energy that nearby buildings need for\ncooling. Trees also slow the flow of rainwater, giving drains more\ntime to carry it away and lowering the risk of flash floods.\nDespite these benefits, many cities still plant trees only after\nroads and buildings are finished, when the soil is compacted and\nthe space for roots is limited. As a result, young trees often die\nwithin a few years. Some planners now argue that trees should be\nincluded in the earliest stages of design, alongside water pipes\nand power lines."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "packageId": "contoh-tpa-bappenas", "subject": "Kemampuan Verbal", "subtopic": "Sinonim (Padanan Kata)", "difficulty": 1,
+      "text": "KONKLUSI = ...",
+      "options": ["Kesimpulan", "Keputusan", "Ringkasan", "Pendahuluan", "Pertimbangan"],
+      "answer": "A",
+      "pembahasan": "Konklusi berarti kesimpulan, yaitu pendapat akhir yang ditarik dari uraian. Keputusan dan ringkasan terdengar dekat, tetapi maknanya berbeda."
+    },
+    {
+      "packageId": "contoh-tpa-bappenas", "subject": "Kemampuan Verbal", "subtopic": "Antonim (Lawan Kata)", "difficulty": 2,
+      "text": "EKSPLISIT >< ...",
+      "options": ["Implisit", "Tersurat", "Jelas", "Terbuka", "Lugas"],
+      "answer": "A",
+      "pembahasan": "Eksplisit berarti tersurat atau dinyatakan terang-terangan. Lawannya adalah implisit, yaitu tersirat. Pilihan lain justru bersinonim dengan eksplisit."
+    },
+    {
+      "packageId": "contoh-tpa-bappenas", "subject": "Kemampuan Verbal", "subtopic": "Analogi (Padanan Hubungan)", "difficulty": 1,
+      "text": "PETANI : SAWAH = NELAYAN : ...",
+      "options": ["Laut", "Ikan", "Jala", "Perahu", "Pantai"],
+      "answer": "A",
+      "pembahasan": "Hubungannya adalah pekerja dan tempat bekerja. Petani bekerja di sawah, nelayan bekerja di laut. Ikan adalah hasil kerja, sedangkan jala dan perahu adalah alat."
+    },
+    {
+      "packageId": "contoh-tpa-bappenas", "subject": "Kemampuan Kuantitatif", "subtopic": "Deret Angka & Pola", "difficulty": 1,
+      "text": "2, 6, 12, 20, 30, ...",
+      "options": ["40", "42", "44", "45", "48"],
+      "answer": "B",
+      "pembahasan": "Selisih antarsuku: 4, 6, 8, 10, jadi selisih berikutnya 12. Suku berikutnya 30 + 12 = 42."
+    },
+    {
+      "packageId": "contoh-tpa-bappenas", "subject": "Kemampuan Kuantitatif", "subtopic": "Pecahan, Persen & Rasio", "difficulty": 2,
+      "text": "P = 25% dari 80\nQ = 80% dari 25\n\nHubungan yang tepat antara P dan Q adalah ...",
+      "options": ["$P > Q$", "$P < Q$", "$P = Q$", "Hubungan P dan Q tidak dapat ditentukan"],
+      "answer": "C",
+      "noShuffle": true,
+      "pembahasan": "P = 0,25 × 80 = 20 dan Q = 0,80 × 25 = 20, jadi P = Q. Polanya: a% dari b selalu sama dengan b% dari a."
+    },
+    {
+      "packageId": "contoh-tpa-bappenas", "subject": "Kemampuan Kuantitatif", "subtopic": "Pecahan, Persen & Rasio", "difficulty": 2,
+      "text": "Harga sebuah buku dinaikkan 20%, lalu harga barunya diturunkan 20%. Dibanding harga awal, harga akhirnya ...",
+      "options": ["Sama", "Turun 4%", "Naik 4%", "Turun 2%", "Naik 2%"],
+      "answer": "B",
+      "pembahasan": "Harga akhir = 1,2 × 0,8 = 0,96 kali harga awal, jadi turun 4%. Kenaikan dan penurunan dengan persen yang sama tidak saling meniadakan."
+    },
+    {
+      "packageId": "contoh-tpa-bappenas", "subject": "Kemampuan Penalaran", "subtopic": "Silogisme Kategoris", "difficulty": 1,
+      "text": "Semua pegawai Bappenas lulus TPA.\nAndi adalah pegawai Bappenas.\n\nSimpulan yang tepat adalah ...",
+      "options": ["Andi lulus TPA", "Andi belum tentu lulus TPA", "Andi tidak lulus TPA", "Semua yang lulus TPA adalah pegawai Bappenas", "Tidak dapat ditarik simpulan"],
+      "answer": "A",
+      "pembahasan": "Andi termasuk himpunan pegawai Bappenas, dan seluruh himpunan itu lulus TPA, jadi Andi lulus TPA. Pilihan keempat membalik premis, yang tidak sah."
+    },
+    {
+      "packageId": "contoh-tpa-bappenas", "subject": "Kemampuan Penalaran", "subtopic": "Penalaran Analitis (Urutan & Posisi)", "difficulty": 2,
+      "text": "Lima orang (A, B, C, D, E) duduk berderet dari kiri ke kanan. A duduk paling kiri. C duduk tepat di tengah. B duduk tepat di sebelah kanan C. D tidak duduk di sebelah A.\n\nSiapa yang duduk di sebelah A?",
+      "options": ["B", "C", "D", "E", "Tidak dapat ditentukan"],
+      "answer": "D",
+      "pembahasan": "Kursi 1 = A, kursi 3 = C, kursi 4 = B. Sisa kursi 2 dan 5 untuk D dan E. D tidak boleh di sebelah A, jadi D di kursi 5 dan E di kursi 2, tepat di sebelah A."
+    },
+    {
+      "packageId": "contoh-tpa-bappenas", "subject": "Kemampuan Penalaran", "subtopic": "Kuantifikasi & Negasinya", "difficulty": 2,
+      "text": "Ingkaran dari pernyataan \"Semua peserta hadir tepat waktu\" adalah ...",
+      "options": ["Semua peserta tidak hadir tepat waktu", "Ada peserta yang tidak hadir tepat waktu", "Tidak ada peserta yang hadir tepat waktu", "Ada peserta yang hadir tepat waktu", "Sebagian peserta hadir tepat waktu"],
+      "answer": "B",
+      "pembahasan": "Ingkaran \"semua ... adalah\" berbentuk \"ada ... yang tidak\". Cukup satu peserta yang tidak tepat waktu untuk membuat pernyataan awal salah."
+    },
+    {
+      "packageId": "contoh-toefl-bappenas", "subject": "Structure & Written Expression", "subtopic": "Subject–Verb Agreement", "difficulty": 2,
+      "text": "The results of the survey ___ that most commuters prefer public transport.\n\nChoose the option that best completes the sentence.",
+      "options": ["show", "shows", "showing", "to show"],
+      "answer": "A",
+      "pembahasan": "Subjek intinya 'The results' (jamak); 'of the survey' hanya keterangan. Verba jamak yang tepat adalah 'show'."
+    },
+    {
+      "packageId": "contoh-toefl-bappenas", "subject": "Structure & Written Expression", "subtopic": "Parallelism", "difficulty": 2,
+      "text": "The new policy aims to reduce costs, {{A|improving}} services, and {{B|increase}} {{C|public}} {{D|trust}}.\n\nIdentify the underlined part that must be changed.",
+      "options": ["improving", "increase", "public", "trust"],
+      "answer": "A",
+      "noShuffle": true,
+      "pembahasan": "Tiga hal yang dituju harus sejajar: to reduce, (to) improve, (to) increase. Bentuk 'improving' merusak paralelisme dan harus diganti 'improve'."
+    },
+    {
+      "packageId": "contoh-toefl-bappenas", "subject": "Structure & Written Expression", "subtopic": "Word Form", "difficulty": 3,
+      "text": "Researchers {{A|have found}} that regular exercise {{B|significant}} {{C|reduces}} the risk {{D|of}} heart disease.\n\nIdentify the underlined part that must be changed.",
+      "options": ["have found", "significant", "reduces", "of"],
+      "answer": "B",
+      "noShuffle": true,
+      "pembahasan": "Kata yang menerangkan verba 'reduces' harus adverbia, jadi 'significant' diganti 'significantly'."
+    },
+    {
+      "packageId": "contoh-toefl-bappenas", "subject": "Reading Comprehension", "subtopic": "Main Idea", "difficulty": 2,
+      "passageId": "p-urban-trees",
+      "text": "What is the passage mainly about?",
+      "options": ["Why trees should be treated as part of city infrastructure", "How rainwater damages city roads", "The cost of cooling buildings in summer", "Methods for planting trees in compacted soil"],
+      "answer": "A",
+      "pembahasan": "Bacaan membuka dengan gagasan bahwa pohon lebih dekat ke infrastruktur daripada hiasan, lalu menutup dengan usulan memasukkan pohon sejak tahap awal desain. Pilihan lain hanya detail."
+    },
+    {
+      "packageId": "contoh-toefl-bappenas", "subject": "Reading Comprehension", "subtopic": "Vocabulary in Context", "difficulty": 2,
+      "passageId": "p-urban-trees",
+      "text": "The word \"compacted\" in line 8 is closest in meaning to",
+      "options": ["pressed tightly together", "rich in nutrients", "recently dug", "covered with water"],
+      "answer": "A",
+      "pembahasan": "Baris 8 menggambarkan tanah setelah jalan dan gedung selesai dibangun, sehingga ruang akar terbatas. 'Compacted' berarti dipadatkan atau ditekan rapat."
+    },
+    {
+      "packageId": "contoh-toefl-bappenas", "subject": "Reading Comprehension", "subtopic": "Detail", "difficulty": 2,
+      "passageId": "p-urban-trees",
+      "text": "According to the passage, why do many young city trees die within a few years?",
+      "options": ["They are planted after construction, when soil and root space are poor", "They receive too much rainwater", "They are removed to make space for power lines", "They cannot survive high street temperatures"],
+      "answer": "A",
+      "pembahasan": "Baris 7–10 menyebut pohon ditanam setelah jalan dan gedung selesai, saat tanah padat dan ruang akar terbatas, sehingga pohon muda sering mati."
+    }
+  ]
+}

@@ -108,15 +108,18 @@ export function mathToText(s) {
 }
 
 // Teks pengguna → teks polos: segmen $...$ diubah jadi rumus Unicode (pola sama dgn renderMath di web).
+// Written Expression {{A|teks}}: teks polos → "teks₍A₎"; HTML (rich) → <u>teks</u> (A).
+const WE_RE = /\{\{([A-E])\|([^{}]+?)\}\}/g;
+function mathOnly(raw) { return String(raw == null ? "" : raw).replace(/\$([^$]+)\$/g, (_, m) => mathToText(m)); }
 export function plain(raw) {
-  return String(raw == null ? "" : raw).replace(/\$([^$]+)\$/g, (_, m) => mathToText(m));
+  return mathOnly(raw).replace(WE_RE, (_, k, t) => `[${t}](${k})`);
 }
 // Escape untuk parse_mode HTML Telegram.
 export function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 }
 // Teks pengguna siap tampil di pesan HTML Telegram (rumus + escape).
-export function rich(raw) { return esc(plain(raw)); }
+export function rich(raw) { return esc(mathOnly(raw)).replace(WE_RE, (_, k, t) => `<u>${t}</u> (${k})`); }
 
 // Pecah teks POLOS (belum di-escape) menjadi potongan ≤ max karakter, memotong di batas
 // paragraf → baris → spasi. Batas Telegram 4096 dihitung dari teks yang tampil.

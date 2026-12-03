@@ -4,7 +4,7 @@
 // jawaban di Telegram langsung tercermin di web — dan sebaliknya.
 import crypto from "crypto";
 import { TelegramApi, startPolling } from "./telegram.js";
-import { Learner, makeClock, normalizeContent, shuffle, OPT_KEYS } from "./core.js";
+import { Learner, makeClock, normalizeContent, OPT_KEYS } from "./core.js";
 import { esc, plain, splitPlain, visibleLength } from "./text.js";
 import * as V from "./views.js";
 
@@ -201,7 +201,15 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
     while (sess.idx < sess.qids.length && !L.byId.get(sess.qids[sess.idx])) sess.idx++; // soal dihapus admin
     if (sess.idx >= sess.qids.length) return finishSession(ctx, sess, L);
     const q = L.byId.get(sess.qids[sess.idx]);
-    const order = shuffle(q.options.map((o, i) => ({ o, i })).filter(x => String(x.o == null ? "" : x.o).trim() !== "").map(x => x.i));
+    const order = L.optionOrder(q);
+    const passage = L.passageOf(q);
+    sess.passages = sess.passages || [];
+    if (passage && !sess.passages.includes(passage.id)) { // bacaan dikirim sekali per sesi, bernomor tiap 5 baris
+      sess.passages.push(passage.id);
+      const numbered = String(passage.text || "").split("\n").map((ln, i) => ((i + 1) % 5 === 0 ? String(i + 1).padStart(3) : "   ") + "  " + plain(ln)).join("\n");
+      await send(ctx.chatId, `📖 <b>${esc(passage.title || "Bacaan")}</b>`);
+      for (const part of splitPlain(numbered, 3500)) await send(ctx.chatId, `<pre>${esc(part)}</pre>`);
+    }
     sess.cur = { qid: q.id, order, pending: null, revealed: false, chosen: null, conf: null, start: 0, msgId: null, fbMsgId: null, withText: true };
     if (q.image) await sendImage(ctx.chatId, q.image);
     let view = V.questionView(L, sess, q, { withText: true });

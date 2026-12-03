@@ -12,6 +12,8 @@ lewat **Input Soal → ⬆ Import** (pilih *Tambahkan* agar tergabung).
 
 | Program (ruangan)        | File                                   |
 |--------------------------|----------------------------------------|
+| TPA Bappenas             | [tpa-bappenas.md](tpa-bappenas.md)     |
+| TOEFL Bappenas (ITP)     | [toefl-bappenas.md](toefl-bappenas.md) |
 | SIMAK UI (Sarjana)       | [simak-ui.md](simak-ui.md)             |
 | SIMAK UI Pascasarjana    | [simak-ui-pascasarjana.md](simak-ui-pascasarjana.md) |
 | TOEFL (ITP)              | [toefl.md](toefl.md)                   |
@@ -24,7 +26,10 @@ lewat **Input Soal → ⬆ Import** (pilih *Tambahkan* agar tergabung).
 
 ## Aturan umum (berlaku semua file)
 - Output **HANYA JSON valid** — tanpa pagar ```` ``` ````, tanpa teks pembuka/penutup, tanpa *trailing comma*.
-- Tiap soal: 5 `options` (A–E) + 5 `optExplain` sejajar; `answer` huruf `"A"`–`"E"`.
+- Tiap soal: 5 `options` (A–E) + 5 `optExplain` sejajar; `answer` huruf `"A"`–`"E"`. **Kecuali TOEFL Bappenas: 4 opsi (A–D).**
+- **Jangan tulis huruf kunci di `pembahasan`** ("Jawaban: C"): opsi diacak, dan aplikasi menampilkan kunci yang benar sendiri.
+- Opsi yang urutannya bermakna ("Semua benar", P > Q / P < Q / P = Q, Written Expression `{{A|…}}`) → tambahkan `"noShuffle": true`.
+- Aplikasi **menolak impor** bila ada opsi kembar atau setara nilainya (mis. $3\sqrt{12}$ dan $6\sqrt{3}$) atau kunci di luar rentang.
 - **Jangan** sertakan `id` & `image` pada objek soal.
 - Untuk paket besar, generate **per mata uji** (PARAMETER), pakai `id` paket yang **sama** tiap run agar tergabung.
 - Rumus matematika: apit `$...$`, dan **setiap backslash ditulis dobel** dalam JSON (`"$\\frac{3}{4}$"`).

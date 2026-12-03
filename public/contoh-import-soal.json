@@ -25,7 +25,7 @@
       "text": "Sinonim kata RELEVAN adalah ...",
       "options": ["Bertautan", "Acuh", "Ragu", "Sepadan", "Berbeda"],
       "answer": "A",
-      "pembahasan": "Relevan berarti berkaitan/bertautan dengan persoalan. Jawaban: A.",
+      "pembahasan": "Relevan berarti berkaitan/bertautan dengan persoalan.",
       "optExplain": ["Tepat — relevan = bertautan dengan persoalan.", "Acuh = tak peduli, beda makna.", "Ragu tidak terkait makna 'relevan'.", "Sepadan = setara, bukan sinonim utama.", "Berbeda justru lawan arah."]
     },
     {
@@ -34,7 +34,7 @@
       "text": "GURU : MENGAJAR = PETANI : ...",
       "options": ["Sawah", "Cangkul", "Bertani", "Padi", "Desa"],
       "answer": "C",
-      "pembahasan": "Hubungan profesi : aktivitas utamanya. Guru mengajar, petani bertani. Jawaban: C."
+      "pembahasan": "Hubungan profesi : aktivitas utamanya. Guru mengajar, petani bertani."
     },
     {
       "packageId": "paket-contoh",
@@ -44,8 +44,8 @@
       "text": "Suku berikutnya dari deret 2, 5, 10, 17, ... adalah ...",
       "options": ["24", "26", "28", "30", "32"],
       "answer": 1,
-      "pembahasan": "Selisih bertambah ganjil: +3, +5, +7, +9 → 17 + 9 = 26. Jawaban: B.",
-      "steps": ["Cari pola selisih antar suku: 5-2=3, 10-5=5, 17-10=7.", "Selisih membentuk bilangan ganjil naik: 3, 5, 7, … → berikutnya 9.", "Suku berikutnya = 17 + 9 = 26.", "Jawaban: B (26)."]
+      "pembahasan": "Selisih bertambah ganjil: +3, +5, +7, +9 → 17 + 9 = 26.",
+      "steps": ["Cari pola selisih antar suku: 5-2=3, 10-5=5, 17-10=7.", "Selisih membentuk bilangan ganjil naik: 3, 5, 7, … → berikutnya 9.", "Suku berikutnya = 17 + 9 = 26.", " (26)."]
     },
     {
       "packageId": "paket-contoh",
@@ -53,7 +53,7 @@
       "text": "Sebuah barang didiskon 20%, lalu didiskon lagi 10%. Total potongan dari harga awal adalah ...",
       "options": ["28%", "30%", "26%", "25%", "32%"],
       "answer": "A",
-      "pembahasan": "Harga akhir = 0,8 × 0,9 = 0,72 dari harga awal, jadi potongan total 28%. Bukan 30% (diskon tidak dijumlah langsung). Jawaban: A."
+      "pembahasan": "Harga akhir = 0,8 × 0,9 = 0,72 dari harga awal, jadi potongan total 28%. Bukan 30% (diskon tidak dijumlah langsung)."
     },
     {
       "packageId": "paket-contoh",
@@ -61,7 +61,7 @@
       "text": "Hasil dari $\\frac{2}{3} + \\frac{1}{4}$ adalah ...",
       "options": ["$\\frac{11}{12}$", "$\\frac{3}{7}$", "$\\frac{5}{6}$", "$\\frac{3}{4}$", "$1$"],
       "answer": "A",
-      "pembahasan": "Samakan penyebut ke 12: $\\frac{2}{3}=\\frac{8}{12}$ dan $\\frac{1}{4}=\\frac{3}{12}$, sehingga $\\frac{8}{12}+\\frac{3}{12}=\\frac{11}{12}$. Jawaban: A."
+      "pembahasan": "Samakan penyebut ke 12: $\\frac{2}{3}=\\frac{8}{12}$ dan $\\frac{1}{4}=\\frac{3}{12}$, sehingga $\\frac{8}{12}+\\frac{3}{12}=\\frac{11}{12}$."
     },
     {
       "packageId": "paket-contoh",
@@ -75,7 +75,7 @@
         "Semua yang lulus S1 adalah mahasiswa pascasarjana"
       ],
       "answer": "B",
-      "pembahasan": "Hanya B yang tidak melakukan overgeneralisasi terhadap premis. Jawaban: B."
+      "pembahasan": "Hanya B yang tidak melakukan overgeneralisasi terhadap premis."
     },
     {
       "packageId": "paket-contoh",
@@ -83,7 +83,7 @@
       "text": "There is ___ water left in the bottle, so we should refill it soon.\n\nChoose the best option.",
       "options": ["little", "few", "a few", "many", "fewer"],
       "answer": "A",
-      "pembahasan": "'Water' tak terhitung dan maknanya negatif (hampir habis), sehingga dipakai 'little'. Jawaban: A."
+      "pembahasan": "'Water' tak terhitung dan maknanya negatif (hampir habis), sehingga dipakai 'little'."
     },
     {
       "packageId": "paket-contoh",
@@ -91,7 +91,7 @@
       "text": "The results were not ___ with our hypothesis, so we revised the model.\n\nChoose the best word.",
       "options": ["consist", "consistent", "consistence", "consisting", "consisted"],
       "answer": 1,
-      "pembahasan": "'be consistent with' membutuhkan adjektiva 'consistent'. Jawaban: B."
+      "pembahasan": "'be consistent with' membutuhkan adjektiva 'consistent'."
     }
   ]
 }

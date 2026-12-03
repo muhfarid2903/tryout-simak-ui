@@ -1,5 +1,5 @@
 /* =========================================================================
-   Tryout SIMAK UI Pascasarjana — aplikasi web (vanilla JS, akun & sinkron via API)
+   Tryout Superr — aplikasi web (vanilla JS, akun & sinkron via API)
    Mendukung: mode waktu global / per mata uji (sesi terkunci),
               acak urutan soal & acak pilihan jawaban.
    ========================================================================= */
@@ -10,13 +10,48 @@ const OPT_KEYS = ["A", "B", "C", "D", "E"];
 const SCORE = { correct: 4, wrong: -1, empty: 0 };
 const PRESET_SUBJECTS = ["Kemampuan Verbal", "Kemampuan Kuantitatif", "Kemampuan Penalaran", "Bahasa Inggris"];
 // Program tryout yang didukung (kategori di atas paket). Urutan = urutan tampil di filter.
-const PROGRAMS = ["SIMAK UI", "SIMAK UI Pascasarjana", "TOEFL", "SBMPTN", "UKMPPD (Dokter)", "Latihan IQ"];
+const PROGRAMS = ["TPA Bappenas", "TOEFL Bappenas", "SIMAK UI", "SIMAK UI Pascasarjana", "TOEFL", "SBMPTN", "UKMPPD (Dokter)", "Latihan IQ"];
 const PROGRAM_OTHER = "Lainnya"; // label untuk paket tanpa program (data lama / impor)
 function programOf(p) { return (p && p.program) ? p.program : PROGRAM_OTHER; }
 
 // Konfigurasi tiap "ruangan" (program) — ikon, deskripsi, & fitur yang ditonjolkan.
 // features.diagnostic: tampilkan Tes Diagnostik (cocok untuk TPA, kurang relevan untuk TOEFL/UKMPPD).
+// Opsional per ruangan (dibaca lewat roomScoring/roomScale/roomExamName, fallback ke perilaku SIMAK):
+//   examName  — nama ujian di teks UI ("Tanggal ujian TPA Bappenas")
+//   scoring   — aturan nilai { correct, wrong, empty } (bawaan SCORE = +4/−1/0)
+//   scale     — skala skor ujian asli: { type:"linear", min, max } | { type:"toefl-itp", sections:{ nama:[lo,hi] } }
+//   blueprint — [{ subject, n, minutes }] format ujian asli (target tempo, ringkasan format)
+//   options   — jumlah opsi per soal (validator impor)
+//   defaultTarget — target skor bawaan pada skala ruangan
 const ROOMS = {
+  "TPA Bappenas": {
+    icon: "⚖️", blurb: "Verbal, Kuantitatif, Penalaran · 250 soal · tanpa nilai minus", features: { diagnostic: true },
+    examName: "TPA Bappenas", options: 5,
+    scoring: { correct: 1, wrong: 0, empty: 0 },
+    scale: { type: "linear", min: 200, max: 800 },
+    blueprint: [
+      { subject: "Kemampuan Verbal", n: 90, minutes: 60 },
+      { subject: "Kemampuan Kuantitatif", n: 90, minutes: 60 },
+      { subject: "Kemampuan Penalaran", n: 70, minutes: 60 },
+    ],
+    defaultTarget: 500,
+  },
+  "TOEFL Bappenas": {
+    icon: "🗣️", blurb: "Listening, Structure & Written Expression, Reading · skala 310–677", features: { diagnostic: true },
+    examName: "TOEFL Bappenas", options: 4,
+    scoring: { correct: 1, wrong: 0, empty: 0 },
+    scale: { type: "toefl-itp", sections: {
+      "Listening Comprehension": [31, 68],
+      "Structure & Written Expression": [31, 68],
+      "Reading Comprehension": [31, 67],
+    } },
+    blueprint: [
+      { subject: "Listening Comprehension", n: 50, minutes: 35 },
+      { subject: "Structure & Written Expression", n: 40, minutes: 25 },
+      { subject: "Reading Comprehension", n: 50, minutes: 55 },
+    ],
+    defaultTarget: 500,
+  },
   "SIMAK UI":              { icon: "🏛️", blurb: "TPA & Bahasa Inggris ala SIMAK UI",        features: { diagnostic: true } },
   "SIMAK UI Pascasarjana": { icon: "🎓", blurb: "TPA & Bahasa Inggris untuk seleksi S2/S3", features: { diagnostic: true } },
   "TOEFL":                 { icon: "🌐", blurb: "Structure, Written Expression & Reading",   features: { diagnostic: false } },
@@ -26,6 +61,19 @@ const ROOMS = {
 };
 const ROOM_OTHER = { icon: "📦", blurb: "Paket lain yang belum dikategorikan", features: { diagnostic: true } };
 function roomConfig(prog) { return ROOMS[prog] || ROOM_OTHER; }
+// Aturan nilai/skala/nama ujian per ruangan (P0-2, P0-6). Tanpa konfigurasi → perilaku SIMAK lama.
+function roomScoring(prog) { return TSRules.normScoring(roomConfig(prog).scoring || SCORE); }
+function scoringFor(pkg) { return TSRules.normScoring((pkg && pkg.scoring) || roomScoring(programOf(pkg))); }
+function roomScale(prog) { return roomConfig(prog).scale || null; }
+function roomExamName(prog) { const c = ROOMS[prog]; return (c && c.examName) || prog || "ujian"; }
+function examName() { return roomExamName(activeProgram()); }
+function roomSubjects(prog) { const bp = roomConfig(prog).blueprint; return bp ? bp.map(b => b.subject) : null; }
+function scoringLabel(sc) {
+  const f = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
+  return TSRules.hasPenalty(sc)
+    ? `benar ${f(sc.correct)}, salah ${f(sc.wrong)}, kosong ${f(sc.empty)}`
+    : `benar ${f(sc.correct)}, salah dan kosong 0 — tidak ada nilai minus, isi semua soal`;
+}
 const DEFAULT_SECTION_MIN = 30;
 const SRS_DAY = 86400000; // 1 hari dalam ms (penjadwalan spaced repetition)
 // Level kesulitan per soal (ditandai admin). null = belum ditandai.
@@ -483,6 +531,16 @@ function normalizeStore(s) {
   if (s.settings.dailyGoalMin == null) s.settings.dailyGoalMin = 15;        // target menit per hari
   if (s.settings.activeProgram == null) s.settings.activeProgram = "";      // ruangan (program) aktif; "" = tampilkan Lobi
   s.calib = s.calib || { sure: { n: 0, correct: 0 }, unsure: { n: 0, correct: 0 }, guess: { n: 0, correct: 0 } };
+  s.calibByRoom = s.calibByRoom || {}; // kalibrasi keyakinan per ruangan; s.calib tetap = gabungan (dipakai bot lama)
+  if (!s.settings.rooms || typeof s.settings.rooms !== "object") s.settings.rooms = {}; // target & tanggal ujian per ruangan
+  if (!s.settings.roomsMigrated) { // migrasi sekali: data global lama milik ruangan SIMAK UI Pascasarjana
+    const legacy = "SIMAK UI Pascasarjana";
+    const r = s.settings.rooms[legacy] = s.settings.rooms[legacy] || {};
+    if (r.targetScore == null && s.settings.targetScore != null) r.targetScore = s.settings.targetScore;
+    if (!r.examDate && s.settings.examDate) r.examDate = s.settings.examDate;
+    if (!s.calibByRoom[legacy] && (s.calib.sure.n + s.calib.unsure.n + s.calib.guess.n) > 0) s.calibByRoom[legacy] = JSON.parse(JSON.stringify(s.calib));
+    s.settings.roomsMigrated = true;
+  }
   if (s._updatedAt == null) s._updatedAt = 0; // penanda versi untuk sinkron antar perangkat
   s.packages.forEach(p => {
     if (p.program == null) p.program = ""; // "" = belum dikategorikan (tampil sebagai "Lainnya")
@@ -526,6 +584,7 @@ function prepareImported(data) {
     if (q.pembahasan == null) q.pembahasan = "";
     if (!Array.isArray(q.optExplain)) q.optExplain = []; // penjelasan per pilihan (kenapa salah)
     if (!Array.isArray(q.steps)) q.steps = []; // pembahasan langkah-demi-langkah (opsional)
+    if (q.noShuffle != null) q.noShuffle = !!q.noShuffle; // urutan opsi tetap (Written Expression, "Semua benar")
   });
   return normalizeStore(data);
 }
@@ -565,28 +624,28 @@ function seedStore() {
         text: "Sinonim kata KONVERGEN adalah ...", image: "",
         options: ["Memusat", "Menyebar", "Melebar", "Berbeda", "Bercabang"], answer: 0,
         optExplain: ["Tepat — konvergen = mengumpul ke satu titik.", "Ini justru makna DIVERGEN, lawan katanya.", "Sama arah dengan 'menyebar' — menjauh dari satu titik.", "Terlalu umum; tidak menangkap arti 'memusat'.", "Bercabang = memencar, kebalikan dari konvergen."],
-        pembahasan: "Konvergen berarti menuju satu titik pertemuan / memusat. Lawan katanya divergen (menyebar). Jawaban: A." },
+        pembahasan: "Konvergen berarti menuju satu titik pertemuan / memusat. Lawan katanya divergen (menyebar)." },
       { id: uid(), packageId: pkgId, subject: "Kemampuan Verbal", subtopic: "Analogi (Padanan Hubungan)", difficulty: 2,
         text: "DOKTER : STETOSKOP = PELUKIS : ...", image: "",
         options: ["Kanvas", "Warna", "Kuas", "Galeri", "Lukisan"], answer: 2,
-        pembahasan: "Stetoskop adalah alat kerja utama dokter; alat kerja utama pelukis adalah kuas. Jawaban: C." },
+        pembahasan: "Stetoskop adalah alat kerja utama dokter; alat kerja utama pelukis adalah kuas." },
       // ----- TPA: Kemampuan Kuantitatif -----
       { id: uid(), packageId: pkgId, subject: "Kemampuan Kuantitatif", subtopic: "Deret Angka & Pola", difficulty: 1,
         text: "Suku berikutnya dari deret 3, 6, 12, 24, ... adalah ...", image: "",
         options: ["30", "36", "42", "48", "54"], answer: 3,
-        pembahasan: "Setiap suku dikali 2: 24 × 2 = 48. Jawaban: D." },
+        pembahasan: "Setiap suku dikali 2: 24 × 2 = 48." },
       { id: uid(), packageId: pkgId, subject: "Kemampuan Kuantitatif", subtopic: "Rata-rata & Statistik", difficulty: 2,
         text: "Jika rata-rata 5 bilangan adalah 14, dan satu bilangan dihapus sehingga rata-ratanya menjadi 12, maka bilangan yang dihapus adalah ...", image: "",
         options: ["18", "20", "22", "24", "26"], answer: 2,
-        pembahasan: "Jumlah 5 bilangan $= 5 \\times 14 = 70$. Jumlah 4 bilangan $= 4 \\times 12 = 48$. Bilangan yang dihapus $= 70 - 48 = 22$. Jawaban: C." },
+        pembahasan: "Jumlah 5 bilangan $= 5 \\times 14 = 70$. Jumlah 4 bilangan $= 4 \\times 12 = 48$. Bilangan yang dihapus $= 70 - 48 = 22$." },
       { id: uid(), packageId: pkgId, subject: "Kemampuan Kuantitatif", subtopic: "Pecahan, Persen & Rasio", difficulty: 1,
         text: "Hasil dari $\\frac{3}{4} + \\frac{1}{6}$ adalah ...", image: "",
         options: ["$\\frac{11}{12}$", "$\\frac{4}{10}$", "$\\frac{5}{6}$", "$\\frac{7}{12}$", "$1$"], answer: 0,
-        pembahasan: "Samakan penyebut ke 12: $\\frac{3}{4} = \\frac{9}{12}$ dan $\\frac{1}{6} = \\frac{2}{12}$. Jumlahnya $\\frac{9}{12} + \\frac{2}{12} = \\frac{11}{12}$. Jawaban: A." },
+        pembahasan: "Samakan penyebut ke 12: $\\frac{3}{4} = \\frac{9}{12}$ dan $\\frac{1}{6} = \\frac{2}{12}$. Jumlahnya $\\frac{9}{12} + \\frac{2}{12} = \\frac{11}{12}$." },
       { id: uid(), packageId: pkgId, subject: "Kemampuan Kuantitatif", subtopic: "Aljabar & Soal Cerita", difficulty: 3,
         text: "Jika $x^2 = 144$ dan $x > 0$, maka nilai $\\sqrt{x} \\times 3$ adalah ...", image: "",
-        options: ["$36$", "$\\sqrt{12}$", "$3\\sqrt{12}$", "$12$", "$6\\sqrt{3}$"], answer: 2,
-        pembahasan: "Dari $x^2 = 144$ dan $x>0$ diperoleh $x = 12$. Maka $\\sqrt{x} \\times 3 = 3\\sqrt{12}$. Jawaban: C." },
+        options: ["$36$", "$\\sqrt{12}$", "$3\\sqrt{12}$", "$12$", "$4\\sqrt{3}$"], answer: 2,
+        pembahasan: "Dari $x^2 = 144$ dan $x>0$ diperoleh $x = 12$. Maka $\\sqrt{x} \\times 3 = 3\\sqrt{12}$." },
       // ----- TPA: Kemampuan Penalaran -----
       { id: uid(), packageId: pkgId, subject: "Kemampuan Penalaran", subtopic: "Silogisme Kategoris", difficulty: 2,
         text: "Semua dokter spesialis pernah menjadi dokter umum. Sebagian dokter umum mengambil PPDS. Kesimpulan yang PASTI benar adalah ...", image: "",
@@ -597,40 +656,40 @@ function seedStore() {
           "Semua yang mengambil PPDS adalah spesialis",
           "Dokter spesialis tidak pernah menjadi dokter umum",
         ], answer: 1,
-        pembahasan: "Hanya pernyataan B yang konsisten dengan premis; opsi lain overgeneralisasi atau bertentangan dengan premis. Jawaban: B." },
+        pembahasan: "Hanya pernyataan B yang konsisten dengan premis; opsi lain overgeneralisasi atau bertentangan dengan premis." },
       // ----- Bahasa Inggris -----
       { id: uid(), packageId: pkgId, subject: "Bahasa Inggris", subtopic: "Articles & Quantifiers", difficulty: 2,
         text: "The committee has not yet reached a decision, and it may take ___ more time to do so.\n\nChoose the best option to complete the sentence.", image: "",
         options: ["little", "few", "a little", "a few", "fewer"], answer: 2,
-        pembahasan: "'Time' adalah kata benda tak terhitung dan kalimatnya bermakna positif, sehingga dipakai 'a little'. Jawaban: C." },
+        pembahasan: "'Time' adalah kata benda tak terhitung dan kalimatnya bermakna positif, sehingga dipakai 'a little'." },
       { id: uid(), packageId: pkgId, subject: "Bahasa Inggris", subtopic: "Parallelism & Word Form", difficulty: 2,
         text: "The patient's symptoms were ___ with the initial diagnosis, so no further tests were ordered.\n\nChoose the best word.", image: "",
         options: ["consistent", "consist", "consistence", "consisting", "consisted"], answer: 0,
-        pembahasan: "'be consistent with' = sesuai/selaras dengan. Bentuk yang tepat adalah adjektiva 'consistent'. Jawaban: A." },
+        pembahasan: "'be consistent with' = sesuai/selaras dengan. Bentuk yang tepat adalah adjektiva 'consistent'." },
 
       // ===================== TOEFL ITP =====================
       // ----- Structure & Written Expression -----
       { id: uid(), packageId: toeflId, subject: "Structure & Written Expression", subtopic: "Subject–Verb Agreement", difficulty: 2,
         text: "Each of the students in the advanced class ___ required to submit a research proposal.\n\nChoose the option that best completes the sentence.", image: "",
         options: ["is", "are", "being", "have been"], answer: 0,
-        pembahasan: "Subjek 'Each of the students' bersifat tunggal (each), sehingga verba tunggal 'is' yang tepat. Jawaban: A." },
+        pembahasan: "Subjek 'Each of the students' bersifat tunggal (each), sehingga verba tunggal 'is' yang tepat." },
       { id: uid(), packageId: toeflId, subject: "Structure & Written Expression", subtopic: "Error Identification", difficulty: 2,
         text: "The number of applicants (A) have (B) increased significantly (C) over the past decade (D).\n\nIdentify the underlined part that is incorrect.", image: "",
         options: ["(A) The number of", "(B) have", "(C) significantly", "(D) over the past decade"], answer: 1,
-        pembahasan: "'The number of' menuntut verba tunggal → seharusnya 'has', bukan 'have'. Jawaban: B." },
+        pembahasan: "'The number of' menuntut verba tunggal → seharusnya 'has', bukan 'have'." },
       { id: uid(), packageId: toeflId, subject: "Structure & Written Expression", subtopic: "Reduced Clauses", difficulty: 3,
         text: "___ the lecture, the students asked several thoughtful questions.\n\nChoose the best option.", image: "",
         options: ["After listening to", "After they listened", "They listened to", "Listened to"], answer: 0,
-        pembahasan: "Frasa pereduksi yang gramatikal adalah 'After listening to' (klausa direduksi menjadi frasa -ing). Jawaban: A." },
+        pembahasan: "Frasa pereduksi yang gramatikal adalah 'After listening to' (klausa direduksi menjadi frasa -ing)." },
       // ----- Reading Comprehension -----
       { id: uid(), packageId: toeflId, subject: "Reading Comprehension", subtopic: "Vocabulary in Context", difficulty: 2,
         text: "Coral reefs are remarkably diverse ecosystems, yet they are extremely fragile and vulnerable to even slight changes in water temperature.\n\nThe word \"fragile\" is closest in meaning to ___.", image: "",
         options: ["delicate", "colorful", "ancient", "enormous"], answer: 0,
-        pembahasan: "'Fragile' = mudah rusak/rapuh, paling dekat dengan 'delicate'. Jawaban: A." },
+        pembahasan: "'Fragile' = mudah rusak/rapuh, paling dekat dengan 'delicate'." },
       { id: uid(), packageId: toeflId, subject: "Reading Comprehension", subtopic: "Main Idea & Inference", difficulty: 2,
         text: "Coral reefs are remarkably diverse ecosystems, yet they are extremely fragile and vulnerable to even slight changes in water temperature.\n\nIt can be inferred from the passage that coral reefs ___.", image: "",
         options: ["can be harmed by small environmental changes", "are the largest ecosystems on Earth", "thrive in cold water only", "are not affected by temperature"], answer: 0,
-        pembahasan: "Teks menyebut reef rentan terhadap perubahan suhu kecil, sehingga simpulan yang tepat: perubahan lingkungan kecil pun dapat merusaknya. Jawaban: A." },
+        pembahasan: "Teks menyebut reef rentan terhadap perubahan suhu kecil, sehingga simpulan yang tepat: perubahan lingkungan kecil pun dapat merusaknya." },
 
       // ===================== SBMPTN (UTBK) — TPS =====================
       // ----- Penalaran Umum -----
@@ -643,20 +702,20 @@ function seedStore() {
           "Tidak ada penerima beasiswa yang lulus seleksi",
           "Semua peserta pembekalan lulus seleksi",
         ], answer: 1,
-        pembahasan: "Hanya pernyataan yang tidak melakukan overgeneralisasi yang pasti benar. Jawaban: B." },
+        pembahasan: "Hanya pernyataan yang tidak melakukan overgeneralisasi yang pasti benar." },
       { id: uid(), packageId: sbmptnId, subject: "Penalaran Umum", subtopic: "Pola Bilangan", difficulty: 1,
         text: "Suku berikutnya dari deret 4, 9, 16, 25, ... adalah ...", image: "",
         options: ["30", "32", "36", "40", "49"], answer: 2,
-        pembahasan: "Deret kuadrat: $2^2,3^2,4^2,5^2$, jadi berikutnya $6^2=36$. Jawaban: C." },
+        pembahasan: "Deret kuadrat: $2^2,3^2,4^2,5^2$, jadi berikutnya $6^2=36$." },
       // ----- Pengetahuan Kuantitatif -----
       { id: uid(), packageId: sbmptnId, subject: "Pengetahuan Kuantitatif", subtopic: "Aljabar", difficulty: 2,
         text: "Jika $2x + 3 = 11$, maka nilai dari $5x - 4$ adalah ...", image: "",
         options: ["12", "16", "18", "21", "24"], answer: 1,
-        pembahasan: "Dari $2x+3=11$ diperoleh $x=4$. Maka $5x-4 = 20-4 = 16$. Jawaban: B." },
+        pembahasan: "Dari $2x+3=11$ diperoleh $x=4$. Maka $5x-4 = 20-4 = 16$." },
       { id: uid(), packageId: sbmptnId, subject: "Pengetahuan Kuantitatif", subtopic: "Persen & Perbandingan", difficulty: 2,
         text: "Sebuah toko menaikkan harga 25%, lalu memberi diskon 20% dari harga baru. Dibanding harga awal, harga akhir ...", image: "",
         options: ["naik 5%", "tetap sama", "turun 5%", "naik 10%", "turun 10%"], answer: 1,
-        pembahasan: "Harga akhir $= 1{,}25 \\times 0{,}80 = 1{,}00$ dari harga awal, jadi tidak berubah. Jawaban: B." },
+        pembahasan: "Harga akhir $= 1{,}25 \\times 0{,}80 = 1{,}00$ dari harga awal, jadi tidak berubah." },
       // ----- Pemahaman Bacaan & Menulis -----
       { id: uid(), packageId: sbmptnId, subject: "Pemahaman Bacaan & Menulis", subtopic: "Kalimat Efektif", difficulty: 2,
         text: "Kalimat berikut yang paling efektif adalah ...", image: "",
@@ -667,28 +726,28 @@ function seedStore() {
           "Untuk para hadirin semuanya dimohon berdiri.",
           "Hadirin sekalian semua dimohon untuk berdiri.",
         ], answer: 1,
-        pembahasan: "'Hadirin' sudah jamak, sehingga 'para/sekalian/semua' mubazir. Kalimat paling efektif: 'Hadirin dimohon berdiri.' Jawaban: B." },
+        pembahasan: "'Hadirin' sudah jamak, sehingga 'para/sekalian/semua' mubazir. Kalimat paling efektif: 'Hadirin dimohon berdiri.'" },
 
       // ===================== UKMPPD — Ilmu Klinik =====================
       // ----- Ilmu Penyakit Dalam -----
       { id: uid(), packageId: ukmppdId, subject: "Ilmu Penyakit Dalam", subtopic: "Endokrin", difficulty: 2,
         text: "Laki-laki 52 tahun datang dengan poliuria, polidipsia, dan penurunan berat badan. GDP 210 mg/dL dan GD2PP 320 mg/dL. Diagnosis yang paling tepat adalah ...", image: "",
         options: ["Diabetes melitus tipe 2", "Diabetes insipidus", "Hipertiroid", "Sindrom nefrotik", "Infeksi saluran kemih"], answer: 0,
-        pembahasan: "Trias klasik (poliuria, polidipsia, BB turun) dengan GDP ≥126 dan GD2PP ≥200 menegakkan DM tipe 2. Jawaban: A." },
+        pembahasan: "Trias klasik (poliuria, polidipsia, BB turun) dengan GDP ≥126 dan GD2PP ≥200 menegakkan DM tipe 2." },
       { id: uid(), packageId: ukmppdId, subject: "Ilmu Penyakit Dalam", subtopic: "Gastroenterologi", difficulty: 2,
         text: "Pasien dengan nyeri ulu hati yang membaik setelah makan dan memburuk saat lapar, paling mungkin mengalami ...", image: "",
         options: ["Ulkus duodenum", "Ulkus gaster", "Pankreatitis akut", "Kolesistitis", "GERD"], answer: 0,
-        pembahasan: "Nyeri yang mereda dengan makan dan timbul saat lapar khas untuk ulkus duodenum. Jawaban: A." },
+        pembahasan: "Nyeri yang mereda dengan makan dan timbul saat lapar khas untuk ulkus duodenum." },
       // ----- Ilmu Kesehatan Anak -----
       { id: uid(), packageId: ukmppdId, subject: "Ilmu Kesehatan Anak", subtopic: "Respirologi", difficulty: 2,
         text: "Anak 2 tahun demam, batuk menggonggong, dan stridor inspiratoir. Diagnosis yang paling mungkin adalah ...", image: "",
         options: ["Croup (laringotrakeobronkitis)", "Bronkiolitis", "Asma", "Pneumonia lobaris", "Epiglotitis"], answer: 0,
-        pembahasan: "Batuk menggonggong (barking cough) + stridor inspiratoir pada balita khas untuk croup. Jawaban: A." },
+        pembahasan: "Batuk menggonggong (barking cough) + stridor inspiratoir pada balita khas untuk croup." },
       // ----- Kardiologi -----
       { id: uid(), packageId: ukmppdId, subject: "Kardiologi", subtopic: "Kegawatan", difficulty: 3,
         text: "Laki-laki 60 tahun nyeri dada menjalar ke lengan kiri sejak 30 menit, EKG menunjukkan elevasi segmen ST di sadapan II, III, aVF. Diagnosis yang paling tepat adalah ...", image: "",
         options: ["STEMI inferior", "STEMI anterior", "NSTEMI", "Perikarditis", "Angina pektoris stabil"], answer: 0,
-        pembahasan: "Elevasi ST di II, III, aVF menandakan infark dinding inferior → STEMI inferior. Jawaban: A." },
+        pembahasan: "Elevasi ST di II, III, aVF menandakan infark dinding inferior → STEMI inferior." },
     ],
   };
 }
@@ -865,10 +924,33 @@ function recordQStat(qId, outcome, timeMs, pickedOrig, conf) {
 
 // Kalibrasi keyakinan (metakognisi): cocokkan rasa yakin dengan kebenaran jawaban.
 const CONF_META = { sure: { label: "Yakin", icon: "💪" }, unsure: { label: "Ragu", icon: "🤔" }, guess: { label: "Tebak", icon: "🎲" } };
+function emptyCalib() { return { sure: { n: 0, correct: 0 }, unsure: { n: 0, correct: 0 }, guess: { n: 0, correct: 0 } }; }
 function recordCalibration(conf, ok) {
   const c = store.calib && store.calib[conf];
   if (!c) return;
   c.n++; if (ok) c.correct++;
+  const prog = activeProgram();
+  if (prog) { // per ruangan: yakin di Bahasa Inggris ≠ yakin di Kuantitatif
+    store.calibByRoom = store.calibByRoom || {};
+    const rc = store.calibByRoom[prog] = store.calibByRoom[prog] || emptyCalib();
+    rc[conf].n++; if (ok) rc[conf].correct++;
+  }
+}
+// Kalibrasi ruangan aktif (tanpa ruangan → gabungan).
+function roomCalib() {
+  const prog = activeProgram();
+  if (!prog) return store.calib;
+  return (store.calibByRoom && store.calibByRoom[prog]) || emptyCalib();
+}
+// qstats yang soalnya ada di ruangan aktif.
+function roomQStats() {
+  const ids = new Set(roomQuestions().map(q => q.id));
+  return Object.keys(store.qstats).filter(id => ids.has(id)).map(id => store.qstats[id]);
+}
+// Pengaturan per ruangan (target skor & tanggal ujian).
+function roomSettings(prog = activeProgram()) {
+  const all = store.settings.rooms = store.settings.rooms || {};
+  return all[prog] = all[prog] || {};
 }
 
 /* ---------- Spaced repetition: penjadwalan review nyata (gaya SM-2 ringan) ----------
@@ -1236,7 +1318,35 @@ function mathToHtml(s) {
 }
 // Render teks pengguna: HTML diamankan, lalu segmen $...$ diubah jadi rumus.
 function renderMath(raw) {
-  return escapeHtml(raw).replace(/\$([^$]+)\$/g, (_, m) => `<span class="math">${mathToHtml(m)}</span>`);
+  return escapeHtml(raw)
+    // Written Expression: {{A|have}} → teks bergaris bawah dengan label huruf di bawahnya.
+    .replace(/\{\{([A-E])\|([^{}]+?)\}\}/g, (_, k, t) => `<span class="we-seg"><u>${t}</u><span class="we-k" aria-label="bagian ${k}">${k}</span></span>`)
+    .replace(/\$([^$]+)\$/g, (_, m) => `<span class="math">${mathToHtml(m)}</span>`);
+}
+function escapeAttr(s) { return escapeHtml(s).replace(/"/g, "&quot;"); }
+// Isi satu opsi: teks (+ rumus) dan gambar opsional dari q.optionImages[origIdx].
+function optHtml(q, origIdx) {
+  const img = Array.isArray(q.optionImages) ? String(q.optionImages[origIdx] || "").trim() : "";
+  return renderMath(q.options[origIdx] || "") + (img ? `<img class="opt-img" src="${escapeAttr(img)}" alt="gambar opsi ${OPT_KEYS[origIdx] || ""}" loading="lazy">` : "");
+}
+// Bacaan berkelompok (P0-5): pkg.passages = [{ id, title, text, lang }], soal merujuk lewat q.passageId.
+// Nomor baris mengikuti baris SUMBER (tiap 5 baris), agar soal "in line 12" tetap benar di layar sempit.
+function passageOf(q) {
+  if (!q || !q.passageId) return null;
+  const pkg = pkgById(q.packageId);
+  return pkg && Array.isArray(pkg.passages) ? pkg.passages.find(p => p.id === q.passageId) || null : null;
+}
+function passageBlock(q, open = true) {
+  const p = passageOf(q);
+  if (!p) return null;
+  const body = el("div", { class: "passage-lines", lang: p.lang || null });
+  String(p.text || "").split("\n").forEach((ln, i) => body.appendChild(el("div", { class: "pl" }, [
+    el("span", { class: "pl-no", "aria-hidden": "true" }, (i + 1) % 5 === 0 ? String(i + 1) : ""),
+    el("span", { class: "pl-t", html: renderMath(ln) || "&nbsp;" }),
+  ])));
+  return el("details", Object.assign({ class: "passage" }, open ? { open: "" } : {}), [
+    el("summary", {}, p.title ? `Bacaan: ${p.title}` : "Bacaan"), body,
+  ]);
 }
 // Pembuat node yang isinya mendukung rumus.
 function mathText(tag, cls, raw, extra) { return el(tag, Object.assign({ class: cls, html: renderMath(raw) }, extra || {})); }
@@ -1550,7 +1660,7 @@ function renderHome() {
   }
 
   // Pelatih: pointer ke Rencana Hari Ini (PR1) — muncul bila sudah ada data latihan.
-  if (roomQs.length && Object.values(store.qstats).reduce((a, s) => a + (s.seen || 0), 0) > 0) {
+  if (roomQs.length && roomQStats().reduce((a, s) => a + (s.seen || 0), 0) > 0) {
     const nActs = coachActions().length;
     const dleft = daysUntilExam();
     root.appendChild(el("div", { class: "focus-banner", style: "margin-bottom:14px" }, [
@@ -1733,7 +1843,7 @@ function buildPackageSettings(pkg) {
   return el("div", { class: "card", style: "margin-bottom:18px" }, [
     el("h3", { style: "margin-top:0" }, "⚙️ Pengaturan Paket"),
     field("Nama paket", el("input", { type: "text", id: "pkgName", value: pkg.name })),
-    field("Program tryout", progSel, "kategori paket (mis. SIMAK UI, TOEFL, SBMPTN)"),
+    field("Program tryout", progSel, "kategori paket (mis. TPA Bappenas, TOEFL Bappenas, SIMAK UI)"),
     field("Mode waktu", modeSel),
     timingBlock,
     el("div", { class: "field" }, [
@@ -1786,7 +1896,8 @@ function buildQuestionForm(pkgId, existing) {
   const subjectInput = el("input", { type: "text", placeholder: "mis. Kemampuan Verbal", value: data.subject || "", list: "subjlist" });
   const textInput = el("textarea", { placeholder: "Tulis pertanyaan di sini..." }, data.text || "");
   const imgInput = el("input", { type: "text", placeholder: "URL gambar (opsional)", value: data.image || "" });
-  const pembInput = el("textarea", { placeholder: "Pembahasan / penjelasan jawaban (opsional)" }, data.pembahasan || "");
+  const pembInput = el("textarea", { placeholder: "Pembahasan / penjelasan jawaban (opsional) — jangan tulis \"Jawaban: C\"; huruf berubah saat opsi diacak" }, data.pembahasan || "");
+  const noShufIn = el("input", { type: "checkbox" }); if (data.noShuffle) noShufIn.checked = true;
   const stepsInput = el("textarea", { placeholder: "Satu langkah per baris (opsional)\nmis. Diketahui rata-rata 5 bilangan = 14\nJumlah = 5 × 14 = 70\n…" }, (Array.isArray(data.steps) ? data.steps : []).join("\n"));
 
   const datalist = el("datalist", { id: "subjlist" });
@@ -1827,6 +1938,8 @@ function buildQuestionForm(pkgId, existing) {
     field("Tingkat kesulitan", diffWrap, "opsional — untuk prediksi skor & latihan zona tantangan"),
     field("Pertanyaan", textInput, "rumus: apit dengan $...$ — mis. $\\frac{a}{b}$, $x^2$, $\\sqrt{x}$, $\\pi$, $\\leq$"),
     field("Gambar", imgInput, "opsional, tempel link gambar"),
+    el("label", { style: "font-weight:400;display:flex;gap:8px;align-items:center;margin:-4px 0 12px" }, [noShufIn,
+      "Jangan acak urutan pilihan (wajib untuk Written Expression {{A|teks}} dan opsi seperti \"Semua benar\")"]),
     el("div", { class: "field" }, [
       el("label", {}, ["Pilihan jawaban ", el("span", { class: "hint" }, "— klik huruf untuk menandai kunci jawaban; isi catatan tiap pilihan untuk umpan balik kenapa salah")]),
       ...optionRows,
@@ -1842,7 +1955,12 @@ function buildQuestionForm(pkgId, existing) {
         if (opts.filter(o => o).length < 2) { toast("Isi minimal 2 pilihan jawaban"); return; }
         if (!opts[correctIdx]) { toast("Pilihan yang ditandai kunci masih kosong"); return; }
         const steps = stepsInput.value.split("\n").map(s => s.trim()).filter(Boolean);
-        const payload = { subject: subjectInput.value.trim(), subtopic: subtopicInput.value.trim(), difficulty: diff, text, image: imgInput.value.trim(), options: opts, answer: correctIdx, pembahasan: pembInput.value.trim(), optExplain, steps };
+        const payload = { subject: subjectInput.value.trim(), subtopic: subtopicInput.value.trim(), difficulty: diff, text, image: imgInput.value.trim(), options: opts, answer: correctIdx, pembahasan: pembInput.value.trim(), optExplain, steps, noShuffle: noShufIn.checked || undefined };
+        const pkgP = pkgById(pkgId), progP = pkgP ? programOf(pkgP) : "";
+        const issues = TSRules.validateQuestion(payload, { options: roomConfig(progP).options, subjects: roomSubjects(progP) });
+        const hard = issues.filter(isHardIssue);
+        if (hard.length) { toast("Belum bisa disimpan: " + hard[0]); return; }
+        if (issues.length) toast("Catatan: " + issues[0]);
         if (isEdit) { Object.assign(existing, payload); toast("Soal diperbarui"); }
         else { store.questions.push({ id: uid(), packageId: pkgId, ...payload }); toast("Soal ditambahkan"); }
         saveStore(); renderInputFor(pkgId);
@@ -1941,7 +2059,7 @@ function deletePackage(pkgId) {
 /* ---------- Export / Import ---------- */
 function exportJSON() {
   const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
-  const a = el("a", { href: URL.createObjectURL(blob), download: "tryout-simak-ui.json" });
+  const a = el("a", { href: URL.createObjectURL(blob), download: `tryout-superr-${(activeProgram() || "semua").toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${new Date().toISOString().slice(0, 10)}.json` });
   document.body.appendChild(a); a.click(); a.remove(); toast("Data diekspor");
 }
 // Gabungkan data import ke store yang ada.
@@ -1962,6 +2080,10 @@ function mergeImported(data) {
       // Lengkapi durasi per mata uji yang belum ada di paket tujuan.
       if (p.sectionMinutes) for (const [k, v] of Object.entries(p.sectionMinutes))
         if (existing.sectionMinutes[k] == null) existing.sectionMinutes[k] = v;
+      if (Array.isArray(p.passages)) { // bacaan baru ikut digabung (id sama = diperbarui)
+        existing.passages = Array.isArray(existing.passages) ? existing.passages : [];
+        p.passages.forEach(ps => { const i = existing.passages.findIndex(x => x.id === ps.id); if (i >= 0) existing.passages[i] = ps; else existing.passages.push(ps); });
+      }
     } else {
       const newId = (origId && !store.packages.some(x => x.id === origId)) ? origId : uid();
       p.id = newId; idMap[origId] = newId;
@@ -1973,6 +2095,19 @@ function mergeImported(data) {
   store.questions.push(...data.questions);
 }
 
+/* Validator impor (P0-7): masalah "keras" (opsi kembar/setara, kunci di luar rentang, jumlah opsi)
+   menolak impor; masalah "lunak" (huruf di pembahasan, mata uji di luar blueprint) hanya diperingatkan. */
+function isHardIssue(msg) { return !/pembahasan menyebut|tidak ada di ruangan/.test(msg); }
+function importIssues(data) {
+  const out = [];
+  data.questions.forEach((q, i) => {
+    const pkg = data.packages.find(p => p.id === q.packageId);
+    const prog = pkg ? programOf(pkg) : "";
+    TSRules.validateQuestion(q, { options: roomConfig(prog).options, subjects: roomSubjects(prog) })
+      .forEach(msg => out.push({ no: i + 1, msg, hard: isHardIssue(msg), text: truncate(q.text, 60) }));
+  });
+  return out;
+}
 function importJSON() {
   const input = el("input", { type: "file", accept: "application/json" });
   input.addEventListener("change", () => {
@@ -1993,9 +2128,27 @@ function showImportChoice(data) {
   const np = data.packages.length, nq = data.questions.length;
   const overlay = el("div", { class: "modal-overlay" });
   const close = () => overlay.remove();
+  const issues = importIssues(data), hard = issues.filter(x => x.hard);
+  const issueList = issues.length ? el("div", { class: "note", style: "margin-bottom:12px;max-height:220px;overflow:auto" }, [
+    el("strong", {}, hard.length ? `${hard.length} masalah harus diperbaiki dulu:` : `${issues.length} catatan (impor tetap bisa):`),
+    el("ul", { style: "margin:6px 0 0;padding-left:18px" }, issues.slice(0, 40).map(x =>
+      el("li", {}, `Soal #${x.no}: ${x.msg} — "${x.text}"`))),
+  ]) : null;
+  if (hard.length) {
+    overlay.appendChild(el("div", { class: "modal", role: "dialog", "aria-modal": "true" }, [
+      el("h3", {}, "Impor ditolak"),
+      el("p", {}, `File berisi ${np} paket & ${nq} soal, tetapi ada soal yang belum sesuai aturan ruangannya (kunci bisa salah atau format tidak cocok). Perbaiki di file lalu impor ulang.`),
+      issueList,
+      el("div", { class: "btn-row", style: "justify-content:flex-end" }, [el("button", { class: "btn primary", onclick: close }, "Mengerti")]),
+    ]));
+    overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
+    document.body.appendChild(overlay);
+    return;
+  }
   overlay.appendChild(el("div", { class: "modal" }, [
     el("h3", {}, "Import data"),
     el("p", {}, `File berisi ${np} paket & ${nq} soal. Pilih cara import:`),
+    issueList,
     el("div", { class: "note", style: "margin-bottom:16px" },
       "Tambahkan = paket baru digabung ke yang sudah ada (data lama aman). Ganti semua = seluruh data sekarang dihapus dan diganti isi file."),
     el("div", { class: "btn-row", style: "justify-content:flex-end" }, [
@@ -2193,7 +2346,7 @@ function renderMateri(arg) {
   let list;
   if (subjects.length === 0) {
     root.appendChild(el("div", { class: "note", style: "margin-bottom:16px" },
-      "Bank soal masih kosong. Berikut materi umum jenis soal standar SIMAK UI."));
+      `Bank soal masih kosong. Berikut materi umum jenis soal ${examName()}.`));
     list = Object.keys(MATERI).map(s => ({ subject: s, count: null }));
   } else {
     const ordered = [
@@ -2315,9 +2468,23 @@ function achievementsBody(root) {
    ========================================================================= */
 function prepareQuestion(q, shuffleOpts) {
   // order = daftar indeks pilihan (non-kosong) dalam urutan tampil
-  let order = q.options.map((o, i) => ({ o, i })).filter(x => x.o.trim() !== "").map(x => x.i);
+  const imgs = Array.isArray(q.optionImages) ? q.optionImages : [];
+  let order = q.options.map((o, i) => ({ o, i })).filter(x => String(x.o || "").trim() !== "" || String(imgs[x.i] || "").trim() !== "").map(x => x.i);
   if (shuffleOpts) order = shuffle(order);
   return { ...q, order };
+}
+// Kunci + pembahasan (P0-4): huruf kunci dihitung dari urutan TAMPIL (q.order), dan rujukan
+// "Jawaban: X." di teks pembahasan dibuang karena hurufnya berubah saat opsi diacak.
+function answerKeyLine(q) {
+  const pos = Array.isArray(q.order) ? q.order.indexOf(q.answer) : -1;
+  return (pos >= 0 ? OPT_KEYS[pos] : answerLetter(q)) + ". " + q.options[q.answer];
+}
+function pembahasanBlock(q) {
+  const text = TSRules.stripAnswerLetter(q.pembahasan);
+  return el("div", { class: "pembahasan" }, [
+    el("div", {}, [el("strong", {}, "Kunci: "), el("span", { html: renderMath(answerKeyLine(q)) })]),
+    text ? el("div", { style: "margin-top:6px" }, [el("strong", {}, "Pembahasan: "), el("span", { html: renderMath(text) })]) : null,
+  ]);
 }
 // Pembahasan langkah-demi-langkah (opsional): daftar bernomor yang bisa dilipat.
 function stepsBlock(q, open) {
@@ -2412,15 +2579,17 @@ function renderExamIntro(pkgId) {
   ]);
 
   // Aturan
+  const sc = scoringFor(pkg);
   const rules = [
-    `Penilaian: jawaban benar +${SCORE.correct}, salah ${SCORE.wrong}, kosong 0.`,
+    `Penilaian: ${scoringLabel(sc)}.`,
     isSections
       ? "Mode sesi: setiap mata uji punya waktu sendiri. Setelah pindah mata uji, kamu tidak bisa kembali ke mata uji sebelumnya."
       : "Waktu berjalan untuk seluruh soal sekaligus.",
     "Waktu berjalan otomatis; saat habis, jawaban dikumpulkan otomatis.",
     "Progres tersimpan otomatis — aman jika halaman ter-reload.",
   ];
-  const howto = "Pintasan keyboard (desktop): tekan 1–5 atau A–E untuk memilih jawaban · ← → untuk pindah soal · F untuk menandai ragu-ragu. Di HP, gunakan tombol ☰ Navigasi untuk berpindah antar nomor.";
+  const nOpt = roomConfig(programOf(pkg)).options || 5;
+  const howto = `Pintasan keyboard (desktop): tekan 1–${nOpt} atau A–${OPT_KEYS[nOpt - 1]} untuk memilih jawaban · ← → untuk pindah soal · F untuk menandai ragu-ragu. Di HP, gunakan tombol ☰ Navigasi untuk berpindah antar nomor.`;
 
   const card = el("div", { class: "card" }, [
     summary,
@@ -2449,7 +2618,7 @@ function beginExam(pkgId) {
   const sections = buildSections(pkg, qs).map(sec => {
     let list = sec.qs.map(q => ({ ...q }));
     if (pkg.shuffleQuestions) list = shuffle(list);
-    const prepared = list.map(q => prepareQuestion(q, pkg.shuffleOptions));
+    const prepared = list.map(q => prepareQuestion(q, TSRules.shouldShuffle(q, pkg)));
     return {
       subject: sec.subject, minutes: sec.minutes, questions: prepared,
       answers: new Array(prepared.length).fill(null),
@@ -2459,7 +2628,7 @@ function beginExam(pkgId) {
     };
   });
 
-  examState = { pkgId, pkgName: pkg.name, mode: pkg.mode, sections, si: 0, qi: 0 };
+  examState = { pkgId, pkgName: pkg.name, mode: pkg.mode, sections, si: 0, qi: 0, program: programOf(pkg), scoring: scoringFor(pkg) };
   sections[0].endsAt = Date.now() + sections[0].minutes * 60000;
   persistExam();
   go("exam");
@@ -2476,7 +2645,7 @@ function accrueTime() {
 function stopTimer() { if (examTimer) { clearInterval(examTimer); examTimer = null; } }
 
 // Pacing tracker (QW3): bandingkan jumlah soal terjawab dengan "pace merata" berdasarkan
-// waktu sesi yang sudah berjalan. Manajemen waktu = nyawa TPA SIMAK (banyak soal, waktu ketat).
+// waktu sesi yang sudah berjalan. Manajemen waktu = nyawa TPA (banyak soal, waktu ketat).
 function paceInfo() {
   const sec = curSec();
   const totalMs = sec.minutes * 60000;
@@ -2604,12 +2773,13 @@ function renderQuestion() {
     mathText("div", "q-text", q.text),
     q.image ? el("img", { class: "q-img", src: q.image, alt: "gambar soal", onerror: function () { this.style.display = "none"; } }) : null,
   ]);
+  if (programOf(pkgById(q.packageId)).indexOf("TOEFL") === 0) card.setAttribute("lang", "en");
 
   q.order.forEach((origIdx, displayIdx) => {
     const selected = sec.answers[i] === displayIdx;
     const choice = el("div", { class: "choice" + (selected ? " selected" : "") }, [
       el("div", { class: "key" }, OPT_KEYS[displayIdx]),
-      mathText("div", "ctext", q.options[origIdx]),
+      el("div", { class: "ctext", html: optHtml(q, origIdx) }),
     ]);
     choice.addEventListener("click", () => {
       sec.answers[i] = (sec.answers[i] === displayIdx) ? null : displayIdx;
@@ -2630,7 +2800,8 @@ function renderQuestion() {
       ? el("button", { class: "btn dark", onclick: () => { s.qi = i + 1; renderQuestion(); updateNav(); } }, "Selanjutnya →")
       : el("button", { class: "btn dark", onclick: confirmFinishSection }, (s.mode === "sections" && !lastSection) ? "Selesaikan Sesi →" : "Selesai →"),
   ]));
-  main.appendChild(card);
+  const pBlock = passageBlock(q, true);
+  main.appendChild(pBlock ? el("div", { class: "q-split" }, [pBlock, card]) : card);
   updateNav(); updateProgress();
 }
 
@@ -2696,9 +2867,14 @@ function finishExam() {
       recordQStat(q.id, outcome, t, d === null ? null : q.order[d]);
     });
   });
-  const score = correct * SCORE.correct + wrong * SCORE.wrong;
+  const pkg = pkgById(s.pkgId);
+  const program = pkg ? programOf(pkg) : (s.program || "");
+  const scoring = s.scoring || scoringFor(pkg); // aturan nilai dibekukan saat ujian dimulai
+  const score = TSRules.scoreOf(correct, wrong, empty, scoring);
   const totalQ = correct + wrong + empty;
-  const result = { pkgId: s.pkgId, pkgName: s.pkgName, mode: s.mode, sections: s.sections, correct, wrong, empty, score, maxScore: totalQ * SCORE.correct, bySubject, totalTimeMs };
+  const scale = roomScale(program);
+  const scaled = scale ? TSRules.toScale(scale, bySubject) : null;
+  const result = { pkgId: s.pkgId, pkgName: s.pkgName, mode: s.mode, sections: s.sections, correct, wrong, empty, score, maxScore: TSRules.maxScoreOf(totalQ, scoring), bySubject, totalTimeMs, program, scoring, scaled };
   result.completion = processCompletion(result);
   examState = null;
   clearExam();
@@ -2722,7 +2898,8 @@ function processCompletion(r) {
   rec.lastScore = r.score;
   const subjSnap = {};
   Object.entries(r.bySubject || {}).forEach(([s, d]) => { subjSnap[s] = { correct: d.correct, wrong: d.wrong, empty: d.empty, total: d.total }; });
-  rec.history.push({ date: now, score: r.score, pct, correct: r.correct, wrong: r.wrong, empty: r.empty, maxScore: r.maxScore, durationMs: r.totalTimeMs || 0, bySubject: subjSnap });
+  rec.history.push({ date: now, score: r.score, pct, correct: r.correct, wrong: r.wrong, empty: r.empty, maxScore: r.maxScore, durationMs: r.totalTimeMs || 0, bySubject: subjSnap,
+    program: r.program || "", scoring: r.scoring || null, scaled: r.scaled && r.scaled.total != null ? r.scaled.total : null });
   if (rec.history.length > 20) rec.history = rec.history.slice(-20);
   store.records[r.pkgId] = rec;
 
@@ -2760,16 +2937,35 @@ function renderResult(r) {
   const root = app();
   root.innerHTML = "";
   const pct = r.maxScore > 0 ? Math.round((r.score / r.maxScore) * 100) : 0;
-
+  const rsc = TSRules.normScoring(r.scoring || SCORE);
+  const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
+  const scale = roomScale(r.program);
+  const sc = r.scaled;
+  const heroTop = [];
+  if (scale && sc && sc.total != null) {
+    // Skor pada skala ujian asli + rentang (interval Wilson 80% dari jumlah benar).
+    const n = r.correct + r.wrong + r.empty, w = TSRules.wilson(r.correct, n);
+    const lo = TSRules.pctToScale(scale, w.lo * 100), hi = TSRules.pctToScale(scale, w.hi * 100);
+    heroTop.push(el("div", {}, `Estimasi skor ${roomExamName(r.program)}`), bigCount(sc.total),
+      el("div", {}, `rentang ${lo}–${hi} · ${r.correct} benar dari ${n} soal · estimasi, bukan skor resmi`));
+  } else if (scale && sc && !sc.complete) {
+    heroTop.push(el("div", {}, `Skor per bagian ${roomExamName(r.program)}`), bigCount(r.correct),
+      el("div", {}, `soal benar dari ${r.correct + r.wrong + r.empty} · ` +
+        Object.entries(sc.parts).map(([k, v]) => `${k}: ${v}`).join(" · ") +
+        ` · skor total butuh semua bagian (belum ada: ${sc.missing.join(", ")})`));
+  } else {
+    heroTop.push(el("div", {}, "Skor Tryout"), bigCount(r.score), el("div", {}, `dari maksimal ${r.maxScore} · ${pct}%`));
+  }
   root.appendChild(el("div", { class: "score-hero" }, [
-    el("div", {}, "Skor Tryout"),
-    bigCount(r.score),
-    el("div", {}, `dari maksimal ${r.maxScore} · ${pct}%`),
+    ...heroTop,
     el("div", { class: "stat-row" }, [
-      el("div", {}, [el("b", { style: "color:#86efac" }, String(r.correct)), "Benar (+4)"]),
-      el("div", {}, [el("b", { style: "color:#fca5a5" }, String(r.wrong)), "Salah (−1)"]),
-      el("div", {}, [el("b", { style: "color:#cbd5e1" }, String(r.empty)), "Kosong (0)"]),
+      el("div", {}, [el("b", { class: "res-ok" }, String(r.correct)), `Benar (${sgn(rsc.correct)})`]),
+      el("div", {}, [el("b", { class: "res-bad" }, String(r.wrong)), `Salah (${sgn(rsc.wrong)})`]),
+      el("div", {}, [el("b", { class: "res-empty" }, String(r.empty)), `Kosong (${sgn(rsc.empty)})`]),
     ]),
+    !TSRules.hasPenalty(rsc) && r.empty > 0
+      ? el("div", { style: "margin-top:8px;font-size:13px" }, `${r.empty} soal kosong = poin yang lepas. Ujian ini tanpa nilai minus, jadi tebakan pun berpeluang benar.`)
+      : null,
   ]));
 
   // ----- Rekor & pencapaian baru -----
@@ -2812,7 +3008,7 @@ function renderResult(r) {
   const table = el("table", { class: "subj" });
   table.appendChild(el("tr", {}, [el("th", {}, "Mata Uji"), el("th", {}, "Benar"), el("th", {}, "Salah"), el("th", {}, "Kosong"), el("th", {}, "Skor"), hasTime ? el("th", {}, "Waktu/soal") : null]));
   Object.entries(r.bySubject).forEach(([subj, d]) => {
-    const sc = d.correct * SCORE.correct + d.wrong * SCORE.wrong;
+    const sc = TSRules.scoreOf(d.correct, d.wrong, d.empty, r.scoring || SCORE);
     table.appendChild(el("tr", {}, [el("td", {}, subj), el("td", {}, String(d.correct)), el("td", {}, String(d.wrong)), el("td", {}, String(d.empty)), el("td", {}, String(sc)),
       hasTime ? el("td", {}, d.total ? fmtDur(d.timeMs / d.total) : "–") : null]));
   });
@@ -2856,8 +3052,9 @@ function renderResult(r) {
       });
       const card = el("div", { class: "card review-q" }, [
         el("div", { class: "q-meta", style: "display:flex;align-items:center;gap:8px" }, [el("strong", {}, `Soal ${no}`), status, el("span", { style: "flex:1" }), star, reportBtn(q.id)]),
+        passageBlock(q, false),
         mathText("div", "q-text", q.text),
-        q.image ? el("img", { class: "q-img", src: q.image, onerror: function () { this.style.display = "none"; } }) : null,
+        q.image ? el("img", { class: "q-img", src: q.image, alt: "gambar soal", onerror: function () { this.style.display = "none"; } }) : null,
       ]);
       q.order.forEach((origIdx, displayIdx) => {
         let cls = "choice";
@@ -2867,12 +3064,12 @@ function renderResult(r) {
         else if (isChosen) cls += " wrong";
         card.appendChild(el("div", { class: cls }, [
           el("div", { class: "key" }, OPT_KEYS[displayIdx]),
-          el("div", { class: "ctext", html: renderMath(q.options[origIdx]) + (isCorrect ? "  ✓ kunci" : (isChosen ? "  ✗ jawabanmu" : "")) }),
+          el("div", { class: "ctext", html: optHtml(q, origIdx) + (isCorrect ? "  ✓ kunci" : (isChosen ? "  ✗ jawabanmu" : "")) }),
         ]));
         const note = optNoteEl(q, origIdx, isCorrect); if (note) card.appendChild(note);
       });
       const trap = recurringTrapBlock(q); if (trap) card.appendChild(trap); // QW2: jebakan langganan
-      if (q.pembahasan) card.appendChild(el("div", { class: "pembahasan" }, [el("strong", {}, "Pembahasan: "), el("span", { html: renderMath(q.pembahasan) })]));
+      card.appendChild(pembahasanBlock(q));
       const sbRes = stepsBlock(q); if (sbRes) card.appendChild(sbRes);
       // Remediasi saat salah/kosong: tautan ke materi topik soal ini.
       if (d == null || q.order[d] !== q.answer) { const rem = remediationLink(q); if (rem) card.appendChild(rem); }
@@ -2926,7 +3123,7 @@ function journalBody(root) {
       mathText("div", "q-text", q.text),
       el("div", { class: "pembahasan" }, [el("strong", {}, "Kunci: "), el("span", { html: renderMath(q.options[q.answer]) })]),
     ]);
-    if (q.pembahasan) card.appendChild(el("div", { class: "pembahasan" }, [el("strong", {}, "Pembahasan: "), el("span", { html: renderMath(q.pembahasan) })]));
+    if (TSRules.stripAnswerLetter(q.pembahasan)) card.appendChild(el("div", { class: "pembahasan" }, [el("strong", {}, "Pembahasan: "), el("span", { html: renderMath(TSRules.stripAnswerLetter(q.pembahasan)) })]));
     const ta = el("textarea", { rows: "2", placeholder: "Catatan: kenapa aku salah? (mis. salah baca soal, lupa rumus…)", style: "margin-top:10px;width:100%" }, store.qnotes[id] || "");
     ta.addEventListener("change", () => {
       const v = ta.value.trim();
@@ -2965,13 +3162,19 @@ function countChart(counts, labels) {
   return wrap;
 }
 // Semua riwayat ujian (lintas paket), terurut waktu — untuk prediksi skor.
-function examHistoryAll() {
+function examHistoryAll(prog = activeProgram()) {
   const all = [];
-  Object.values(store.records).forEach(rec => (rec.history || []).forEach(h => all.push(h)));
+  Object.entries(store.records).forEach(([pkgId, rec]) => {
+    const pkg = pkgById(pkgId);
+    (rec.history || []).forEach(h => {
+      const hp = h.program ? h.program : (pkg ? programOf(pkg) : "");
+      if (!prog || hp === prog) all.push(h);
+    });
+  });
   return all.sort((a, b) => a.date - b.date);
 }
 // Prediksi persentase skor dari riwayat tryout penuh (rata-rata berbobot terbaru + tren).
-// pct di riwayat sudah memperhitungkan penalti tebakan (benar +4, salah -1) → mirip metrik SIMAK.
+// pct di riwayat = skor/maks menurut aturan nilai ruangan saat ujian (SIMAK +4/−1, Bappenas +1/0).
 function predictScoreFromExams() {
   const hist = examHistoryAll();
   if (hist.length < 1) return null;
@@ -2991,16 +3194,22 @@ function predictScoreFromExams() {
   return { pred, lo: Math.max(0, pred - margin), hi: Math.min(100, pred + margin), n: hist.length, margin, source: "exam" };
 }
 // Estimasi skor dari latihan (qstats) — dipakai saat tryout penuh masih sedikit.
-// Akurasi p dipetakan ke skala skor SIMAK: per soal benar +4 / salah -1 (asumsi semua dijawab),
-// sehingga pct = (4p - (1-p)) / 4 = (5p - 1)/4 → dipersen. Margin lebih lebar (bukan kondisi ujian).
+// Akurasi p dipetakan ke persen skor menurut aturan nilai ruangan (asumsi semua dijawab):
+// SIMAK +4/−1 → (5p − 1)/4; Bappenas +1/0 → p. Rentang = interval Wilson 80%.
 function predictScoreFromPractice() {
   let correct = 0, answered = 0;
-  Object.values(store.qstats).forEach(s => { correct += s.correct || 0; answered += (s.correct || 0) + (s.wrong || 0); });
+  roomQStats().forEach(s => { correct += s.correct || 0; answered += (s.correct || 0) + (s.wrong || 0); });
   if (answered < 20) return null; // butuh cukup data agar tidak menyesatkan
-  const p = correct / answered;
-  const pred = Math.max(0, Math.min(100, Math.round(125 * p - 25)));
-  const margin = answered < 50 ? 12 : answered < 120 ? 9 : 7;
-  return { pred, lo: Math.max(0, pred - margin), hi: Math.min(100, pred + margin), n: answered, margin, source: "practice" };
+  const sc = roomScoring(activeProgram());
+  const p = correct / answered, w = TSRules.wilson(correct, answered);
+  const pred = Math.round(TSRules.pctFromAccuracy(p, sc));
+  const lo = Math.round(TSRules.pctFromAccuracy(w.lo, sc)), hi = Math.round(TSRules.pctFromAccuracy(w.hi, sc));
+  return { pred, lo, hi, n: answered, margin: Math.max(pred - lo, hi - pred), source: "practice" };
+}
+// Tampilkan nilai persen prediksi pada skala ruangan (TPA 200–800, TOEFL 310–677) atau sebagai persen.
+function fmtPredValue(pct, prog = activeProgram()) {
+  const scale = roomScale(prog);
+  return scale ? String(TSRules.pctToScale(scale, pct)) : `${pct}%`;
 }
 // Prediksi gabungan: utamakan tryout penuh (paling sahih); jatuh ke estimasi latihan bila kurang.
 function predictScore() {
@@ -3039,13 +3248,13 @@ function focusRecommendation() {
    memaksa retrieval + spacing tepat waktu. Tanpa data/skema baru. */
 function avgMinPerQ() {
   let t = 0, n = 0;
-  Object.values(store.qstats).forEach(s => { if (s.seen) { t += s.timeMs || 0; n += s.seen; } });
+  roomQStats().forEach(s => { if (s.seen) { t += s.timeMs || 0; n += s.seen; } });
   return Math.max(0.5, (n ? t / n : 60000) / 60000);
 }
 function coachActions() {
   const out = [], mpq = avgMinPerQ();
   const estMin = n => Math.max(1, Math.round(Math.min(n, 25) * mpq));
-  const sumSeen = Object.values(store.qstats).reduce((a, s) => a + (s.seen || 0), 0);
+  const sumSeen = roomQStats().reduce((a, s) => a + (s.seen || 0), 0);
 
   if (sumSeen === 0) { // cold start → arahkan ke titik mulai
     if (roomConfig(activeProgram()).features.diagnostic && roomQuestions().length >= 8 && !store.settings.diagnosticDoneAt)
@@ -3098,7 +3307,7 @@ function coachNarrative() {
     if (best.accuracy >= 70) bits.push(`Kekuatanmu di ${best.subject} (${best.accuracy}%).`);
     if (worst !== best) bits.push(`Fokus: ${worst.subject} (${worst.accuracy}%).`);
   }
-  const cal = store.calib;
+  const cal = roomCalib();
   if (cal && cal.sure && cal.sure.n >= 5) {
     const sureAcc = Math.round((cal.sure.correct / cal.sure.n) * 100);
     if (sureAcc < 80) bits.push(`Hati-hati overconfident — saat "Yakin" kamu benar ${sureAcc}%.`);
@@ -3114,7 +3323,7 @@ function dailyGoalCount() {
   return dailyGoalType() === "minutes" ? Math.max(1, Math.round(dailyGoalMinValue() / avgMinPerQ())) : dailyGoalValue();
 }
 function daysUntilExam() {
-  const d = store.settings.examDate;
+  const d = roomSettings().examDate;
   if (!d) return null;
   const end = new Date(d + "T23:59:59").getTime();
   if (isNaN(end)) return null;
@@ -3131,33 +3340,43 @@ function targetStatus(P, T, days) {
   if (perWeek <= 5) return { tone: "mid", status: "🟡 Perlu konsisten — jangan bolong latihan." };
   return { tone: "bad", status: "🔴 Perlu ngebut — tambah porsi harian." };
 }
+// Target disimpan per ruangan, dalam satuan skala ruangan (TPA 200–800, TOEFL 310–677) atau persen.
+function targetRange(prog = activeProgram()) { const sc = roomScale(prog); return sc ? TSRules.scaleRange(sc) : [1, 100]; }
+function targetPct(prog = activeProgram()) { // target → persen internal untuk dibandingkan dengan prediksi
+  const T = roomSettings(prog).targetScore, sc = roomScale(prog);
+  if (T == null) return null;
+  return sc ? Math.round(TSRules.scaleToPct(sc, T)) : T;
+}
 function targetSetupForm() {
-  const dateIn = el("input", { type: "date", value: store.settings.examDate || "" });
-  const tgtIn = el("input", { type: "number", min: "1", max: "100", placeholder: "mis. 75", value: store.settings.targetScore != null ? String(store.settings.targetScore) : "" });
+  const rs = roomSettings(), [tMin, tMax] = targetRange(), scaled = !!roomScale(activeProgram());
+  const dflt = roomConfig(activeProgram()).defaultTarget;
+  const dateIn = el("input", { type: "date", value: rs.examDate || "" });
+  const tgtIn = el("input", { type: "number", min: String(tMin), max: String(tMax), placeholder: dflt ? `mis. ${dflt}` : "mis. 75", value: rs.targetScore != null ? String(rs.targetScore) : "" });
   const save = el("button", { class: "btn sm primary", onclick: () => {
     const dv = dateIn.value, tv = parseInt(tgtIn.value, 10);
-    if (dv) store.settings.examDate = dv; else delete store.settings.examDate;
-    if (tv >= 1 && tv <= 100) store.settings.targetScore = tv; else delete store.settings.targetScore;
+    if (dv) rs.examDate = dv; else delete rs.examDate;
+    if (tv >= tMin && tv <= tMax) rs.targetScore = tv;
+    else { delete rs.targetScore; if (tgtIn.value) toast(`Target harus ${tMin}–${tMax}`); }
     saveStore(); toast("Target tersimpan"); renderStats();
   } }, "Simpan");
   return el("div", { class: "target-form" }, [
-    el("label", {}, [el("span", {}, "Tanggal ujian SIMAK"), dateIn]),
-    el("label", {}, [el("span", {}, "Target skor (%)"), tgtIn]),
+    el("label", {}, [el("span", {}, `Tanggal ujian ${examName()}`), dateIn]),
+    el("label", {}, [el("span", {}, scaled ? `Target skor (${tMin}–${tMax})` : "Target skor (%)"), tgtIn]),
     save,
   ]);
 }
 function targetBlock() {
-  if (store.settings.targetScore == null || !store.settings.examDate) {
+  if (roomSettings().targetScore == null || !roomSettings().examDate) {
     return el("div", { class: "coach-target setup" }, [
       el("div", { class: "ct-title" }, "🎯 Tetapkan target & tanggal ujian"),
-      el("div", { class: "ct-sub" }, "Manajer butuh tujuan: set target skor & tanggal SIMAK untuk melihat trajektori & porsi harianmu."),
+      el("div", { class: "ct-sub" }, `Manajer butuh tujuan: set target skor & tanggal ${examName()} untuk melihat trajektori & porsi harianmu.`),
       targetSetupForm(),
     ]);
   }
-  const pred = predictScore(), P = pred ? pred.pred : null, T = store.settings.targetScore, days = daysUntilExam();
+  const pred = predictScore(), P = pred ? pred.pred : null, T = targetPct(), days = daysUntilExam();
   const wrap = el("div", { class: "coach-target" }, [
     el("div", { class: "ct-head" }, [
-      el("span", {}, P == null ? `Target ${T}%` : `Prediksi ${P}% → Target ${T}%`),
+      el("span", {}, P == null ? `Target ${fmtPredValue(T)}` : `Prediksi ${fmtPredValue(P)} → Target ${fmtPredValue(T)}`),
       el("span", { class: "ct-days" }, days == null ? "" : days > 0 ? `${days} hari lagi` : (days === 0 ? "hari ini!" : "sudah lewat")),
     ]),
   ]);
@@ -3173,7 +3392,7 @@ function targetBlock() {
     perDay = Math.min(perDay, 60);
     wrap.appendChild(el("div", { class: "ct-presc" }, `Saran: jaga ≈${perDay} soal/hari agar review tak menumpuk & progres jalan. Eksekusinya = "Rencana hari ini" di bawah.`));
   }
-  wrap.appendChild(el("p", { class: "q-meta", style: "margin:6px 0 0" }, "Prediksi = estimasi internal, bukan skor resmi SIMAK."));
+  wrap.appendChild(el("p", { class: "q-meta", style: "margin:6px 0 0" }, `Prediksi = estimasi internal, bukan skor resmi ${examName()}.`));
   const det = el("details", { class: "bank-materi" }, [el("summary", {}, "Ubah target & tanggal")]);
   det.appendChild(el("div", { class: "bank-materi-body" }, [targetSetupForm()]));
   wrap.appendChild(det);
@@ -3316,17 +3535,20 @@ function renderStats() {
     const card = el("div", { class: "card", style: "margin-bottom:18px" }, [
       el("h3", { style: "margin-top:0" }, "Prediksi Skor Ujian"),
       el("div", { style: "display:flex;align-items:baseline;gap:10px;flex-wrap:wrap" }, [
-        el("span", { class: "mr-acc " + band.tone, style: "font-size:34px" }, pred.pred + "%"),
-        el("span", { class: "q-meta" }, `kisaran ${pred.lo}–${pred.hi}%`),
+        el("span", { class: "mr-acc " + band.tone, style: "font-size:34px" }, fmtPredValue(pred.pred)),
+        el("span", { class: "q-meta" }, roomScale(activeProgram())
+          ? `rentang ${fmtPredValue(pred.lo)}–${fmtPredValue(pred.hi)} pada skala ${TSRules.scaleRange(roomScale(activeProgram())).join("–")}`
+          : `kisaran ${pred.lo}–${pred.hi}%`),
         el("span", { class: "chip " + (band.tone === "good" ? "" : "yellow"), style: "margin-left:auto" }, `${band.icon} ${band.label}`),
       ]),
       el("div", { class: "meter", style: "margin:10px 0" }, [el("div", { class: "meter-fill " + band.tone, style: `width:${pred.pred}%` })]),
       el("p", { class: "q-meta", style: "margin:0" },
-        pred.source === "practice"
-          ? `Estimasi awal dari ${pred.n} jawaban latihan (dipetakan ke skala penalti +4/−1). Kerjakan tryout penuh untuk prediksi yang lebih akurat — ini estimasi internal, bukan skor resmi SIMAK.`
+        (pred.source === "practice"
+          ? `Estimasi awal dari ${pred.n} jawaban latihan (aturan nilai: ${scoringLabel(roomScoring(activeProgram()))}). Kerjakan tryout penuh untuk prediksi yang lebih akurat.`
           : pred.source === "blend"
-            ? `Gabungan 1 tryout penuh + ${pred.n} jawaban latihan. Tambah tryout penuh agar makin akurat — estimasi internal, bukan skor resmi SIMAK.`
-            : `Estimasi dari ${pred.n} ujian terakhir (terbaru paling berpengaruh). Skor sudah memperhitungkan penalti tebakan — ini estimasi internal, bukan skor resmi SIMAK.`),
+            ? `Gabungan 1 tryout penuh + ${pred.n} jawaban latihan. Tambah tryout penuh agar makin akurat.`
+            : `Estimasi dari ${pred.n} ujian terakhir (terbaru paling berpengaruh), dengan aturan nilai ${examName()}.`)
+        + ` Akurasi = persen benar dari soal yang dijawab; prediksi = perkiraan skor ujian dengan aturan nilainya. Estimasi internal, bukan skor resmi ${examName()}.`),
     ]);
     if (foc && foc.gain >= 1) {
       card.appendChild(el("div", { class: "focus-banner", style: "margin:12px 0 0" }, [
@@ -3356,7 +3578,7 @@ function renderStats() {
   }
 
   // ----- Kalibrasi keyakinan (metakognisi) -----
-  const cal = store.calib, totalCal = cal.sure.n + cal.unsure.n + cal.guess.n;
+  const cal = roomCalib(), totalCal = cal.sure.n + cal.unsure.n + cal.guess.n;
   if (totalCal >= 5) {
     const accOf = c => c.n ? Math.round((c.correct / c.n) * 100) : null;
     const sureAcc = accOf(cal.sure), guessAcc = accOf(cal.guess);
@@ -3551,7 +3773,8 @@ function renderPractice() {
   }
 
   const wrongN = weakQuestionIds().length;
-  const bmN = Object.keys(store.bookmarks).length;
+  const roomIdSet = new Set(roomQuestions().map(q => q.id));
+  const bmN = Object.keys(store.bookmarks).filter(id => roomIdSet.has(id)).length;
   const dueN = dueQuestionIds().length;
   const newN = newQuestionIds().length;
   const leechN = leechQuestionIds().length;
@@ -3599,7 +3822,7 @@ function ladderPickNext() {
 }
 function ladderAppend(q) {
   const ps = practiceState;
-  ps.pool.push(prepareQuestion(q, true));
+  ps.pool.push(prepareQuestion(q, TSRules.shouldShuffle(q, pkgById(q.packageId))));
   ps.answers.push(null); ps.revealed.push(false); ps.pending.push(null);
   ps.confidence.push(null); ps.times.push(0);
 }
@@ -3710,7 +3933,7 @@ function startPractice(mode, opts = {}) {
   else if (mode === "diagnostic") qs = interleaveBySubject(qs); // jaga sebaran kesulitan, hanya selang-seling mata uji
   else qs = interleaveBySubject(qs.slice().sort((a, b) => srsPriority(b.id) - srsPriority(a.id))); // prioritas SRS + selang-seling mata uji
   qs = qs.slice(0, mode === "micro" ? 7 : 25);
-  const prepared = qs.map(q => prepareQuestion(q, true));
+  const prepared = qs.map(q => prepareQuestion(q, TSRules.shouldShuffle(q, pkgById(q.packageId))));
   practiceState = {
     mode, subject: opts.subject || null, title: opts.title || "Latihan",
     pool: prepared, idx: 0,
@@ -3748,6 +3971,7 @@ function renderPracticeSession() {
       isLeech(q.id) ? el("span", { class: "chip yellow", title: "Soal ini sering kamu jawab salah — baca materinya, jangan cuma diulang." }, "🧯 Sering salah") : null,
       el("span", { style: "flex:1" }), bookmarkBtn(q.id), reportBtn(q.id),
     ]),
+    passageBlock(q, true),
     mathText("div", "q-text", q.text),
     q.image ? el("img", { class: "q-img", src: q.image, alt: "gambar soal", onerror: function () { this.style.display = "none"; } }) : null,
   ]);
@@ -3757,7 +3981,7 @@ function renderPracticeSession() {
     else if (displayIdx === (ps.calibrate ? pending : chosen)) cls += " selected";
     const choice = el("div", { class: cls }, [
       el("div", { class: "key" }, OPT_KEYS[displayIdx]),
-      el("div", { class: "ctext", html: renderMath(q.options[origIdx]) + (revealed && origIdx === q.answer ? "  ✓ kunci" : (revealed && displayIdx === chosen ? "  ✗ jawabanmu" : "")) }),
+      el("div", { class: "ctext", html: optHtml(q, origIdx) + (revealed && origIdx === q.answer ? "  ✓ kunci" : (revealed && displayIdx === chosen ? "  ✗ jawabanmu" : "")) }),
     ]);
     if (!revealed) choice.addEventListener("click", () => answerPractice(displayIdx));
     card.appendChild(choice);
@@ -3783,7 +4007,7 @@ function renderPracticeSession() {
   }
   // "Jebakan langgananmu" (QW2): soroti opsi salah yang berulang kali kamu pilih.
   if (revealed) { const trap = recurringTrapBlock(q); if (trap) card.appendChild(trap); }
-  if (revealed && q.pembahasan) card.appendChild(el("div", { class: "pembahasan" }, [el("strong", {}, "Pembahasan: "), el("span", { html: renderMath(q.pembahasan) })]));
+  if (revealed) card.appendChild(pembahasanBlock(q));
   if (revealed) { const sbPr = stepsBlock(q, true); if (sbPr) card.appendChild(sbPr); }
   // Remediasi tepat saat salah/kosong: tautan ke materi topik soal ini.
   if (revealed && (chosen == null || q.order[chosen] !== q.answer)) { const rem = remediationLink(q); if (rem) card.appendChild(rem); }
@@ -3954,7 +4178,7 @@ function renderDiagnosticResult(d) {
     root.appendChild(plan);
   }
 
-  root.appendChild(el("p", { class: "q-meta" }, "Ini potret awal dari sampel soal — estimasi internal untuk memandu, bukan skor resmi SIMAK. Makin banyak kamu berlatih, makin akurat statistikmu."));
+  root.appendChild(el("p", { class: "q-meta" }, `Ini potret awal dari sampel soal — estimasi internal untuk memandu, bukan skor resmi ${examName()}. Makin banyak kamu berlatih, makin akurat statistikmu.`));
   root.appendChild(el("div", { class: "btn-row", style: "margin-top:4px" }, [
     el("button", { class: "btn primary", onclick: () => go("stats") }, "📊 Lihat Statistik"),
     el("button", { class: "btn", onclick: () => go("practice") }, "🏋️ Buka Latihan"),
@@ -4113,7 +4337,7 @@ function progressData() {
   return {
     records: store.records || {}, achievements: store.achievements || {},
     qstats: store.qstats || {}, bookmarks: store.bookmarks || {}, practiceLog: store.practiceLog || [],
-    calib: store.calib || {}, settings: store.settings || {}, daily: store.daily || {},
+    calib: store.calib || {}, calibByRoom: store.calibByRoom || {}, settings: store.settings || {}, daily: store.daily || {},
     dailyMs: store.dailyMs || {}, qnotes: store.qnotes || {}, reports: store.reports || {},
   };
 }
@@ -4134,6 +4358,7 @@ function applyProgress(data, updatedAt) {
   store.qnotes = data.qnotes || {};
   store.reports = data.reports || {};
   if (data.calib) store.calib = data.calib;
+  store.calibByRoom = data.calibByRoom || {};
   if (data.settings) store.settings = data.settings;
   store._updatedAt = updatedAt || 0;
   normalizeStore(store); cacheStore();
