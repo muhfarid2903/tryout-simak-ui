@@ -23,6 +23,7 @@ function programOf(p) { return (p && p.program) ? p.program : PROGRAM_OTHER; }
 //   blueprint — [{ subject, n, minutes }] format ujian asli (target tempo, ringkasan format)
 //   options   — jumlah opsi per soal (validator impor)
 //   defaultTarget — target skor bawaan pada skala ruangan
+//   short     — nama pendek untuk sidebar (opsional; nama penuh tetap di atribut title)
 const ROOMS = {
   "TPA Bappenas": {
     icon: "⚖️", blurb: "Verbal, Kuantitatif, Penalaran · 250 soal · tanpa nilai minus", features: { diagnostic: true },
@@ -53,7 +54,7 @@ const ROOMS = {
     defaultTarget: 500,
   },
   "SIMAK UI":              { icon: "🏛️", blurb: "TPA & Bahasa Inggris ala SIMAK UI",        features: { diagnostic: true } },
-  "SIMAK UI Pascasarjana": { icon: "🎓", blurb: "TPA & Bahasa Inggris untuk seleksi S2/S3", features: { diagnostic: true } },
+  "SIMAK UI Pascasarjana": { icon: "🎓", short: "SIMAK UI Pasca", blurb: "TPA & Bahasa Inggris untuk seleksi S2/S3", features: { diagnostic: true } },
   "TOEFL":                 { icon: "🌐", blurb: "Structure, Written Expression & Reading",   features: { diagnostic: false } },
   "SBMPTN":                { icon: "📚", blurb: "Tes Potensi Skolastik (UTBK)",               features: { diagnostic: true } },
   "UKMPPD (Dokter)":       { icon: "🩺", blurb: "Ilmu klinik untuk uji kompetensi dokter",    features: { diagnostic: false } },
@@ -772,6 +773,60 @@ function el(tag, attrs = {}, children = []) {
   });
   return node;
 }
+/* ---------- Ikon garis (P2-4) ----------
+   Emoji di teks antarmuka diganti ikon SVG Lucide (public/icons.js) secara terpusat lewat
+   MutationObserver, jadi kode render tetap boleh menulis "🔖 Simpan". Isi soal/pembahasan
+   dan emoji perayaan (tak ada di peta) tidak disentuh. Bot Telegram tetap memakai emoji. */
+const ICON_SKIP = ".q-text, .choice .txt, .passage, .pembahasan, .steps-block, .transcript, .opt-explain, .rq-preview, " +
+  "textarea, input, script, style, svg, pre, code, .keep-emoji, [contenteditable]";
+const EMOJI_RE = window.TSIcons ? new RegExp("(?:" + Object.keys(TSIcons.emoji).sort((a, b) => b.length - a.length)
+  .map(e => e.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\uFE0F?", "gu") : null;
+function svgIcon(name, cls = "ico") {
+  const p = window.TSIcons && TSIcons.paths[name];
+  if (!p) return null;
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [k, v] of Object.entries({ viewBox: "0 0 24 24", class: cls, "aria-hidden": "true", focusable: "false", fill: "none",
+    stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round" })) s.setAttribute(k, v);
+  s.innerHTML = p;
+  return s;
+}
+function iconizeText(t) {
+  const str = t.nodeValue;
+  if (!str || !EMOJI_RE.test(str)) return;
+  EMOJI_RE.lastIndex = 0;
+  const parent = t.parentNode;
+  if (!parent) return;
+  if (parent.nodeName === "OPTION" || parent.nodeName === "TITLE") { t.nodeValue = str.replace(EMOJI_RE, "").replace(/^\s+/, ""); return; }
+  const frag = document.createDocumentFragment();
+  let last = 0;
+  str.replace(EMOJI_RE, (m, off) => {
+    if (off > last) frag.appendChild(document.createTextNode(str.slice(last, off)));
+    const name = TSIcons.emoji[m] || TSIcons.emoji[m.replace(/\uFE0F$/, "")];
+    frag.appendChild(svgIcon(name) || document.createTextNode(m));
+    last = off + m.length;
+    return m;
+  });
+  if (last < str.length) frag.appendChild(document.createTextNode(str.slice(last)));
+  parent.replaceChild(frag, t);
+}
+function iconize(root) {
+  if (!EMOJI_RE || !root) return;
+  if (root.nodeType === 3) { const pe = root.parentElement; if (pe && !pe.closest(ICON_SKIP)) iconizeText(root); return; }
+  if (root.nodeType !== 1 || root.closest(ICON_SKIP)) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode: n => n.nodeType === 1 ? (n.matches(ICON_SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP) : NodeFilter.FILTER_ACCEPT,
+  });
+  const texts = [];
+  while (w.nextNode()) texts.push(w.currentNode);
+  texts.forEach(iconizeText);
+}
+if (EMOJI_RE) {
+  new MutationObserver(muts => {
+    for (const m of muts) { if (m.type === "characterData") iconize(m.target); else m.addedNodes.forEach(iconize); }
+  }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  iconize(document.body);
+}
+
 /* Angka skor yang "hidup": naik dari 0 ke nilai akhir saat hasil muncul.
    Menghormati prefers-reduced-motion (langsung tampilkan nilai final). */
 function bigCount(value, suffix = "") {
@@ -893,7 +948,8 @@ function fmtDur(ms) {
   const s = Math.round(ms / 1000);
   if (s < 60) return `${s} dtk`;
   const m = Math.floor(s / 60), r = s % 60;
-  return r ? `${m}m ${r}d` : `${m} mnt`;
+  if (m >= 60) { const h = Math.floor(m / 60), mm = m % 60; return mm ? `${h} jam ${mm} mnt` : `${h} jam`; }
+  return r ? `${m} mnt ${r} dtk` : `${m} mnt`;
 }
 
 /* ---------- Statistik & latihan: helpers ---------- */
@@ -1338,10 +1394,19 @@ function passageOf(q) {
   const pkg = pkgById(q.packageId);
   return pkg && Array.isArray(pkg.passages) ? pkg.passages.find(p => p.id === q.passageId) || null : null;
 }
+// Bahasa isi soal (P2-8): soal berbahasa Inggris ditandai lang="en" agar pembaca layar memakai lafal Inggris.
+const EN_SUBJECT = /Listening|Structure|Written Expression|Reading Comprehension|Bahasa Inggris|English|Vocabulary|Grammar/i;
+function qLang(q) {
+  if (!q) return null;
+  if (q.lang) return q.lang;
+  return EN_SUBJECT.test(q.subject || "") ? "en" : null;
+}
+function withLang(node, q) { const l = qLang(q); if (node && l) node.setAttribute("lang", l); return node; }
+
 function passageBlock(q, open = true) {
   const p = passageOf(q);
   if (!p || (p.audio && p.audio.src)) return null; // bacaan ber-audio = percakapan Listening: teksnya transkrip, jangan tampil
-  const body = el("div", { class: "passage-lines", lang: p.lang || null });
+  const body = el("div", { class: "passage-lines", lang: p.lang || qLang(q) });
   String(p.text || "").split("\n").forEach((ln, i) => body.appendChild(el("div", { class: "pl" }, [
     el("span", { class: "pl-no", "aria-hidden": "true" }, (i + 1) % 5 === 0 ? String(i + 1) : ""),
     el("span", { class: "pl-t", html: renderMath(ln) || "&nbsp;" }),
@@ -1353,6 +1418,13 @@ function passageBlock(q, open = true) {
 // Pembuat node yang isinya mendukung rumus.
 function mathText(tag, cls, raw, extra) { return el(tag, Object.assign({ class: cls, html: renderMath(raw) }, extra || {})); }
 
+// Pengumuman untuk pembaca layar (wilayah aria-live tersembunyi di index.html).
+function announce(msg) {
+  const n = document.getElementById("srAnnounce");
+  if (!n) return;
+  n.textContent = "";
+  setTimeout(() => { n.textContent = msg; }, 50);
+}
 function toast(msg) {
   let t = $(".toast");
   if (!t) { t = el("div", { class: "toast" }); document.body.appendChild(t); }
@@ -1414,10 +1486,77 @@ let homeProgramFilter = ""; // "" = semua program; selain itu = nama program yan
 function setNav(view) {
   document.querySelectorAll(".navbtn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
 }
+/* ---------- Routing URL (P2-7) ----------
+   Hash routing agar tombol Back (Android/browser) kembali ke layar sebelumnya, tiap layar punya
+   judul tab sendiri, dan tautan #/latihan dsb. bisa dibuka langsung. go() menulis hash;
+   popstate memanggil go(). Back saat ujian/latihan berjalan → konfirmasi dulu, tidak langsung keluar. */
+const ROUTES = {
+  lobby: ["lobi", "Pilih ruangan"], home: ["beranda", "Beranda"], practice: ["latihan", "Latihan"], stats: ["statistik", "Statistik"],
+  input: ["input", "Input Soal"], tagbulk: ["tandai", "Tandai Massal"], bank: ["bank", "Bank Soal"], materi: ["materi", "Materi"],
+  achievements: ["pencapaian", "Pencapaian"], examintro: ["persiapan", "Persiapan tryout"], exam: ["ujian", "Ujian"],
+  result: ["hasil", "Hasil tryout"], account: ["akun", "Akun"], adminusers: ["admin-user", "Kelola User"], adminresults: ["admin-hasil", "Hasil Ujian"],
+};
+const ROOM_VIEWS = ["home", "practice", "stats", "materi", "achievements", "bank", "examintro", "exam", "result"];
+let _fromPop = false, _lastResult = null;
+function routeHash(view, arg) {
+  const r = ROUTES[view];
+  if (!r) return "";
+  if (view === "examintro" && arg) return `#/${r[0]}/${encodeURIComponent(arg)}`;
+  if (view === "exam" && examState) return `#/${r[0]}/${encodeURIComponent(examState.pkgId)}`;
+  if (view === "practice" && practiceState) return "#/latihan/sesi";
+  return `#/${r[0]}`;
+}
+function parseHash(h) {
+  const m = /^#\/([\w-]+)(?:\/(.+))?$/.exec(h || "");
+  if (!m) return null;
+  const view = Object.keys(ROUTES).find(v => ROUTES[v][0] === m[1]);
+  if (m[1] === "reset") return { view: "reset", arg: m[2] ? decodeURIComponent(m[2]) : "" };
+  return view ? { view, arg: m[2] ? decodeURIComponent(m[2]) : null } : null;
+}
+function setDocTitle(view) {
+  const r = ROUTES[view];
+  const parts = [view === "account" && !isLoggedIn() ? "Masuk" : r ? r[1] : null, ROOM_VIEWS.includes(view) && activeProgram() ? activeProgram() : null, "Tryout Superr"];
+  document.title = parts.filter(Boolean).join(" · ");
+}
+function syncRoute(view, arg) {
+  setDocTitle(view);
+  const h = routeHash(view, arg);
+  if (!h || _fromPop || location.hash === h) return;
+  // Layar login/lobi paksaan & entri pertama → ganti entri; selebihnya tambah entri riwayat.
+  if (!history.state || view === "account" && !isLoggedIn()) history.replaceState({ v: view }, "", h);
+  else history.pushState({ v: view }, "", h);
+}
+// Buka layar dari hash (dipakai popstate & saat boot). Kembalikan false bila hash tak dikenali.
+function openRoute(r) {
+  if (!r) return false;
+  if (r.view === "reset") { renderPasswordReset(r.arg); return true; }
+  if (r.view === "exam") { if (examState || tryRestoreExam()) go("exam"); else go("home"); return true; }
+  if (r.view === "result") { if (_lastResult) go("result", _lastResult); else go("home"); return true; }
+  if (r.view === "examintro") { if (r.arg && pkgById(r.arg)) go("examintro", r.arg); else go("home"); return true; }
+  if (r.view === "practice") { practiceState = practiceState && r.arg === "sesi" ? practiceState : null; go("practice"); return true; }
+  go(r.view);
+  return true;
+}
+window.addEventListener("popstate", () => {
+  const here = routeHash(currentView);
+  // Dialog terbuka → Back menutupnya saja.
+  const ov = document.querySelector(".modal-overlay");
+  if (ov) { history.pushState({ v: currentView }, "", here); document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); return; }
+  if (examState && currentView === "exam") { history.pushState({ v: "exam" }, "", here); pauseExam(); return; }
+  const r = parseHash(location.hash);
+  if (practiceState && currentView === "practice" && !(r && r.view === "practice" && r.arg === "sesi")) {
+    history.pushState({ v: "practice" }, "", here);
+    confirmModal("Akhiri sesi latihan?", "Jawaban yang sudah dinilai tetap tersimpan.", () => finishPractice(), "Ya, akhiri", { variant: "primary" });
+    return;
+  }
+  _fromPop = true;
+  try { if (!openRoute(r)) go(isLoggedIn() ? "home" : "account"); } finally { _fromPop = false; }
+});
+
 function go(view, arg) {
   document.body.classList.remove("auth-screen"); // renderAccount akan menyalakannya lagi bila belum login
   // Wajib login: selain halaman akun, arahkan ke login bila belum masuk.
-  if (!isLoggedIn() && view !== "account") { currentView = "account"; setNav(""); updateSidebar(); window.scrollTo(0, 0); renderAccount(); return; }
+  if (!isLoggedIn() && view !== "account") { currentView = "account"; setNav(""); updateSidebar(); window.scrollTo(0, 0); renderAccount(); syncRoute("account"); return; }
   // Wajib pilih ruangan dulu: selain Akun & Lobi, arahkan ke Lobi bila belum memilih program.
   if (isLoggedIn() && !activeProgram() && view !== "account" && view !== "lobby" && view !== "exam" && view !== "examintro") view = "lobby";
   // Halaman admin hanya untuk admin.
@@ -1442,6 +1581,8 @@ function go(view, arg) {
   else if (view === "account") renderAccount();
   else if (view === "adminusers") renderAdminUsers();
   else if (view === "adminresults") renderAdminResults();
+  if (view === "result" && arg) _lastResult = arg;
+  syncRoute(view, arg);
 }
 document.getElementById("mainnav").addEventListener("click", e => {
   const btn = e.target.closest(".navbtn");
@@ -1475,7 +1616,8 @@ function updateSidebar() {
     const cfg = roomConfig(activeProgram());
     logo.textContent = cfg.icon;
     bt.innerHTML = "";
-    bt.appendChild(el("h1", {}, activeProgram()));
+    const cfgShort = cfg.short || activeProgram();
+    bt.appendChild(el("div", { class: "brand-name", title: activeProgram() }, cfgShort));
     bt.appendChild(el("span", { class: "brand-sub" }, "Ruangan belajar"));
     if (nav) nav.style.display = "";
     if (!switchBtn && nav) {
@@ -1487,7 +1629,7 @@ function updateSidebar() {
   } else {
     logo.textContent = "TS";
     bt.innerHTML = "";
-    bt.appendChild(el("h1", {}, "Tryout Superr"));
+    bt.appendChild(el("div", { class: "brand-name" }, "Tryout Superr"));
     if (nav) nav.style.display = "none";
     if (switchBtn) switchBtn.style.display = "none";
     // Sidebar Lobi (P1-12): ruangan tersemat + pintasan akun.
@@ -1497,7 +1639,7 @@ function updateSidebar() {
       const pins = pinnedRooms().filter(p => availablePrograms().includes(p));
       ln = el("nav", { id: "lobbyNav", class: "mainnav lobby-nav", "aria-label": "Ruanganku" }, [
         pins.length ? el("div", { class: "nav-section" }, "Ruanganku") : null,
-        ...pins.map(p => el("button", { class: "navbtn", onclick: () => enterRoom(p) }, [el("span", { class: "nav-ico" }, roomConfig(p).icon), el("span", { class: "nav-label" }, p)])),
+        ...pins.map(p => el("button", { class: "navbtn", title: p, onclick: () => enterRoom(p) }, [el("span", { class: "nav-ico" }, roomConfig(p).icon), el("span", { class: "nav-label" }, roomConfig(p).short || p)])),
         el("div", { class: "nav-section" }, "Akun"),
         el("button", { class: "navbtn", onclick: () => go("account") }, [el("span", { class: "nav-ico" }, "👤"), el("span", { class: "nav-label" }, "Akun")]),
       ]);
@@ -1532,7 +1674,7 @@ function roomFormatLine(prog) {
 function renderRoomOnboarding(progs) {
   const root = app();
   root.innerHTML = "";
-  root.appendChild(el("h2", { class: "page-title" }, "Ujian apa yang sedang kamu siapkan?"));
+  root.appendChild(el("h1", { class: "page-title" }, "Ujian apa yang sedang kamu siapkan?"));
   root.appendChild(el("p", { class: "page-sub" }, "Boleh pilih lebih dari satu. Ruangan pilihanmu tampil paling atas."));
   const chosen = new Set(pinnedRooms().filter(p => progs.includes(p)));
   const list = el("div", { class: "card onboard-pick", role: "group", "aria-label": "Pilih ujian" });
@@ -1547,8 +1689,8 @@ function renderRoomOnboarding(progs) {
       const t = el("input", { type: "number", min: String(tMin), max: String(tMax), value: rs.targetScore != null ? String(rs.targetScore) : "",
         placeholder: roomConfig(prog).defaultTarget ? `mis. ${roomConfig(prog).defaultTarget}` : "mis. 75" });
       inputs[prog] = { d, t, tMin, tMax };
-      details.appendChild(el("div", { class: "card", style: "margin-bottom:12px" }, [
-        el("h3", { style: "margin-top:0" }, `${roomConfig(prog).icon} ${prog}`),
+      details.appendChild(el("div", { class: "card mb-12" }, [
+        el("h3", { class: "mt-0" }, `${roomConfig(prog).icon} ${prog}`),
         el("div", { class: "target-form" }, [
           el("label", {}, [el("span", {}, "Tanggal ujian"), d]),
           el("label", {}, [el("span", {}, sc ? `Target skor (${tMin}–${tMax})` : "Target skor (%)"), t]),
@@ -1560,9 +1702,9 @@ function renderRoomOnboarding(progs) {
     const cb = el("input", { type: "checkbox" }); cb.checked = chosen.has(prog);
     cb.addEventListener("change", () => { if (cb.checked) chosen.add(prog); else chosen.delete(prog); drawDetails(); });
     list.appendChild(el("label", { class: "pick-row" }, [cb, el("span", { class: "pick-ic", "aria-hidden": "true" }, roomConfig(prog).icon),
-      el("span", { style: "flex:1" }, [el("strong", {}, prog), el("div", { class: "mode-desc" }, roomFormatLine(prog))])]));
+      el("span", { class: "f-1" }, [el("strong", {}, prog), el("div", { class: "mode-desc" }, roomFormatLine(prog))])]));
   });
-  root.append(list, details, el("div", { class: "btn-row", style: "margin-top:8px" }, [
+  root.append(list, details, el("div", { class: "btn-row mt-8" }, [
     el("button", { class: "btn primary lg", onclick: () => {
       store.settings.pinnedRooms = progs.filter(p => chosen.has(p));
       store.settings.roomsOnboarded = true;
@@ -1595,7 +1737,7 @@ function roomCard(prog, primary) {
     el("div", { class: "room-top" }, [el("span", { class: "room-icon", "aria-hidden": "true" }, cfg.icon), el("h3", {}, prog)]),
     el("p", { class: "room-blurb" }, roomFormatLine(prog)),
     prog2.length ? el("div", { class: "room-progress" }, prog2.join(" · ")) : null,
-    el("button", { class: "btn " + (primary ? "primary" : ""), style: "margin-top:auto", onclick: () => enterRoom(prog) }, primary ? "Lanjut belajar →" : "Masuk"),
+    el("button", { class: "btn  mt-auto" + (primary ? "primary" : ""), onclick: () => enterRoom(prog) }, primary ? "Lanjut belajar →" : "Masuk"),
   ]);
 }
 function renderLobby() {
@@ -1603,7 +1745,7 @@ function renderLobby() {
   root.innerHTML = "";
   const progs = availablePrograms();
   if (progs.length === 0) {
-    root.appendChild(el("h2", { class: "page-title" }, "Ruangan belajar"));
+    root.appendChild(el("h1", { class: "page-title" }, "Ruangan belajar"));
     root.appendChild(isAdmin()
       ? emptyState("📦", "Belum ada paket", "Buat paket & soal di menu Input Soal (akan muncul sebagai ruangan di sini).",
           el("button", { class: "btn primary", onclick: () => { setActiveProgram(PROGRAMS[0]); go("input"); } }, "+ Buat Paket"))
@@ -1615,7 +1757,7 @@ function renderLobby() {
   const last = activeProgram();
   const pins = pinnedRooms().filter(p => progs.includes(p));
   const others = progs.filter(p => !pins.includes(p));
-  root.appendChild(el("h2", { class: "page-title" }, pins.length ? "Ruanganku" : "Mau belajar apa hari ini?"));
+  root.appendChild(el("h1", { class: "page-title" }, pins.length ? "Ruanganku" : "Mau belajar apa hari ini?"));
   root.appendChild(el("div", { class: "lobby-actions" }, [el("button", { class: "linkbtn", onclick: () => renderRoomOnboarding(progs) }, "Atur ujian yang kusiapkan")]));
   const primaryProg = pins.includes(last) ? last : (pins[0] || (progs.includes(last) ? last : null));
   if (pins.length) root.appendChild(el("div", { class: "grid lobby-grid" }, pins.map(p => roomCard(p, p === primaryProg))));
@@ -1734,7 +1876,7 @@ function openGoalSheet() {
         el("div", { class: "quick-picks" }, (byMin ? [15, 30, 45, 60] : [10, 20, 30, 50]).map(n =>
           el("button", { class: "btn" + (n === cur ? " primary" : ""), onclick: () => set(n) }, `${n} ${byMin ? "menit" : "soal"}`))),
         el("div", { style: "display:flex;gap:8px;align-items:center;margin-top:12px" }, [
-          el("span", { class: "q-meta", style: "margin:0" }, "Atau angka lain:"), numIn,
+          el("span", { class: "q-meta m-0" }, "Atau angka lain:"), numIn,
           el("button", { class: "btn", onclick: () => set(parseInt(numIn.value, 10)) }, "Simpan"),
         ]),
       );
@@ -1800,7 +1942,7 @@ function renderHome() {
   root.innerHTML = "";
   const cfg = roomConfig(activeProgram());
   const roomQs = roomQuestions();
-  root.appendChild(el("h2", { class: "page-title" }, `${cfg.icon} ${activeProgram()}`));
+  root.appendChild(el("h1", { class: "page-title" }, `${cfg.icon} ${activeProgram()}`));
 
   if (roomPackages().length === 0) {
     root.appendChild(isAdmin()
@@ -1820,7 +1962,7 @@ function renderHome() {
       el("div", { class: "ns-label" }, "Langkah berikutnya"),
       el("div", { class: "ns-body" }, [
         el("span", { class: "ns-icon", "aria-hidden": "true" }, step.icon),
-        el("div", { style: "flex:1;min-width:0" }, [
+        el("div", { class: "f-1 min-0" }, [
           el("strong", { class: "ns-title" }, step.title),
           el("div", { class: "ns-reason" }, step.reason),
         ]),
@@ -1843,7 +1985,7 @@ function renderHome() {
       { done: false, text: "Terima rencana harian dari pelatih", act: () => go("stats"), label: "Lihat" },
     ].filter(s => !s.hide);
     root.appendChild(el("div", { class: "card onboard" }, [
-      el("h3", { style: "margin-top:0" }, "Mulai dalam 3 langkah"),
+      el("h3", { class: "mt-0" }, "Mulai dalam 3 langkah"),
       el("ol", { class: "onboard-list" }, steps.map(s => el("li", { class: s.done ? "done" : "" }, [
         el("span", {}, (s.done ? "✓ " : "") + s.text),
         s.done ? null : el("button", { class: "btn sm", onclick: s.act }, s.label),
@@ -1853,7 +1995,7 @@ function renderHome() {
 
   root.appendChild(todayStrip());
 
-  root.appendChild(el("h3", { class: "section-title", style: "margin:22px 0 10px" }, "Simulasi di ruangan ini"));
+  root.appendChild(el("h3", { class: "section-title sec-gap" }, "Simulasi di ruangan ini"));
   const grid = el("div", { class: "grid" });
   roomPackages().forEach(p => {
     const n = questionsOf(p.id).length;
@@ -1870,7 +2012,7 @@ function renderHome() {
       el("div", { class: "pkg-meta" }, meta),
       subs.length ? el("div", { class: "pkg-meta" }, subs.map(s =>
         el("span", { class: "tag" }, p.mode === "sections" ? `${s} · ${p.sectionMinutes[s] || DEFAULT_SECTION_MIN}m` : s))) : null,
-      el("div", { class: "btn-row", style: "margin-top:auto" }, [
+      el("div", { class: "btn-row mt-auto" }, [
         el("button", { class: "btn dark", onclick: () => startExam(p.id), disabled: n === 0 || hasPausedExam() ? "" : null,
           title: hasPausedExam() ? "Selesaikan atau batalkan tryout yang tertunda dulu" : null },
           n === 0 ? "Belum ada soal" : "▶ Mulai Tryout"),
@@ -1894,7 +2036,7 @@ function field(label, input, hint) {
 function renderInput(focusPkgId) {
   const root = app();
   root.innerHTML = "";
-  root.appendChild(el("h2", { class: "page-title" }, "Input Soal"));
+  root.appendChild(el("h1", { class: "page-title" }, "Input Soal"));
 
   const select = el("select", { id: "pkgSelect" });
   store.packages.forEach(p => select.appendChild(el("option", { value: p.id }, `${p.name} (${questionsOf(p.id).length} soal)`)));
@@ -1934,7 +2076,7 @@ function renderInputFor(pkgId) {
   // daftar soal
   const qs = questionsOf(pkgId);
   const list = el("div", { class: "card", style: "margin-top:18px;padding:0" });
-  list.appendChild(el("div", { style: "padding:16px 18px;border-bottom:1px solid var(--border);font-weight:700" }, `Daftar Soal (${qs.length})`));
+  list.appendChild(el("div", { class: "card-head" }, `Daftar Soal (${qs.length})`));
   if (qs.length === 0) {
     list.appendChild(el("div", { class: "empty-state", style: "padding:30px" }, "Belum ada soal pada paket ini."));
   } else {
@@ -1994,8 +2136,8 @@ function buildPackageSettings(pkg) {
   const shufQ = el("input", { type: "checkbox", id: "shufQ" }); if (pkg.shuffleQuestions) shufQ.checked = true;
   const shufO = el("input", { type: "checkbox", id: "shufO" }); if (pkg.shuffleOptions) shufO.checked = true;
 
-  return el("div", { class: "card", style: "margin-bottom:18px" }, [
-    el("h3", { style: "margin-top:0" }, "⚙️ Pengaturan Paket"),
+  return el("div", { class: "card mb-18" }, [
+    el("h3", { class: "mt-0" }, "⚙️ Pengaturan Paket"),
     field("Nama paket", el("input", { type: "text", id: "pkgName", value: pkg.name })),
     field("Program tryout", progSel, "kategori paket (mis. TPA Bappenas, TOEFL Bappenas, SIMAK UI)"),
     field("Mode waktu", modeSel),
@@ -2084,7 +2226,7 @@ function buildQuestionForm(pkgId, existing) {
 
   const isEdit = !!existing;
   const form = el("div", { class: "card question-form" }, [
-    el("h3", { style: "margin-top:0" }, isEdit ? "✏️ Edit Soal" : "➕ Tambah Soal"),
+    el("h3", { class: "mt-0" }, isEdit ? "✏️ Edit Soal" : "➕ Tambah Soal"),
     datalist,
     subtopicDatalist,
     field("Mata uji / kategori", subjectInput, "ketik atau pilih"),
@@ -2158,13 +2300,13 @@ function tagBulkRow(q) {
 function renderTagBulk() {
   const root = app();
   root.innerHTML = "";
-  root.appendChild(el("h2", { class: "page-title" }, "Tandai Massal"));
-  root.appendChild(el("button", { class: "btn sm", style: "margin-bottom:12px", onclick: () => go("input") }, "← Kembali ke Input Soal"));
+  root.appendChild(el("h1", { class: "page-title" }, "Tandai Massal"));
+  root.appendChild(el("button", { class: "btn sm mb-12", onclick: () => go("input") }, "← Kembali ke Input Soal"));
 
   const all = store.questions;
   const untagged = all.filter(q => !isTagComplete(q));
   const done = all.length - untagged.length;
-  root.appendChild(el("div", { class: "note", style: "margin-bottom:14px" },
+  root.appendChild(el("div", { class: "note mb-14" },
     all.length ? `${done} dari ${all.length} soal sudah lengkap (sub-topik + kesulitan). Sisa ${untagged.length}.` : "Belum ada soal."));
 
   if (!untagged.length) {
@@ -2177,13 +2319,13 @@ function renderTagBulk() {
   // Tombol percepat: terapkan saran sub-topik otomatis ke soal yang belum punya sub-topik.
   const canSuggest = untagged.filter(q => !q.subtopic && suggestSubtopic(q.subject, q.text)).length;
   if (canSuggest) {
-    root.appendChild(el("div", { class: "btn-row", style: "margin-bottom:14px" }, [
+    root.appendChild(el("div", { class: "btn-row mb-14" }, [
       el("button", { class: "btn primary", onclick: () => {
         let n = 0;
         store.questions.forEach(q => { if (!q.subtopic) { const s = suggestSubtopic(q.subject, q.text); if (s) { q.subtopic = s; n++; } } });
         saveStore(); toast(`${n} sub-topik terisi dari saran — cek & lengkapi kesulitan`); renderTagBulk();
       } }, `✨ Terapkan saran sub-topik (${canSuggest})`),
-      el("span", { class: "hint", style: "align-self:center" }, "tetap bisa diubah manual"),
+      el("span", { class: "hint self-center" }, "tetap bisa diubah manual"),
     ]));
   }
 
@@ -2191,7 +2333,7 @@ function renderTagBulk() {
   const bySubject = {};
   untagged.forEach(q => { const s = q.subject || "Lainnya"; (bySubject[s] = bySubject[s] || []).push(q); });
   Object.entries(bySubject).forEach(([subject, qs]) => {
-    const card = el("div", { class: "card", style: "margin-bottom:16px" }, [el("h3", { style: "margin-top:0" }, `${subject} · ${qs.length} soal`)]);
+    const card = el("div", { class: "card mb-16" }, [el("h3", { class: "mt-0" }, `${subject} · ${qs.length} soal`)]);
     qs.forEach(q => card.appendChild(tagBulkRow(q)));
     root.appendChild(card);
   });
@@ -2293,7 +2435,7 @@ function showImportChoice(data) {
       el("h3", {}, "Impor ditolak"),
       el("p", {}, `File berisi ${np} paket & ${nq} soal, tetapi ada soal yang belum sesuai aturan ruangannya (kunci bisa salah atau format tidak cocok). Perbaiki di file lalu impor ulang.`),
       issueList,
-      el("div", { class: "btn-row", style: "justify-content:flex-end" }, [el("button", { class: "btn primary", onclick: close }, "Mengerti")]),
+      el("div", { class: "btn-row jc-end" }, [el("button", { class: "btn primary", onclick: close }, "Mengerti")]),
     ]));
     overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
     document.body.appendChild(overlay);
@@ -2303,9 +2445,9 @@ function showImportChoice(data) {
     el("h3", {}, "Import data"),
     el("p", {}, `File berisi ${np} paket & ${nq} soal. Pilih cara import:`),
     issueList,
-    el("div", { class: "note", style: "margin-bottom:16px" },
+    el("div", { class: "note mb-16" },
       "Tambahkan = paket baru digabung ke yang sudah ada (data lama aman). Ganti semua = seluruh data sekarang dihapus dan diganti isi file."),
-    el("div", { class: "btn-row", style: "justify-content:flex-end" }, [
+    el("div", { class: "btn-row jc-end" }, [
       el("button", { class: "btn", onclick: close }, "Batal"),
       el("button", { class: "btn danger", onclick: () => {
         store = data; saveStore(); close(); toast("Data diganti seluruhnya"); go("input");
@@ -2328,8 +2470,8 @@ function questionMateri(q) {
   const kids = [];
 
   kids.push(q.pembahasan
-    ? el("div", { class: "pembahasan", style: "margin-top:0" }, [el("strong", {}, "Pembahasan: "), el("span", { html: renderMath(q.pembahasan) })])
-    : el("div", { class: "note", style: "margin-top:0" }, "Belum ada pembahasan untuk soal ini. Tambahkan lewat menu Input Soal → Edit."));
+    ? el("div", { class: "pembahasan mt-0" }, [el("strong", {}, "Pembahasan: "), el("span", { html: renderMath(q.pembahasan) })])
+    : el("div", { class: "note mt-0" }, "Belum ada pembahasan untuk soal ini. Tambahkan lewat menu Input Soal → Edit."));
   const sbBank = stepsBlock(q); if (sbBank) kids.push(sbBank);
 
   if (m) {
@@ -2382,7 +2524,7 @@ function distractorBlock(q) {
 function renderBank() {
   const root = app();
   root.innerHTML = "";
-  root.appendChild(el("h2", { class: "page-title" }, `Bank Soal · ${activeProgram()}`));
+  root.appendChild(el("h1", { class: "page-title" }, `Bank Soal · ${activeProgram()}`));
   if (roomQuestions().length === 0) {
     root.appendChild(emptyState("🗂", "Bank soal ruangan ini kosong", "Belum ada soal untuk program ini.",
       isAdmin() ? el("button", { class: "btn primary", onclick: () => go("input") }, "Input Soal")
@@ -2449,7 +2591,7 @@ function materiContent(subject, count, openTopic) {
     wrap.appendChild(el("p", { class: "materi-intro" },
       "Belum ada materi bawaan untuk jenis soal ini. Pelajari pola soalnya langsung di Bank Soal beserta kunci & pembahasan."));
     if (count != null && count > 0 && isAdmin())
-      wrap.appendChild(el("button", { class: "btn sm", style: "margin-top:8px", onclick: () => go("bank") }, "Lihat soal di Bank Soal →"));
+      wrap.appendChild(el("button", { class: "btn sm mt-8", onclick: () => go("bank") }, "Lihat soal di Bank Soal →"));
     return wrap;
   }
 
@@ -2475,7 +2617,7 @@ function materiContent(subject, count, openTopic) {
   });
 
   if (count != null && count > 0 && isAdmin()) {
-    wrap.appendChild(el("div", { class: "btn-row", style: "margin-top:16px" }, [
+    wrap.appendChild(el("div", { class: "btn-row mt-16" }, [
       el("button", { class: "btn sm", onclick: () => go("bank") }, "Lihat soal di Bank Soal →"),
     ]));
   }
@@ -2491,7 +2633,7 @@ function renderMateri(arg) {
   const root = app();
   root.innerHTML = "";
   document.body.classList.remove("auth-screen");
-  root.appendChild(el("h2", { class: "page-title" }, "Materi"));
+  root.appendChild(el("h1", { class: "page-title" }, "Materi"));
 
   const counts = subjectCounts();
   const subjects = Object.keys(counts);
@@ -2499,7 +2641,7 @@ function renderMateri(arg) {
   // Daftar mata uji yang ditampilkan beserta jumlah soalnya.
   let list;
   if (subjects.length === 0) {
-    root.appendChild(el("div", { class: "note", style: "margin-bottom:16px" },
+    root.appendChild(el("div", { class: "note mb-16" },
       `Bank soal masih kosong. Berikut materi umum jenis soal ${examName()}.`));
     list = Object.keys(MATERI).map(s => ({ subject: s, count: null }));
   } else {
@@ -2546,7 +2688,7 @@ function rerenderAchievements() { if (statsTab === "achievements") renderStats()
 function renderAchievements() {
   const root = app();
   root.innerHTML = "";
-  root.appendChild(el("h2", { class: "page-title" }, "Pencapaian"));
+  root.appendChild(el("h1", { class: "page-title" }, "Pencapaian"));
   achievementsBody(root);
 }
 // Isi Pencapaian (badge + rekor) — bisa ditanam di tab Statistik atau halaman sendiri.
@@ -2574,8 +2716,8 @@ function achievementsBody(root) {
       ]),
     ]));
   });
-  root.appendChild(el("div", { class: "card", style: "margin-bottom:18px" }, [
-    el("h3", { style: "margin-top:0" }, "Badge"),
+  root.appendChild(el("div", { class: "card mb-18" }, [
+    el("h3", { class: "mt-0" }, "Badge"),
     grid,
   ]));
 
@@ -2584,8 +2726,8 @@ function achievementsBody(root) {
   if (recEntries.length === 0) {
     root.appendChild(el("div", { class: "note" }, "Belum ada rekor. Selesaikan sebuah tryout di Beranda untuk mencatat skor tertinggi pertamamu."));
   } else {
-    const card = el("div", { class: "card", style: "padding:0" });
-    card.appendChild(el("div", { style: "padding:16px 18px;border-bottom:1px solid var(--border);font-weight:700" }, "🏅 Rekor Tertinggi per Paket"));
+    const card = el("div", { class: "card p-0" });
+    card.appendChild(el("div", { class: "card-head" }, "🏅 Rekor Tertinggi per Paket"));
     const table = el("table", { class: "subj" });
     table.appendChild(el("tr", {}, [el("th", {}, "Paket"), el("th", {}, "Rekor"), el("th", {}, "%"), el("th", {}, "Percobaan"), el("th", {}, "Tanggal"), el("th", {}, "")]));
     recEntries.forEach(p => {
@@ -2607,7 +2749,7 @@ function achievementsBody(root) {
     card.appendChild(el("div", { class: "table-scroll" }, [table]));
     root.appendChild(card);
 
-    root.appendChild(el("div", { class: "btn-row", style: "margin-top:18px" }, [
+    root.appendChild(el("div", { class: "btn-row mt-18" }, [
       el("button", { class: "btn sm danger", onclick: () => confirmModal("Reset rekor & pencapaian?",
         "Semua rekor skor, riwayat, dan badge yang terbuka akan dihapus permanen. Soal & paket tidak terpengaruh.", () => {
           store.records = {}; store.achievements = {};
@@ -2637,7 +2779,7 @@ function pembahasanBlock(q) {
   const text = TSRules.stripAnswerLetter(q.pembahasan);
   return el("div", { class: "pembahasan" }, [
     el("div", {}, [el("strong", {}, "Kunci: "), el("span", { html: renderMath(answerKeyLine(q)) })]),
-    text ? el("div", { style: "margin-top:6px" }, [el("strong", {}, "Pembahasan: "), el("span", { html: renderMath(text) })]) : null,
+    text ? el("div", { class: "mt-6" }, [el("strong", {}, "Pembahasan: "), el("span", { html: renderMath(text) })]) : null,
   ]);
 }
 // Pembahasan langkah-demi-langkah (opsional): daftar bernomor yang bisa dilipat.
@@ -2684,7 +2826,7 @@ function selfExplainBlock(q) {
   const wrap = el("div", { class: "self-explain" }, [
     el("div", { class: "se-label" }, "✍️ Jelaskan dengan bahasamu sendiri: kenapa kuncinya benar?"),
   ]);
-  const ta = el("textarea", { rows: "2", placeholder: "Menjelaskan ulang pakai kalimatmu sendiri membuat ingatannya jauh lebih melekat…", style: "width:100%" }, store.qnotes[q.id] || "");
+  const ta = el("textarea", { rows: "2", placeholder: "Menjelaskan ulang pakai kalimatmu sendiri membuat ingatannya jauh lebih melekat…", class: "w-full" }, store.qnotes[q.id] || "");
   ta.addEventListener("change", () => {
     const v = ta.value.trim();
     if (v) store.qnotes[q.id] = v; else delete store.qnotes[q.id];
@@ -2722,7 +2864,7 @@ function renderExamIntro(pkgId) {
   const totalMin = sections.reduce((a, s) => a + (s.minutes || 0), 0);
   const isSections = pkg.mode === "sections";
 
-  root.appendChild(el("h2", { class: "page-title" }, pkg.name));
+  root.appendChild(el("h1", { class: "page-title" }, pkg.name));
   root.appendChild(el("p", { class: "page-sub" }, "Siap memulai? Baca dulu aturan singkat di bawah — tryout akan dimulai setelah kamu menekan tombol Mulai."));
 
   // Ringkasan paket
@@ -2920,7 +3062,15 @@ function startTimer() {
     const sec = curSec();
     const remain = Math.max(0, sec.endsAt - Date.now());
     const warn = remain <= 300000 && remain > 60000, danger = remain <= 60000;
-    t.textContent = (danger ? "⚠ " : warn ? "⏳ " : "") + fmtTime(remain);
+    t.textContent = fmtTime(remain);
+    // P2-8: umumkan sisa 10, 5, 1 menit ke pembaca layar (bukan tiap detik).
+    sec.announced = sec.announced || {};
+    for (const mnt of [10, 5, 1]) {
+      if (remain <= mnt * 60000 && remain > (mnt * 60000 - 5000) && !sec.announced[mnt] && sec.minutes > mnt) {
+        sec.announced[mnt] = true;
+        announce(`Sisa waktu ${mnt} menit untuk ${sec.subject || "sesi ini"}.`);
+      }
+    }
     t.classList.toggle("warn", warn);
     t.classList.toggle("danger", danger);
     paintPace();
@@ -2972,7 +3122,7 @@ function renderExam() {
   // Bar ujian satu baris, menempel di atas (P1-1).
   root.appendChild(el("div", { class: "exam-bar", role: "region", "aria-label": "Status ujian" }, [
     el("div", { class: "eb-info" }, [
-      el("div", { class: "eb-sec" }, isSections ? `${short} · ${s.si + 1}/${s.sections.length}` : (s.pkgName || "Tryout")),
+      el("h1", { class: "eb-sec" }, isSections ? `${short} · ${s.si + 1}/${s.sections.length}` : (s.pkgName || "Tryout")),
       el("div", { class: "eb-prog" }, [
         el("span", { id: "progressText" }, ""),
         el("div", { class: "eb-track", "aria-hidden": "true" }, [el("div", { class: "eb-fill", id: "progressFill" })]),
@@ -3008,7 +3158,7 @@ function renderExam() {
         `${i < s.si ? "✓" : i === s.si ? "▶" : "🔒"} ${sc.subject} (${sc.minutes}m)`))));
   }
   sideChildren.push(el("div", { class: "divider" }));
-  sideChildren.push(el("button", { class: "btn dark", style: "width:100%", onclick: confirmFinishSection },
+  sideChildren.push(el("button", { class: "btn dark w-full", onclick: confirmFinishSection },
     isSections && !lastSection ? "Selesaikan Sesi →" : "Selesai & Lihat Hasil"));
   sideChildren.push(el("button", { class: "btn ghost", style: "width:100%;margin-top:6px", onclick: pauseExam }, "Keluar sementara"));
 
@@ -3039,14 +3189,14 @@ function renderQuestion() {
       ]),
     ]),
     examAudioBlock(q, sec, s.si, i),
-    el("div", { class: "q-text", id: qTextId, html: renderMath(q.text) }),
+    el("div", { class: "q-text", id: qTextId, lang: qLang(q), html: renderMath(q.text) }),
     q.image ? el("img", { class: "q-img", src: q.image, alt: "gambar soal", onerror: function () { this.style.display = "none"; } }) : null,
   ]);
   if (programOf(pkgById(q.packageId)).indexOf("TOEFL") === 0) card.setAttribute("lang", "en");
 
   // Opsi = radiogroup dengan roving tabindex (P1-3).
   const chosen = sec.answers[i];
-  const group = el("div", { class: "choices", role: "radiogroup", "aria-labelledby": qTextId });
+  const group = el("div", { class: "choices", role: "radiogroup", "aria-labelledby": qTextId, lang: qLang(q) });
   const pick = (displayIdx) => {
     sec.answers[i] = (sec.answers[i] === displayIdx) ? null : displayIdx;
     _focusChoice = displayIdx;
@@ -3142,7 +3292,7 @@ function reviewButtons(sec, close) {
   if (k >= 0) btns.push(el("button", { class: "btn sm", onclick: () => { close(); goToQuestion(k); } }, "Periksa soal kosong"));
   const f = sec.flags.findIndex(Boolean);
   if (f >= 0) btns.push(el("button", { class: "btn sm", onclick: () => { close(); goToQuestion(f); } }, "Periksa soal ragu"));
-  return btns.length ? el("div", { class: "btn-row", style: "margin-top:10px" }, btns) : null;
+  return btns.length ? el("div", { class: "btn-row mt-10" }, btns) : null;
 }
 function confirmFinishSection() {
   const s = examState, sec = curSec();
@@ -3296,7 +3446,7 @@ function renderResult(r) {
     const tgt = T == null ? "" : pct >= T ? ` · target ${T}% tercapai ✓` : ` · kurang ${T - pct} poin persen dari target ${T}%`;
     heroTop.push(el("div", {}, "Skor Tryout"), bigCount(r.score), el("div", {}, `dari maksimal ${r.maxScore} · ${pct}%${tgt}`));
   }
-  root.appendChild(el("h2", { class: "page-title", style: "font-size:var(--text-xl)" }, r.pkgName || "Hasil tryout"));
+  root.appendChild(el("h1", { class: "page-title pt-sm" }, r.pkgName || "Hasil tryout"));
   root.appendChild(el("div", { class: "score-hero" }, [
     ...heroTop,
     el("div", { class: "stat-row" }, [
@@ -3308,7 +3458,7 @@ function renderResult(r) {
 
   // 2) Tabel per subtes: benar/total, akurasi, kosong, waktu vs target tempo.
   const bp = roomConfig(r.program || "").blueprint;
-  const tableCard = el("div", { class: "card", style: "margin-bottom:18px" }, [el("h3", { style: "margin-top:0" }, "Per subtes")]);
+  const tableCard = el("div", { class: "card mb-18" }, [el("h3", { class: "mt-0" }, "Per subtes")]);
   const table = el("table", { class: "subj" });
   table.appendChild(el("tr", {}, ["Subtes", "Benar", "Akurasi", "Kosong", "Waktu/soal"].map(h => el("th", {}, h))));
   Object.entries(r.bySubject).forEach(([subj, d]) => {
@@ -3323,7 +3473,7 @@ function renderResult(r) {
     ]));
   });
   tableCard.appendChild(el("div", { class: "table-scroll" }, [table]));
-  if (r.totalTimeMs) tableCard.appendChild(el("div", { class: "q-meta", style: "margin-top:10px" }, `Total waktu pengerjaan: ${fmtDur(r.totalTimeMs)}`));
+  if (r.totalTimeMs) tableCard.appendChild(el("div", { class: "q-meta mt-10" }, `Total waktu pengerjaan: ${fmtDur(r.totalTimeMs)}`));
   root.appendChild(tableCard);
 
   // Kumpulkan status per soal untuk "poin yang lepas" dan filter pembahasan.
@@ -3344,15 +3494,15 @@ function renderResult(r) {
   if (sureWrong) lost.push(`${sureWrong} soal salah padahal tidak ditandai ragu — kemungkinan miskonsepsi. Baca pembahasannya dulu.`);
   const slowest = items.filter(x => x.t > 0).sort((a, b) => b.t - a.t).slice(0, 3);
   if (slowest.length && slowest[0].t > 90000) lost.push(`Soal paling lama: ${slowest.map(x => `no. ${x.no} (${fmtDur(x.t)})`).join(", ")}.`);
-  if (lost.length) root.appendChild(el("div", { class: "card lost-card", style: "margin-bottom:18px" }, [
-    el("h3", { style: "margin-top:0" }, "Poin yang lepas"),
+  if (lost.length) root.appendChild(el("div", { class: "card lost-card mb-18" }, [
+    el("h3", { class: "mt-0" }, "Poin yang lepas"),
     el("ul", { class: "intro-list" }, lost.map(t => el("li", {}, t))),
   ]));
 
   // 5) Tindak lanjut.
   const weakest = Object.entries(r.bySubject).filter(([, d]) => d.total)
     .sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total)[0];
-  root.appendChild(el("div", { class: "btn-row", style: "margin:0 0 22px" }, [
+  root.appendChild(el("div", { class: "btn-row mb-22" }, [
     r.wrong + r.empty > 0 ? el("button", { class: "btn primary", onclick: () => startPractice("wrong", { title: "Ulang soal yang salah" }) }, "Latih ulang yang salah sekarang") : null,
     weakest ? el("button", { class: "btn", onclick: () => startPractice("subject", { subject: weakest[0], title: "Latihan " + weakest[0] }) }, `Ulangi subtes terlemah (${weakest[0]})`) : null,
     el("button", { class: "btn", onclick: () => r.custom ? (r.custom.kind === "we" ? startWEQuick() : simulateSubject(r.custom.subject)) : startExam(r.pkgId) },
@@ -3369,7 +3519,7 @@ function renderResult(r) {
     ["all", "Semua", () => true],
   ];
   let active = r.wrong ? "wrong" : r.empty ? "empty" : "all";
-  root.appendChild(el("h3", { style: "margin:8px 0 10px" }, "Pembahasan"));
+  root.appendChild(el("h3", { class: "sec-gap-sm" }, "Pembahasan"));
   const chips = el("div", { class: "filter-chips", role: "group", "aria-label": "Saring pembahasan" });
   const jump = el("div", { class: "nav-grid review-jump", "aria-label": "Lompat ke soal" });
   const list = el("div");
@@ -3380,14 +3530,14 @@ function renderResult(r) {
       el("strong", {}, `Soal ${x.no}`),
       el("span", { class: "st-tag st-" + x.status }, (x.status === "correct" ? "✓ " : x.status === "wrong" ? "✗ " : "○ ") + label),
       x.flag ? el("span", { class: "st-tag st-flag" }, "⚑ Ragu") : null,
-      x.t ? el("span", { class: "q-meta", style: "margin:0" }, fmtDur(x.t)) : null,
+      x.t ? el("span", { class: "q-meta m-0" }, fmtDur(x.t)) : null,
       el("span", { class: "rq-preview" }, truncate(String(q.text).replace(/\{\{[A-E]\|([^{}]+)\}\}/g, "$1").replace(/\$/g, ""), 70)),
     ]);
     const body = el("div", { class: "rq-body" }, [
-      el("div", { class: "q-meta", style: "display:flex;gap:8px;justify-content:flex-end" }, [bookmarkButton(q.id), reportBtn(q.id)]),
+      el("div", { class: "q-meta row-end" }, [bookmarkButton(q.id), reportBtn(q.id)]),
       passageBlock(q, false),
       replayAudioBlock(q),
-      mathText("div", "q-text", q.text),
+      withLang(mathText("div", "q-text", q.text), q),
       q.image ? el("img", { class: "q-img", src: q.image, alt: "gambar soal", onerror: function () { this.style.display = "none"; } }) : null,
     ]);
     q.order.forEach((origIdx, displayIdx) => {
@@ -3462,29 +3612,29 @@ function journalBody(root) {
       el("button", { class: "btn primary", onclick: () => go("practice") }, "Mulai latihan")));
     return;
   }
-  root.appendChild(el("div", { class: "focus-banner", style: "margin-bottom:14px" }, [
+  root.appendChild(el("div", { class: "focus-banner mb-14" }, [
     el("span", { class: "rb-icon" }, "📓"),
-    el("div", { style: "flex:1" }, [
+    el("div", { class: "f-1" }, [
       el("strong", {}, `${ids.length} soal untuk ditinjau`),
-      el("div", { style: "font-size:13px" }, "Baca ulang, tulis kenapa kamu salah, lalu latih lagi. Menjelaskan ke diri sendiri membuat ingatan lebih melekat."),
+      el("div", { class: "fs-13" }, "Baca ulang, tulis kenapa kamu salah, lalu latih lagi. Menjelaskan ke diri sendiri membuat ingatan lebih melekat."),
     ]),
     el("button", { class: "btn sm primary", onclick: () => startPractice("wrong", { title: "Soal yang salah" }) }, "Latih semua"),
   ]));
   const list = el("div");
   ids.slice(0, 50).forEach(id => {
     const q = byId[id], st = store.qstats[id] || {};
-    const card = el("div", { class: "card", style: "margin-bottom:14px" }, [
-      el("div", { class: "q-meta", style: "display:flex;align-items:center;gap:8px;flex-wrap:wrap" }, [
+    const card = el("div", { class: "card mb-14" }, [
+      el("div", { class: "q-meta row-wrap" }, [
         q.subject ? el("span", { class: "tag" }, q.subject) : null,
         st.hcFlag ? el("span", { class: "chip hc-chip" }, "⚠️ Yakin tapi salah") : null,
         isLeech(id) ? el("span", { class: "chip yellow" }, "🧯 Sering salah") : null,
         el("span", {}, `❌ ${st.wrong || 0}× · ✅ ${st.correct || 0}×`),
       ]),
-      mathText("div", "q-text", q.text),
+      withLang(mathText("div", "q-text", q.text), q),
       el("div", { class: "pembahasan" }, [el("strong", {}, "Kunci: "), el("span", { html: renderMath(q.options[q.answer]) })]),
     ]);
     if (TSRules.stripAnswerLetter(q.pembahasan)) card.appendChild(el("div", { class: "pembahasan" }, [el("strong", {}, "Pembahasan: "), el("span", { html: renderMath(TSRules.stripAnswerLetter(q.pembahasan)) })]));
-    const ta = el("textarea", { rows: "2", placeholder: "Catatan: kenapa aku salah? (mis. salah baca soal, lupa rumus…)", style: "margin-top:10px;width:100%" }, store.qnotes[id] || "");
+    const ta = el("textarea", { rows: "2", placeholder: "Catatan: kenapa aku salah? (mis. salah baca soal, lupa rumus…)", class: "mt-10 w-full" }, store.qnotes[id] || "");
     ta.addEventListener("change", () => {
       const v = ta.value.trim();
       if (v) store.qnotes[id] = v; else delete store.qnotes[id];
@@ -3752,7 +3902,7 @@ function targetBlock() {
     perDay = Math.min(perDay, 60);
     wrap.appendChild(el("div", { class: "ct-presc" }, `Saran: jaga ≈${perDay} soal/hari agar review tak menumpuk & progres jalan. Eksekusinya = "Rencana hari ini" di bawah.`));
   }
-  wrap.appendChild(el("p", { class: "q-meta", style: "margin:6px 0 0" }, `Prediksi = estimasi internal, bukan skor resmi ${examName()}.`));
+  wrap.appendChild(el("p", { class: "q-meta mt-6 mb-0" }, `Prediksi = estimasi internal, bukan skor resmi ${examName()}.`));
   const det = el("details", { class: "bank-materi" }, [el("summary", {}, "Ubah target & tanggal")]);
   det.appendChild(el("div", { class: "bank-materi-body" }, [targetSetupForm()]));
   wrap.appendChild(det);
@@ -3766,8 +3916,8 @@ function coachActionRow(a) {
   ]);
 }
 function coachPanel() {
-  const wrap = el("div", { class: "card coach-card", style: "margin-bottom:18px" }, [
-    el("div", { class: "coach-head" }, [el("span", { class: "coach-ic" }, "🧭"), el("h3", { style: "margin:0" }, "Pelatih Belajarmu")]),
+  const wrap = el("div", { class: "card coach-card mb-18" }, [
+    el("div", { class: "coach-head" }, [el("span", { class: "coach-ic" }, "🧭"), el("h3", { class: "m-0" }, "Pelatih Belajarmu")]),
   ]);
   wrap.appendChild(targetBlock()); // PR2: manajer — menuju target & tenggat
   const narr = coachNarrative();
@@ -3812,14 +3962,14 @@ function rebalancePlan() {
 function managerCards() {
   const out = [];
   const wk = weeklyReview();
-  const card = el("div", { class: "card", style: "margin-bottom:18px" }, [el("h3", { style: "margin-top:0" }, "Tinjauan Mingguan")]);
+  const card = el("div", { class: "card mb-18" }, [el("h3", { class: "mt-0" }, "Tinjauan Mingguan")]);
   card.appendChild(el("div", { class: "stat-cards" }, [
     statCard("📆", `${wk.activeDays}/7`, "hari aktif minggu ini"),
     statCard("✍️", wk.answered, "soal minggu ini"),
   ]));
   const reb = rebalancePlan().filter(r => r.pct > 0).slice(0, 4);
   if (reb.length) {
-    card.appendChild(el("div", { class: "coach-plan-label", style: "margin-top:12px" }, "Saran alokasi fokus minggu ini"));
+    card.appendChild(el("div", { class: "coach-plan-label mt-12" }, "Saran alokasi fokus minggu ini"));
     card.appendChild(el("div", { class: "rebal" }, reb.map(r =>
       el("button", { class: "rebal-chip", onclick: () => startPractice("subject", { subject: r.subject, title: "Latihan " + r.subject }) }, `${r.subject} · ${r.pct}%`))));
   }
@@ -3827,9 +3977,9 @@ function managerCards() {
 
   const cov = bankCoverage();
   if (cov.length) {
-    const cc = el("div", { class: "card", style: "margin-bottom:18px" }, [
-      el("h3", { style: "margin-top:0" }, "Cakupan Bank"),
-      el("p", { class: "q-meta", style: "margin-top:0" }, "Berapa banyak bank yang sudah kamu sentuh & kuasai per mata uji."),
+    const cc = el("div", { class: "card mb-18" }, [
+      el("h3", { class: "mt-0" }, "Cakupan Bank"),
+      el("p", { class: "q-meta mt-0" }, "Berapa banyak bank yang sudah kamu sentuh & kuasai per mata uji."),
     ]);
     cov.forEach(c => { // bar utama = dikuasai/total; hijau hanya untuk yang dikuasai (P1-11)
       const mp = c.total ? Math.round((c.mastered / c.total) * 100) : 0;
@@ -3848,7 +3998,7 @@ function managerCards() {
 function renderStats() {
   const root = app();
   root.innerHTML = "";
-  root.appendChild(el("h2", { class: "page-title" }, `Statistik · ${activeProgram()}`));
+  root.appendChild(el("h1", { class: "page-title" }, `Statistik · ${activeProgram()}`));
   if (!["ready", "weak", "habit", "journal", "achievements"].includes(statsTab)) statsTab = "ready";
 
   // Tab (P1-11): Kesiapan | Kelemahan | Kebiasaan, plus Jurnal & Pencapaian.
@@ -3895,17 +4045,17 @@ function renderStats() {
   const pred = predictScore();
   if (pred) {
     const band = readinessBand(pred.pred);
-    const card = el("div", { class: "card", style: "margin-bottom:18px" }, [
-      el("h3", { style: "margin-top:0" }, "Prediksi Skor Ujian"),
-      el("div", { style: "display:flex;align-items:baseline;gap:10px;flex-wrap:wrap" }, [
-        el("span", { class: "mr-acc " + band.tone, style: "font-size:34px" }, fmtPredValue(pred.pred)),
+    const card = el("div", { class: "card mb-18" }, [
+      el("h3", { class: "mt-0" }, "Prediksi Skor Ujian"),
+      el("div", { class: "row-base" }, [
+        el("span", { class: "mr-acc big-num " + band.tone }, fmtPredValue(pred.pred)),
         el("span", { class: "q-meta" }, roomScale(activeProgram())
           ? `rentang ${fmtPredValue(pred.lo)}–${fmtPredValue(pred.hi)} pada skala ${TSRules.scaleRange(roomScale(activeProgram())).join("–")}`
           : `kisaran ${pred.lo}–${pred.hi}%`),
-        el("span", { class: "chip " + (band.tone === "good" ? "" : "yellow"), style: "margin-left:auto" }, `${band.icon} ${band.label}`),
+        el("span", { class: "chip  ml-auto" + (band.tone === "good" ? "" : "yellow") }, `${band.icon} ${band.label}`),
       ]),
-      el("div", { class: "meter", style: "margin:10px 0" }, [el("div", { class: "meter-fill " + band.tone, style: `width:${pred.pred}%` })]),
-      el("p", { class: "q-meta", style: "margin:0" },
+      el("div", { class: "meter my-10" }, [el("div", { class: "meter-fill " + band.tone, style: `width:${pred.pred}%` })]),
+      el("p", { class: "q-meta m-0" },
         (pred.source === "practice"
           ? `Estimasi awal dari ${pred.n} jawaban latihan (aturan nilai: ${scoringLabel(roomScoring(activeProgram()))}). Kerjakan tryout penuh untuk prediksi yang lebih akurat.`
           : pred.source === "blend"
@@ -3920,11 +4070,11 @@ function renderStats() {
   if (sumSeen > 0) {
     const forecast = srsForecast(7);
     const labels = ["Hari ini", "Besok", "+2h", "+3h", "+4h", "+5h", "+6h"];
-    const card = el("div", { class: "card", style: "margin-bottom:18px" }, [
-      el("h3", { style: "margin-top:0" }, "Jadwal Review (Spaced Repetition)"),
+    const card = el("div", { class: "card mb-18" }, [
+      el("h3", { class: "mt-0" }, "Jadwal Review (Spaced Repetition)"),
       countChart(forecast, labels),
     ]);
-    if (dueNow) card.appendChild(el("div", { class: "btn-row", style: "margin-top:12px" }, [
+    if (dueNow) card.appendChild(el("div", { class: "btn-row mt-12" }, [
       el("button", { class: "btn sm primary", onclick: () => startPractice("due", { title: "Review hari ini" }) }, `Mulai review ${dueNow} soal`),
     ]));
     put.habit.push(card);
@@ -3942,10 +4092,10 @@ function renderStats() {
       insight = `Tebakanmu sering tepat (${guessAcc}%) — intuisimu bagus. Perkuat dasarnya agar berubah jadi "Yakin".`;
     // Headline overconfidence: seberapa sering "Yakin" ternyata salah (gap = 100 − akurasi-Yakin).
     const overconf = (sureAcc != null && cal.sure.n >= 5) ? 100 - sureAcc : null;
-    const card = el("div", { class: "card", style: "margin-bottom:18px" }, [
-      el("div", { style: "display:flex;align-items:baseline;gap:10px;flex-wrap:wrap" }, [
-        el("h3", { style: "margin:0" }, "Kalibrasi Keyakinan"),
-        overconf != null ? el("span", { class: "chip " + (overconf <= 20 ? "" : "yellow"), style: "margin-left:auto", title: "Seberapa sering jawaban yang kamu rasa 'Yakin' ternyata salah." }, `🧭 Overconfidence ${overconf}%`) : null,
+    const card = el("div", { class: "card mb-18" }, [
+      el("div", { class: "row-base" }, [
+        el("h3", { class: "m-0" }, "Kalibrasi Keyakinan"),
+        overconf != null ? el("span", { class: "chip  ml-auto" + (overconf <= 20 ? "" : "yellow"), title: "Seberapa sering jawaban yang kamu rasa 'Yakin' ternyata salah." }, `🧭 Overconfidence ${overconf}%`) : null,
       ]),
     ]);
     [["sure", "💪 Yakin"], ["unsure", "🤔 Ragu"], ["guess", "🎲 Tebak"]].forEach(([k, lbl]) => {
@@ -3956,7 +4106,7 @@ function renderStats() {
         el("div", { class: "mr-meta" }, [el("span", {}, `${c.correct} benar / ${c.n} jawaban`)]),
       ]));
     });
-    card.appendChild(el("div", { class: "focus-banner", style: "margin-top:12px" }, [el("span", { class: "rb-icon" }, "🧭"), el("div", { style: "flex:1;font-size:13px" }, insight)]));
+    card.appendChild(el("div", { class: "focus-banner mt-12" }, [el("span", { class: "rb-icon" }, "🧭"), el("div", { class: "f-1 fs-13" }, insight)]));
     put.weak.push(card);
   }
 
@@ -3968,14 +4118,14 @@ function renderStats() {
     mastery.forEach(m => subtopicMastery(m.subject).forEach(t => { if (t.subtopic !== "Umum" && t.answered >= 2 && t.accuracy != null) subs.push({ ...t, subject: m.subject }); }));
     subs.sort((x, y) => x.accuracy - y.accuracy);
     if (subs.length) {
-      const wc = el("div", { class: "card", style: "margin-bottom:18px" }, [el("h3", { style: "margin-top:0" }, "3 sub-topik terlemah")]);
+      const wc = el("div", { class: "card mb-18" }, [el("h3", { class: "mt-0" }, "3 sub-topik terlemah")]);
       subs.slice(0, 3).forEach(t => wc.appendChild(el("div", { class: "mode-row" }, [
-        el("div", { style: "flex:1" }, [el("strong", {}, t.subtopic), el("div", { class: "mode-desc" }, `${t.subject} · akurasi ${t.accuracy}% dari ${t.answered} jawaban`)]),
+        el("div", { class: "f-1" }, [el("strong", {}, t.subtopic), el("div", { class: "mode-desc" }, `${t.subject} · akurasi ${t.accuracy}% dari ${t.answered} jawaban`)]),
         el("button", { class: "btn sm", onclick: () => startPractice("subtopic", { subject: t.subject, subtopic: t.subtopic, title: "Latihan " + t.subtopic }) }, "Latih"),
       ])));
       put.weak.push(wc);
     }
-    const card = el("div", { class: "card", style: "margin-bottom:18px" }, [el("h3", { style: "margin-top:0" }, "Penguasaan per Mata Uji")]);
+    const card = el("div", { class: "card mb-18" }, [el("h3", { class: "mt-0" }, "Penguasaan per Mata Uji")]);
     mastery.forEach(m => {
       const acc = m.accuracy ?? 0, tone = accTone(m.accuracy);
       const row = el("div", { class: "mastery-row" }, [
@@ -3983,7 +4133,7 @@ function renderStats() {
         el("div", { class: "meter" }, [el("div", { class: "meter-fill " + tone, style: `width:${acc}%` })]),
         el("div", { class: "mr-meta" }, [
           el("span", {}, `${m.correct} benar / ${m.answered} dijawab · ${m.attempts}× dikerjakan${m.avgMs ? " · ⏱ " + fmtDur(m.avgMs) + "/soal" : ""}`),
-          el("span", { style: "flex:1" }),
+          el("span", { class: "f-1" }),
           el("button", { class: "btn sm", onclick: () => startPractice("subject", { subject: m.subject, title: "Latihan " + m.subject }) }, "Latih →"),
         ]),
       ]);
@@ -4007,8 +4157,8 @@ function renderStats() {
       if (!acc && fast) return { label: "Cepat tapi ceroboh", icon: "⚡", tone: "bad", tip: "Pelan sedikit & baca soal sampai tuntas sebelum menjawab." };
       return { label: "Perlu perkuat konsep", icon: "📖", tone: "bad", tip: "Buka Materi mata uji ini, lalu latih ulang." };
     };
-    const card = el("div", { class: "card", style: "margin-bottom:18px" }, [
-      el("h3", { style: "margin-top:0" }, "Kecepatan vs Akurasi"),
+    const card = el("div", { class: "card mb-18" }, [
+      el("h3", { class: "mt-0" }, "Kecepatan vs Akurasi"),
     ]);
     sa.slice().sort((a, b) => (a.accuracy ?? 999) - (b.accuracy ?? 999)).forEach(m => {
       const Q = quad(m);
@@ -4031,11 +4181,11 @@ function renderStats() {
     const rec = store.records[p.id];
     if (!rec || !rec.history || !rec.history.length) return;
     const h = rec.history;
-    const card = el("div", { class: "card", style: "margin-bottom:18px" }, [el("h3", { style: "margin-top:0" }, "Tren Skor — " + p.name)]);
+    const card = el("div", { class: "card mb-18" }, [el("h3", { class: "mt-0" }, "Tren Skor — " + p.name)]);
     card.appendChild(barChart(h.map(x => x.pct), h.map(x => "Skor " + x.score)));
     const last = h[h.length - 1];
     const trend = h.length >= 2 ? last.pct - h[h.length - 2].pct : 0;
-    card.appendChild(el("div", { class: "q-meta", style: "margin-top:10px" },
+    card.appendChild(el("div", { class: "q-meta mt-10" },
       `${h.length} percobaan · terbaru ${last.score} (${last.pct}%)` +
       (h.length >= 2 ? (trend >= 0 ? ` · ▲ +${trend}% dari sebelumnya` : ` · ▼ ${trend}% dari sebelumnya`) : "") +
       ` · rekor ${rec.best.score} (${rec.best.pct}%)`));
@@ -4074,13 +4224,13 @@ function openReportModal(qId, onDone) {
   const close = () => overlay.remove();
   const box = el("div", { class: "modal" }, [
     el("h3", {}, "Laporkan soal"),
-    el("p", { class: "q-meta", style: "margin-top:0" }, "Apa yang keliru? Laporanmu membantu admin memperbaiki bank soal."),
+    el("p", { class: "q-meta mt-0" }, "Apa yang keliru? Laporanmu membantu admin memperbaiki bank soal."),
   ]);
-  REPORT_REASONS.forEach(r => box.appendChild(el("button", { class: "btn", style: "width:100%;margin-top:8px;justify-content:flex-start", onclick: () => {
+  REPORT_REASONS.forEach(r => box.appendChild(el("button", { class: "btn w-full mt-8 jc-start", onclick: () => {
     store.reports[qId] = { reason: r, ts: Date.now() }; saveStore(); close();
     if (onDone) onDone(); toast("Terima kasih — soal dilaporkan ke admin");
   } }, r)));
-  box.appendChild(el("div", { class: "btn-row", style: "justify-content:flex-end;margin-top:14px" }, [el("button", { class: "btn sm", onclick: close }, "Batal")]));
+  box.appendChild(el("div", { class: "btn-row jc-end mt-14" }, [el("button", { class: "btn sm", onclick: close }, "Batal")]));
   overlay.appendChild(box);
   overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
   document.body.appendChild(overlay);
@@ -4089,7 +4239,7 @@ function openReportModal(qId, onDone) {
 function modeRow(icon, title, desc, lockedReason, onstart) {
   return el("div", { class: "mode-row" + (lockedReason ? " locked" : "") }, [
     el("span", { class: "mode-ic", "aria-hidden": "true" }, icon),
-    el("div", { style: "flex:1;min-width:0" }, [el("strong", {}, title), el("div", { class: "mode-desc" }, lockedReason || desc)]),
+    el("div", { class: "f-1 min-0" }, [el("strong", {}, title), el("div", { class: "mode-desc" }, lockedReason || desc)]),
     lockedReason ? null : el("button", { class: "btn sm", onclick: onstart }, "Mulai"),
   ]);
 }
@@ -4136,7 +4286,7 @@ function renderPractice() {
   if (practiceState) return renderPracticeSession();
   const root = app();
   root.innerHTML = "";
-  root.appendChild(el("h2", { class: "page-title" }, "Latihan"));
+  root.appendChild(el("h1", { class: "page-title" }, "Latihan"));
 
   const roomQs = roomQuestions();
   if (!roomQs.length) {
@@ -4152,13 +4302,13 @@ function renderPractice() {
     el("div", { class: "ns-label" }, "Disarankan sekarang"),
     el("div", { class: "ns-body" }, [
       el("span", { class: "ns-icon", "aria-hidden": "true" }, a.icon),
-      el("div", { style: "flex:1;min-width:0" }, [el("strong", { class: "ns-title" }, a.title), el("div", { class: "ns-reason" }, `${a.reason} ±${a.minutes} menit.`)]),
+      el("div", { class: "f-1 min-0" }, [el("strong", { class: "ns-title" }, a.title), el("div", { class: "ns-reason" }, `${a.reason} ±${a.minutes} menit.`)]),
     ]),
     el("button", { class: "btn primary lg", onclick: a.run }, "Mulai →"),
   ]));
 
   // Lapis 2: per subtes — baris ringkas dengan bar penguasaan.
-  root.appendChild(el("h3", { class: "section-title", style: "margin:22px 0 10px" }, "Per subtes"));
+  root.appendChild(el("h3", { class: "section-title sec-gap" }, "Per subtes"));
   const mast = {}; subjectMastery().forEach(m => { mast[m.subject] = m; });
   const subjects = [...new Set(roomQs.map(q => q.subject || "Lainnya"))];
   const bpSubs = roomSubjects(activeProgram()) || [];
@@ -4168,8 +4318,8 @@ function renderPractice() {
     const n = roomQs.filter(q => (q.subject || "Lainnya") === s).length;
     const m = mast[s], accv = m && m.accuracy != null ? m.accuracy : null;
     subjList.appendChild(el("div", { class: "subj-row" }, [
-      el("div", { style: "flex:1;min-width:0" }, [
-        el("div", { class: "subj-head" }, [el("strong", {}, s), el("span", { class: "q-meta", style: "margin:0" }, `${n} soal${accv != null ? ` · akurasi ${accv}%` : " · belum dicoba"}`)]),
+      el("div", { class: "f-1 min-0" }, [
+        el("div", { class: "subj-head" }, [el("strong", {}, s), el("span", { class: "q-meta m-0" }, `${n} soal${accv != null ? ` · akurasi ${accv}%` : " · belum dicoba"}`)]),
         el("div", { class: "meter", "aria-hidden": "true" }, [el("div", { class: "meter-fill " + accTone(accv), style: `width:${accv || 0}%` })]),
       ]),
       el("button", { class: "btn sm", onclick: () => startPractice("subject", { subject: s, title: "Latihan " + s }) }, "Latih"),
@@ -4194,7 +4344,7 @@ function renderPractice() {
   if (pg) special.push(modeRow("📖", "Satu bacaan", `Satu bacaan utuh dengan ${pg.length} soalnya, seperti di Reading.`, null,
     () => startPractice("passage", { title: "Satu bacaan", ids: pg.map(q => q.id) })));
   if (special.length) {
-    root.appendChild(el("h3", { class: "section-title", style: "margin:22px 0 10px" }, `Format ${examName()}`));
+    root.appendChild(el("h3", { class: "section-title sec-gap" }, `Format ${examName()}`));
     root.appendChild(el("div", { class: "card mode-list" }, special));
   }
 
@@ -4394,14 +4544,14 @@ function renderPracticeSession() {
 
   root.appendChild(el("div", { class: "exam-header" }, [
     el("div", {}, [
-      el("h2", { class: "page-title", style: "margin:0;font-size:var(--text-xl)" }, ps.title),
+      el("h1", { class: "page-title pt-sm m-0" }, ps.title),
       el("div", { class: "q-meta" }, `Soal ${i + 1} dari ${practiceTotal()} · ✓ ${ps.correct} · ✗ ${ps.wrong}`
         + (ps.ladder && DIFFICULTY[q.difficulty] ? ` · ${DIFFICULTY[q.difficulty].icon} ${DIFFICULTY[q.difficulty].label}` : "")),
     ]),
     ps.drill && !revealed ? el("div", { class: "timer", id: "drillTimer", role: "timer" }, `${Math.round(tgt)}`) : null,
     el("button", { class: "btn sm", onclick: () => finishPractice() }, "Akhiri"),
   ]));
-  root.appendChild(el("div", { class: "meter", style: "margin-bottom:14px" }, [el("div", { class: "meter-fill good", style: `width:${Math.round((answeredCount / Math.max(1, practiceTotal())) * 100)}%` })]));
+  root.appendChild(el("div", { class: "meter mb-14" }, [el("div", { class: "meter-fill good", style: `width:${Math.round((answeredCount / Math.max(1, practiceTotal())) * 100)}%` })]));
 
   const card = el("div", { class: "card", id: "practiceMain" });
   if (programOf(pkgById(q.packageId)).indexOf("TOEFL") === 0) card.setAttribute("lang", "en");
@@ -4421,17 +4571,17 @@ function renderPracticeSession() {
     ]));
   }
 
-  card.appendChild(el("div", { class: "q-meta", style: "display:flex;align-items:center;gap:8px;flex-wrap:wrap" }, [
+  card.appendChild(el("div", { class: "q-meta row-wrap" }, [
     q.subject ? el("span", { class: "tag" }, q.subject) : null,
     isLeech(q.id) ? el("span", { class: "chip yellow", title: "Soal ini sering kamu jawab salah — baca materinya, jangan cuma diulang." }, "🧯 Sering salah") : null,
-    el("span", { style: "flex:1" }), bookmarkBtn(q.id), reportBtn(q.id),
+    el("span", { class: "f-1" }), bookmarkBtn(q.id), reportBtn(q.id),
   ]));
   const pb = passageBlock(q, !revealed); if (pb) card.appendChild(pb);
   const ab = replayAudioBlock(q); if (ab) card.appendChild(ab);
-  card.appendChild(el("div", { class: "q-text", id: "pq-text", html: renderMath(q.text) }));
+  card.appendChild(el("div", { class: "q-text", id: "pq-text", lang: qLang(q), html: renderMath(q.text) }));
   if (q.image) card.appendChild(el("img", { class: "q-img", src: q.image, alt: "gambar soal", onerror: function () { this.style.display = "none"; } }));
 
-  const group = el("div", { class: "choices", role: revealed ? null : "radiogroup", "aria-labelledby": "pq-text" });
+  const group = el("div", { class: "choices", role: revealed ? null : "radiogroup", "aria-labelledby": "pq-text", lang: qLang(q) });
   const sel = ps.calibrate ? pending : chosen;
   q.order.forEach((origIdx, displayIdx) => {
     let cls = "choice";
@@ -4482,23 +4632,23 @@ function renderPracticeSession() {
     if (wrongOrEmpty) card.appendChild(el("details", { class: "se-details" }, [el("summary", {}, "✍️ Jelaskan dengan kata-katamu (opsional)"), selfExplainBlock(q)]));
     const lastQ = practiceAtEnd();
     card.appendChild(el("div", { class: "practice-next" }, [
-      el("span", { class: "q-meta", style: "margin:0" }, "Tekan Enter untuk lanjut"),
+      el("span", { class: "q-meta m-0" }, "Tekan Enter untuk lanjut"),
       el("button", { class: "btn dark", id: "practiceNextBtn", onclick: () => lastQ ? finishPractice() : nextPractice() }, lastQ ? "Selesai →" : "Lanjut →"),
     ]));
   } else if (ps.calibrate && pending != null) {
-    card.appendChild(el("div", { class: "q-meta", style: "margin-top:16px" }, "Seberapa yakin dengan jawaban ini?"));
-    card.appendChild(el("div", { class: "btn-row", style: "margin-top:8px" }, [
+    card.appendChild(el("div", { class: "q-meta mt-16" }, "Seberapa yakin dengan jawaban ini?"));
+    card.appendChild(el("div", { class: "btn-row mt-8" }, [
       el("button", { class: "btn", onclick: () => pickConfidence("sure") }, "💪 Yakin (Y)"),
       el("button", { class: "btn", onclick: () => pickConfidence("unsure") }, "🤔 Ragu (R)"),
       el("button", { class: "btn", onclick: () => pickConfidence("guess") }, "🎲 Tebak (T)"),
-      el("span", { style: "flex:1" }),
+      el("span", { class: "f-1" }),
       el("button", { class: "btn sm", onclick: () => skipPractice() }, "Lewati →"),
     ]));
   } else {
     const nOpt = q.order.length;
-    card.appendChild(el("div", { class: "btn-row", style: "margin-top:18px" }, [
-      el("div", { class: "q-meta kbd-hint-inline", style: "align-self:center" }, `Pilih jawaban (tombol 1–${nOpt} / A–${OPT_KEYS[nOpt - 1]}).`),
-      el("span", { style: "flex:1" }),
+    card.appendChild(el("div", { class: "btn-row mt-18" }, [
+      el("div", { class: "q-meta kbd-hint-inline self-center" }, `Pilih jawaban (tombol 1–${nOpt} / A–${OPT_KEYS[nOpt - 1]}).`),
+      el("span", { class: "f-1" }),
       el("button", { class: "btn", onclick: () => skipPractice() }, "Lewati →"),
     ]));
   }
@@ -4617,7 +4767,7 @@ function renderDiagnosticResult(d) {
   }
 
   // Peta kemampuan per mata uji (terlemah di atas).
-  const map = el("div", { class: "card", style: "margin-bottom:18px" }, [el("h3", { style: "margin-top:0" }, "Peta Kemampuan per Mata Uji")]);
+  const map = el("div", { class: "card mb-18" }, [el("h3", { class: "mt-0" }, "Peta Kemampuan per Mata Uji")]);
   d.subjects.forEach(s => {
     const tone = accTone(s.accuracy), a = s.accuracy ?? 0;
     map.appendChild(el("div", { class: "mastery-row" }, [
@@ -4625,7 +4775,7 @@ function renderDiagnosticResult(d) {
       el("div", { class: "meter" }, [el("div", { class: "meter-fill " + tone, style: `width:${a}%` })]),
       el("div", { class: "mr-meta" }, [
         el("span", {}, `${s.correct}/${s.answered} benar`),
-        el("span", { style: "flex:1" }),
+        el("span", { class: "f-1" }),
         el("button", { class: "btn sm", onclick: () => startPractice("subject", { subject: s.subject, title: "Latihan " + s.subject }) }, "Latih →"),
       ]),
     ]));
@@ -4635,7 +4785,7 @@ function renderDiagnosticResult(d) {
   // Per level kesulitan (bedakan masalah fondasi vs naik-level).
   const diffRows = DIFFICULTY_LEVELS.filter(v => d.byDiff[v].a > 0);
   if (diffRows.length) {
-    const card = el("div", { class: "card", style: "margin-bottom:18px" }, [el("h3", { style: "margin-top:0" }, "Per Level Kesulitan")]);
+    const card = el("div", { class: "card mb-18" }, [el("h3", { class: "mt-0" }, "Per Level Kesulitan")]);
     diffRows.forEach(v => {
       const o = d.byDiff[v], a = Math.round((o.c / o.a) * 100), tone = accTone(a);
       card.appendChild(el("div", { class: "mastery-row" }, [
@@ -4650,14 +4800,14 @@ function renderDiagnosticResult(d) {
   // Rencana belajar: 2 mata uji terlemah + ajakan ke materi sub-topik terlemah.
   const weak = d.subjects.filter(s => s.accuracy != null).slice(0, 2);
   if (weak.length) {
-    const plan = el("div", { class: "card", style: "margin-bottom:18px" }, [el("h3", { style: "margin-top:0" }, "Rencana Belajarmu")]);
+    const plan = el("div", { class: "card mb-18" }, [el("h3", { class: "mt-0" }, "Rencana Belajarmu")]);
     weak.forEach(s => plan.appendChild(el("div", { class: "focus-banner", style: "margin-bottom:10px" }, [
       el("span", { class: "rb-icon" }, "🎯"),
-      el("div", { style: "flex:1" }, [el("strong", {}, s.subject), el("div", { style: "font-size:13px" }, `Akurasi ${s.accuracy}% — mulai dari sini.`)]),
+      el("div", { class: "f-1" }, [el("strong", {}, s.subject), el("div", { class: "fs-13" }, `Akurasi ${s.accuracy}% — mulai dari sini.`)]),
       el("button", { class: "btn sm primary", onclick: () => startPractice("subject", { subject: s.subject, title: "Latihan " + s.subject }) }, "Latih"),
     ])));
     const wt = d.subtopics[0];
-    if (wt) plan.appendChild(el("div", { class: "remediation", style: "margin-top:0" }, [
+    if (wt) plan.appendChild(el("div", { class: "remediation mt-0" }, [
       el("span", { class: "rem-ic" }, "📘"),
       el("span", { class: "rem-txt" }, `Sub-topik terlemah: ${wt.subtopic} (${wt.accuracy}%)`),
       el("button", { class: "btn sm", onclick: () => go("materi", { subject: wt.subject, topic: wt.subtopic }) }, "Buka materi"),
@@ -4693,7 +4843,7 @@ function renderPracticeSummary(s) {
     ]),
   ]));
   const wrongIds = (s.wrongItems || []).map(x => x.q.id);
-  root.appendChild(el("div", { class: "btn-row", style: "margin:18px 0" }, [
+  root.appendChild(el("div", { class: "btn-row my-18" }, [
     wrongIds.length ? el("button", { class: "btn primary", onclick: () => startPractice("ids", { ids: wrongIds, title: "Ulangi yang salah" }) }, `Ulangi yang salah (${wrongIds.length})`) : null,
     el("button", { class: wrongIds.length ? "btn" : "btn primary", onclick: () => startPractice(s.mode, { subject: s.subject, title: s.title, ids: s.ids }) }, "Latihan lagi"),
     el("button", { class: "btn ghost", onclick: () => go("practice") }, "Pilih latihan lain"),
@@ -4707,7 +4857,7 @@ function renderPracticeSummary(s) {
           el("strong", {}, `${n + 1}.`), el("span", { class: "st-tag st-wrong" }, `✗ pilih ${OPT_KEYS[x.chosen]}, kunci ${OPT_KEYS[q.order.indexOf(q.answer)]}`),
           el("span", { class: "rq-preview" }, truncate(String(q.text).replace(/\{\{[A-E]\|([^{}]+)\}\}/g, "$1").replace(/\$/g, ""), 80)),
         ]),
-        el("div", { class: "rq-body" }, [mathText("div", "q-text", q.text), pembahasanBlock(q)]),
+        el("div", { class: "rq-body" }, [withLang(mathText("div", "q-text", q.text), q), pembahasanBlock(q)]),
       ]));
     });
   }
@@ -4934,14 +5084,14 @@ function renderAccount() {
 
   if (isLoggedIn()) {
     document.body.classList.remove("auth-screen");
-    root.appendChild(el("h2", { class: "page-title" }, "Akun"));
+    root.appendChild(el("h1", { class: "page-title" }, "Akun"));
     const panel = el("div", { class: "card", style: "max-width:520px" }, [
       el("div", { class: "q-meta" }, "Masuk sebagai"),
       el("div", { style: "display:flex;align-items:center;gap:10px;margin:2px 0 12px" }, [
-        el("h3", { style: "margin:0" }, authEmail() || "—"),
+        el("h3", { class: "m-0" }, authEmail() || "—"),
         el("span", { class: "role-badge " + (isAdmin() ? "admin" : "user") }, isAdmin() ? "ADMIN" : "USER"),
       ]),
-      el("div", { id: "syncStatus", class: "q-meta", style: "margin-bottom:14px" }, "Sinkron otomatis aktif."),
+      el("div", { id: "syncStatus", class: "q-meta mb-14" }, "Sinkron otomatis aktif."),
       el("div", { class: "btn-row" }, [
         el("button", { class: "btn primary", onclick: async () => { setSyncStatus("Menyinkronkan…"); await syncOnLogin(); setSyncStatus("Selesai disinkron ✓ " + fmtDate(Date.now())); } }, "🔄 Sinkronkan sekarang"),
         el("button", { class: "btn danger", onclick: () => confirmModal("Keluar dari akun?", "Kamu perlu masuk lagi untuk memakai aplikasi.", () => { doLogout(); toast("Berhasil keluar"); }, "Ya, keluar") }, "Keluar"),
@@ -4964,16 +5114,16 @@ function renderAccount() {
   document.body.classList.add("auth-screen");
   const emailIn = el("input", { type: "text", id: "accEmail", placeholder: "nama@email.com", autocomplete: "username" });
   const passIn = el("input", { type: "password", id: "accPass", placeholder: "Minimal 6 karakter", autocomplete: "current-password" });
-  const msg = el("div", { class: "auth-msg", style: "min-height:18px;color:var(--red)" }, "");
+  const msg = el("div", { class: "auth-msg", role: "alert" }, "");
   let mode = "login";
   const submit = async (m) => {
     const email = emailIn.value.trim(), password = passIn.value;
-    msg.style.color = "var(--red)"; msg.textContent = "";
+    msg.className = "auth-msg"; msg.textContent = "";
     if (!email || !password) { msg.textContent = "Isi email & password."; return; }
     try {
       const out = await api(m === "register" ? "/register" : "/login", { method: "POST", body: { email, password } });
       setAuth(out.token, out.email, out.role);
-      msg.style.color = "var(--green)";
+      msg.className = "auth-msg ok";
       msg.textContent = "Berhasil. Menyiapkan data…";
       await syncOnLogin({ silent: true });
       updateAccountNav();
@@ -4982,8 +5132,9 @@ function renderAccount() {
     } catch (e) { msg.textContent = e.message; }
   };
 
-  const title = el("h2", { class: "auth-title" }, "Masuk");
-  const sub = el("p", { class: "auth-sub" }, "Masuk untuk mulai belajar. Progresmu tersimpan & sinkron di semua perangkat.");
+  const VALUE = "Latihan TPA dan TOEFL Bappenas dengan simulasi waktu nyata, estimasi skor, dan pengulangan terjadwal.";
+  const title = el("h1", { class: "auth-title" }, "Masuk");
+  const sub = el("p", { class: "auth-sub" }, VALUE);
   const submitBtn = el("button", { class: "btn primary auth-submit", onclick: () => submit(mode) }, "Masuk");
   const switchLink = el("button", { class: "auth-link", type: "button" }, "Daftar baru");
   const switchLine = el("p", { class: "auth-foot" }, ["Belum punya akun? ", switchLink]);
@@ -4992,8 +5143,8 @@ function renderAccount() {
     mode = mode === "login" ? "register" : "login";
     const reg = mode === "register";
     title.textContent = reg ? "Daftar Akun" : "Masuk";
-    sub.textContent = reg ? "Buat akun baru untuk menyimpan & menyinkronkan progresmu."
-                          : "Masuk untuk mulai belajar. Progresmu tersimpan & sinkron di semua perangkat.";
+    sub.textContent = reg ? "Buat akun gratis. Progres, jadwal review, dan estimasi skormu tersimpan di semua perangkat." : VALUE;
+    forgot.hidden = reg;
     submitBtn.textContent = reg ? "Daftar" : "Masuk";
     switchLine.replaceChildren(reg ? "Sudah punya akun? " : "Belum punya akun? ", switchLink);
     switchLink.textContent = reg ? "Masuk di sini" : "Daftar baru";
@@ -5001,19 +5152,21 @@ function renderAccount() {
     msg.textContent = "";
   });
   passIn.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(mode); });
+  const forgot = el("button", { class: "auth-link forgot-link", type: "button", onclick: openForgotSheet }, "Lupa sandi?");
 
   const card = el("div", { class: "auth-card" }, [
     el("div", { class: "auth-brand" }, [
       el("span", { class: "logo" }, "TS"),
       el("div", { class: "auth-brand-text" }, [
         el("strong", {}, "Tryout Superr"),
-        el("span", {}, "Persiapan ujian"),
+        el("span", {}, "TPA & TOEFL Bappenas"),
       ]),
     ]),
     title,
     sub,
     field("Email", emailIn),
-    field("Password", passIn),
+    passwordField("Password", passIn),
+    forgot,
     msg,
     submitBtn,
     switchLine,
@@ -5038,7 +5191,7 @@ function telegramCard() {
     card.style.display = "";
     card.appendChild(el("h3", { style: "margin:0 0 4px" }, "🤖 Bot Telegram"));
     if (st.linked) {
-      card.appendChild(el("div", { class: "q-meta", style: "margin-bottom:12px" },
+      card.appendChild(el("div", { class: "q-meta mb-12" },
         `Terhubung${st.tgUsername ? " sebagai @" + st.tgUsername : ""} ✓ — latihan, review jatuh tempo, & pengingat harian di Telegram menyatu dengan progresmu di sini.`));
       card.appendChild(el("div", { class: "btn-row" }, [
         el("a", { class: "btn primary", href: "https://t.me/" + st.botUsername, target: "_blank", rel: "noopener" }, "Buka @" + st.botUsername),
@@ -5051,10 +5204,10 @@ function telegramCard() {
       ]));
       return;
     }
-    card.appendChild(el("div", { class: "q-meta", style: "margin-bottom:12px" },
+    card.appendChild(el("div", { class: "q-meta mb-12" },
       "Latihan soal, review jatuh tempo, statistik, & pengingat harian langsung dari Telegram — progresnya menyatu dengan akun ini."));
     const row = el("div", { class: "btn-row" });
-    const hint = el("div", { class: "q-meta", style: "margin-top:10px" });
+    const hint = el("div", { class: "q-meta mt-10" });
     const makeLink = async () => {
       try {
         const out = await api("/telegram/link", { method: "POST", token: authToken() });
@@ -5078,9 +5231,9 @@ function telegramCard() {
 async function renderAdminUsers() {
   const root = app();
   root.innerHTML = "";
-  root.appendChild(el("h2", { class: "page-title" }, "Kelola User"));
+  root.appendChild(el("h1", { class: "page-title" }, "Kelola User"));
   if (!isAdmin()) { root.appendChild(emptyState("🔒", "Khusus admin", "Halaman ini hanya untuk admin.")); return; }
-  const card = el("div", { class: "card", style: "padding:0;overflow:hidden" }, [el("div", { class: "q-meta", style: "padding:16px" }, "Memuat…")]);
+  const card = el("div", { class: "card p-0 clip" }, [el("div", { class: "q-meta p-16" }, "Memuat…")]);
   root.appendChild(card);
   try {
     const out = await api("/admin/users", { token: authToken() });
@@ -5089,12 +5242,13 @@ async function renderAdminUsers() {
     table.appendChild(el("tr", {}, [el("th", {}, "Email"), el("th", {}, "Peran"), el("th", {}, "Terdaftar"), el("th", {}, "Aksi")]));
     out.users.forEach((u) => {
       const isMe = u.email === authEmail();
-      const action = (u.role === "admin" || isMe)
-        ? el("span", { class: "q-meta" }, isMe ? "(kamu)" : "—")
+      const resetBtn = isMe ? null : el("button", { class: "btn sm", onclick: () => makeResetLink(u) }, "🔑 Tautan reset sandi");
+      const delBtn = (u.role === "admin" || isMe) ? null
         : el("button", { class: "btn sm danger", onclick: () => confirmModal("Hapus user?", `User "${u.email}" beserta seluruh progresnya akan dihapus permanen.`, async () => {
             try { await api("/admin/users/" + u.id, { method: "DELETE", token: authToken() }); toast("User dihapus"); renderAdminUsers(); }
             catch (e) { toast("Gagal: " + e.message); }
           }, "Ya, hapus") }, "Hapus");
+      const action = isMe ? el("span", { class: "q-meta" }, "(kamu)") : el("div", { class: "btn-row" }, [resetBtn, delBtn]);
       table.appendChild(el("tr", {}, [
         el("td", {}, u.email),
         el("td", {}, el("span", { class: "role-badge " + (u.role === "admin" ? "admin" : "user") }, u.role.toUpperCase())),
@@ -5103,12 +5257,93 @@ async function renderAdminUsers() {
       ]));
     });
     card.appendChild(el("div", { class: "table-scroll" }, [table]));
-    card.appendChild(el("div", { class: "q-meta", style: "padding:12px 16px" }, `Total: ${out.users.length} user`));
+    card.appendChild(el("div", { class: "q-meta p-12-16" }, `Total: ${out.users.length} user`));
   } catch (e) {
     card.innerHTML = "";
-    card.appendChild(el("div", { class: "q-meta", style: "padding:16px;color:var(--red)" }, "Gagal memuat: " + e.message));
+    card.appendChild(el("div", { class: "q-meta p-16 text-bad" }, "Gagal memuat: " + e.message));
     handleAuthErr(e);
   }
+}
+
+// Admin membuat tautan reset sandi sekali pakai (30 menit) lalu mengirimkannya sendiri ke user.
+async function makeResetLink(u) {
+  try {
+    const out = await api(`/admin/users/${u.id}/reset-link`, { method: "POST", token: authToken() });
+    const url = `${location.origin}${location.pathname}#/reset/${out.code}`;
+    const box = el("input", { type: "text", readonly: "", value: url, "aria-label": "Tautan reset sandi", class: "w-full" });
+    openSheet(`Tautan reset untuk ${u.email}`, el("div", {}, [
+      el("p", { class: "q-meta" }, "Kirim tautan ini ke user lewat jalur pribadi. Berlaku 30 menit dan hanya bisa dipakai sekali."),
+      box,
+      el("div", { class: "btn-row mt-12" }, [el("button", { class: "btn primary", onclick: async () => {
+        try { await navigator.clipboard.writeText(url); toast("Tautan disalin"); } catch (e) { box.select(); toast("Salin manual (Ctrl/Cmd+C)"); }
+      } }, "Salin tautan")]),
+    ]));
+  } catch (e) { toast("Gagal: " + e.message); handleAuthErr(e); }
+}
+
+// Kolom sandi dengan tombol tampilkan/sembunyikan (P2-10).
+function passwordField(label, input) {
+  const eye = el("button", { type: "button", class: "pass-eye", "aria-label": "Tampilkan sandi", "aria-pressed": "false" });
+  const paint = () => {
+    const shown = input.type === "text";
+    eye.replaceChildren(svgIcon(shown ? "eye-off" : "eye") || document.createTextNode(shown ? "Sembunyikan" : "Lihat"));
+    eye.setAttribute("aria-label", shown ? "Sembunyikan sandi" : "Tampilkan sandi");
+    eye.setAttribute("aria-pressed", String(shown));
+  };
+  eye.addEventListener("click", () => { input.type = input.type === "password" ? "text" : "password"; paint(); input.focus(); });
+  paint();
+  return field(label, el("div", { class: "pass-wrap" }, [input, eye]));
+}
+
+// Lupa sandi: lewat bot Telegram yang sudah tertaut, lewat admin, atau masukkan kode reset.
+function openForgotSheet() {
+  const codeIn = el("input", { type: "text", placeholder: "Tempel kode reset", autocomplete: "one-time-code", "aria-label": "Kode reset" });
+  openSheet("Lupa sandi?", close => el("div", { class: "forgot" }, [
+    el("ol", { class: "forgot-list" }, [
+      el("li", {}, [el("b", {}, "Akun sudah tertaut ke bot Telegram? "), "Kirim ", el("code", {}, "/sandi"), " ke bot. Bot mengirim tautan reset yang berlaku 30 menit."]),
+      el("li", {}, [el("b", {}, "Belum tertaut? "), "Hubungi admin dan sebutkan email akunmu. Admin akan mengirim tautan reset sekali pakai."]),
+    ]),
+    el("div", { class: "field mt-12" }, [el("label", {}, "Sudah punya kode reset?"), el("div", { class: "pass-wrap" }, [codeIn])]),
+    el("button", { class: "btn primary", onclick: () => { const c = codeIn.value.trim().replace(/^.*#\/reset\//, ""); if (c) { close(); history.pushState(null, "", "#/reset/" + c); renderPasswordReset(c); } } }, "Lanjut"),
+  ]));
+}
+
+// Layar buat sandi baru dari tautan/kode reset (tanpa login).
+function renderPasswordReset(code) {
+  const root = app();
+  root.innerHTML = "";
+  document.body.classList.add("auth-screen");
+  currentView = "reset";
+  document.title = "Buat sandi baru · Tryout Superr";
+  const p1 = el("input", { type: "password", placeholder: "Minimal 6 karakter", autocomplete: "new-password" });
+  const p2 = el("input", { type: "password", placeholder: "Ulangi sandi baru", autocomplete: "new-password" });
+  const msg = el("div", { class: "auth-msg", role: "alert" }, "");
+  const submit = async () => {
+    msg.className = "auth-msg";
+    if (p1.value.length < 6) { msg.textContent = "Sandi minimal 6 karakter."; return; }
+    if (p1.value !== p2.value) { msg.textContent = "Kedua sandi belum sama."; return; }
+    try {
+      const out = await api("/password/reset", { method: "POST", body: { code, password: p1.value } });
+      history.replaceState(null, "", location.pathname);
+      toast("Sandi diganti. Silakan masuk" + (out.email ? " sebagai " + out.email : "") + ".");
+      if (isLoggedIn()) doLogout(); else go("account");
+    } catch (e) { msg.textContent = e.message; }
+  };
+  p2.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+  root.appendChild(el("div", { class: "auth-wrap" }, [
+    el("div", { class: "auth-decor", "aria-hidden": "true" }),
+    el("div", { class: "auth-card" }, [
+      el("div", { class: "auth-brand" }, [el("span", { class: "logo" }, "TS"), el("div", { class: "auth-brand-text" }, [el("strong", {}, "Tryout Superr"), el("span", {}, "TPA & TOEFL Bappenas")])]),
+      el("h1", { class: "auth-title" }, "Buat sandi baru"),
+      el("p", { class: "auth-sub" }, code ? "Tautan ini hanya bisa dipakai sekali dan berlaku 30 menit." : "Kode reset tidak ditemukan di tautan."),
+      passwordField("Sandi baru", p1),
+      passwordField("Ulangi sandi baru", p2),
+      msg,
+      el("button", { class: "btn primary auth-submit", onclick: submit, disabled: code ? null : "" }, "Simpan sandi baru"),
+      el("p", { class: "auth-foot" }, [el("button", { class: "auth-link", type: "button", onclick: () => { history.replaceState(null, "", location.pathname); go(isLoggedIn() ? "home" : "account"); } }, "Kembali ke halaman masuk")]),
+    ]),
+  ]));
+  p1.focus();
 }
 
 /* ---------- Admin: hasil ujian semua user ---------- */
@@ -5116,7 +5351,7 @@ async function renderAdminResults() {
   const root = app();
   root.innerHTML = "";
   document.body.classList.remove("auth-screen");
-  root.appendChild(el("h2", { class: "page-title" }, "Hasil Ujian"));
+  root.appendChild(el("h1", { class: "page-title" }, "Hasil Ujian"));
   if (!isAdmin()) { root.appendChild(emptyState("🔒", "Khusus admin", "Halaman ini hanya untuk admin.")); return; }
 
   const status = el("div", { class: "q-meta" }, "Memuat…");
@@ -5149,8 +5384,8 @@ async function renderAdminResults() {
   if (repIds.length) {
     const qById = {}; (store.questions || []).forEach((q) => { qById[q.id] = q; });
     const card = el("div", { class: "card", style: "margin-bottom:18px;border-color:var(--ui-yellow-dark)" }, [
-      el("h3", { style: "margin-top:0" }, `🚩 Soal Dilaporkan (${repIds.length})`),
-      el("p", { class: "q-meta", style: "margin-top:0" }, "Ditandai user sebagai keliru/ambigu. Periksa & perbaiki — laporan hilang setelah user mencabutnya."),
+      el("h3", { class: "mt-0" }, `🚩 Soal Dilaporkan (${repIds.length})`),
+      el("p", { class: "q-meta mt-0" }, "Ditandai user sebagai keliru/ambigu. Periksa & perbaiki — laporan hilang setelah user mencabutnya."),
     ]);
     repIds.sort((a, b) => reports[b].length - reports[a].length).forEach((qId) => {
       const list = reports[qId], q = qById[qId];
@@ -5159,13 +5394,13 @@ async function renderAdminResults() {
         el("div", { class: "q-meta", style: "display:flex;gap:8px;align-items:center;flex-wrap:wrap" }, [
           el("span", { class: "chip yellow" }, `${list.length} laporan`),
           q && q.subject ? el("span", { class: "tag" }, q.subject) : null,
-          el("span", { style: "flex:1" }),
+          el("span", { class: "f-1" }),
           q ? el("button", { class: "btn sm primary", onclick: () => { currentView = "input"; setNav("input"); openEditForm(q.packageId, q.id); } }, "✏️ Perbaiki")
             : el("span", { class: "q-meta" }, "(soal tak ada di kontenmu)"),
         ]),
         q ? mathText("div", "q-text", q.text) : el("div", { class: "q-meta" }, "ID: " + qId),
         q ? el("div", { class: "pembahasan" }, [el("strong", {}, "Kunci: "), el("span", { html: renderMath(q.options[q.answer]) })]) : null,
-        el("div", { class: "q-meta", style: "margin-top:6px" }, "Alasan: " + (reasons.join("; ") || "—")),
+        el("div", { class: "q-meta mt-6" }, "Alasan: " + (reasons.join("; ") || "—")),
       ]));
     });
     root.appendChild(card);
@@ -5185,10 +5420,10 @@ async function renderAdminResults() {
       el("span", { class: "role-badge " + (u.role === "admin" ? "admin" : "user") }, u.role.toUpperCase()),
       el("span", { class: "chip" }, n ? `${n}× tryout` : "belum tryout"),
     ]);
-    const card = el("div", { class: "card", style: "margin-bottom:16px" }, [head]);
-    if (!pids.length) { card.appendChild(el("div", { class: "q-meta", style: "margin-top:8px" }, "Belum mengerjakan tryout.")); return card; }
+    const card = el("div", { class: "card mb-16" }, [head]);
+    if (!pids.length) { card.appendChild(el("div", { class: "q-meta mt-8" }, "Belum mengerjakan tryout.")); return card; }
     pids.sort((a, b) => (recs[b].attempts || 0) - (recs[a].attempts || 0));
-    const table = el("table", { class: "subj", style: "margin-top:12px" });
+    const table = el("table", { class: "subj mt-12" });
     table.appendChild(el("tr", {}, ["Paket", "Rekor", "Skor terakhir", "Percobaan", "Terakhir"].map((h) => el("th", {}, h))));
     pids.forEach((pid) => {
       const r = recs[pid];
@@ -5246,7 +5481,20 @@ const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 function applyThemeIcon() {
   const b = document.getElementById("themeToggle");
   if (b) { const dark = currentTheme() === "dark"; b.innerHTML = dark ? ICON_SUN : ICON_MOON; b.title = dark ? "Beralih ke tema terang" : "Beralih ke tema gelap"; }
+  // Warna bilah status browser/PWA mengikuti tema yang dipilih di app (P2-9).
+  const dark = currentTheme() === "dark";
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.setAttribute("content", dark ? "#0e1726" : "#16243c"); m.removeAttribute("media"); });
 }
+// Versi baru app sudah aktif (service worker diganti) → tawarkan muat ulang (P2-9).
+window.showUpdateBanner = function () {
+  if (document.getElementById("updateBanner")) return;
+  const bar = el("div", { id: "updateBanner", class: "update-banner", role: "status" }, [
+    el("span", {}, "Versi baru tersedia."),
+    el("button", { class: "btn sm primary", onclick: () => { if (examState) { accrueTime(); persistExam(); } location.reload(); } }, "Muat ulang"),
+    el("button", { class: "btn sm ghost", "aria-label": "Tutup", onclick: () => bar.remove() }, "✕"),
+  ]);
+  document.body.appendChild(bar);
+};
 function toggleTheme() {
   const next = currentTheme() === "dark" ? "light" : "dark";
   if (next === "dark") document.documentElement.setAttribute("data-theme", "dark");
@@ -5311,14 +5559,18 @@ document.addEventListener("visibilitychange", async () => {
 
 /* ---------- boot ---------- */
 updateAccountNav();
-if (!isLoggedIn()) {
+const bootRoute = parseHash(location.hash);
+if (bootRoute && bootRoute.view === "reset") {
+  renderPasswordReset(bootRoute.arg);    // tautan reset sandi dari admin / bot (tanpa login)
+} else if (!isLoggedIn()) {
   go("account");                         // wajib login
 } else if (tryRestoreExam()) {
   go("exam");
   toast("Tryout sebelumnya dilanjutkan dari posisi terakhir");
   syncOnLogin({ silent: true });         // segarkan data di latar belakang (tidak mengganggu ujian)
 } else {
-  go("home");
+  const ok = bootRoute && !["exam", "result", "reset"].includes(bootRoute.view) && openRoute(bootRoute);
+  if (!ok) go("home");
   syncOnLogin({ silent: true });         // tarik konten pusat + progres
   maybeRemindReviews();                  // notifikasi bila ada review jatuh tempo (jika diaktifkan)
 }

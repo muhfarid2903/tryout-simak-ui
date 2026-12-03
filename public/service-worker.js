@@ -1,6 +1,7 @@
-/* Service worker Tryout SIMAK UI — cache app-shell agar bisa dibuka offline.
-   Naikkan CACHE_VERSION tiap kali aset inti berubah agar klien mengambil versi baru. */
-const CACHE_VERSION = "tryout-simak-v5";
+/* Service worker Tryout Superr — cache app-shell agar bisa dibuka offline.
+   CACHE_VERSION = tanggal rilis (+ huruf bila rilis >1x sehari). Ganti setiap rilis aset inti;
+   klien yang sedang terbuka mendapat bilah "Versi baru tersedia → Muat ulang". */
+const CACHE_VERSION = "tryout-superr-2026-12-03a";
 // Audio Listening disimpan terpisah (bertahan antar-versi), dibatasi jumlah filenya.
 const AUDIO_CACHE = "tryout-audio-v1";
 const AUDIO_MAX_ENTRIES = 80;
@@ -12,6 +13,11 @@ const CORE_ASSETS = [
   "./style.css",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./icons.js",
+  "./fonts/inter-latin-wght.woff2",
+  "./fonts/fraunces-latin-standard.woff2",
+  "./icons/icon-192.png",
+  "./icons/apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {

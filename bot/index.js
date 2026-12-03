@@ -20,6 +20,16 @@ export async function telegramNotify(chatId, text) {
   try { await bot.send(chatId, text); } catch { /* best effort */ }
 }
 
+// Reset sandi: kode acak sekali pakai; DB hanya menyimpan hash-nya. Dipakai server (admin) & bot (/sandi).
+export const PASSWORD_RESET_TTL_MS = 30 * 60 * 1000;
+export const hashResetCode = (code) => crypto.createHash("sha256").update(String(code)).digest("hex");
+export async function createPasswordResetCode(pool, userId) {
+  const code = crypto.randomBytes(24).toString("base64url"), expiresAt = Date.now() + PASSWORD_RESET_TTL_MS;
+  await pool.query("DELETE FROM password_reset_codes WHERE user_id=$1 OR expires_at<$2", [userId, Date.now()]);
+  await pool.query("INSERT INTO password_reset_codes (code_hash, user_id, expires_at) VALUES ($1,$2,$3)", [hashResetCode(code), userId, expiresAt]);
+  return { code, expiresAt };
+}
+
 export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUrl = "", apiBase, defaultRemindHour = 19, log = console }) {
   if (bot) return bot;
   const api = new TelegramApi(token, { base: apiBase });
@@ -356,6 +366,14 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
       case "pengaturan": case "pengingat": return showSettings(ctx);
       case "akhiri": return endSession(ctx);
       case "putus": return reply(ctx, unlinkConfirmView());
+      case "sandi": { // lupa sandi web → tautan reset sekali pakai (chat ini sudah terbukti milik akun)
+        const { code } = await createPasswordResetCode(pool, ctx.acc.user_id);
+        const link = publicUrl ? `${publicUrl}/#/reset/${code}` : "";
+        return send(ctx.chatId, "🔑 <b>Reset sandi web</b>\n" +
+          (link ? `Buka tautan ini (berlaku 30 menit, sekali pakai):\n${link}` :
+                  `Kode reset (berlaku 30 menit): <code>${code}</code>\nDi halaman masuk pilih <b>Lupa sandi?</b> → <b>Punya kode reset</b>.`) +
+          "\n\nJangan bagikan tautan/kode ini ke siapa pun.");
+      }
       case null: break;
       default: return send(ctx.chatId, "Perintah tidak dikenal. Ketik /bantuan untuk daftar perintah.");
     }
@@ -498,6 +516,7 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
     { command: "ruangan", description: "Ganti ruangan (program)" },
     { command: "pengaturan", description: "Mode keyakinan & jam pengingat" },
     { command: "akhiri", description: "Akhiri sesi latihan berjalan" },
+    { command: "sandi", description: "Lupa sandi web: minta tautan reset" },
     { command: "bantuan", description: "Cara pakai bot" },
   ] }).catch(e => log.warn("⚠️  setMyCommands:", e.message));
 

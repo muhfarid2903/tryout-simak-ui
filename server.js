@@ -6,7 +6,7 @@ import pg from "pg";
 import { fileURLToPath } from "url";
 import path from "path";
 import crypto from "crypto";
-import { startTelegramBot, telegramBotUsername, telegramNotify, TELEGRAM_LINK_TTL_MS } from "./bot/index.js";
+import { startTelegramBot, telegramBotUsername, telegramNotify, TELEGRAM_LINK_TTL_MS, createPasswordResetCode, hashResetCode } from "./bot/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
@@ -57,6 +57,12 @@ const SCHEMA_SQL = `
   -- kode sekali pakai (berlaku 15 menit) untuk menautkan akun web ke Telegram
   CREATE TABLE IF NOT EXISTS telegram_link_codes (
     code TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    expires_at BIGINT NOT NULL
+  );
+  -- reset sandi sekali pakai (dibuat admin atau lewat bot /sandi); yang disimpan hanya hash SHA-256 kodenya
+  CREATE TABLE IF NOT EXISTS password_reset_codes (
+    code_hash TEXT PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     expires_at BIGINT NOT NULL
   );
@@ -205,6 +211,32 @@ app.delete("/api/admin/users/:id", requireDb, auth, adminOnly, async (req, res) 
     await pool.query("DELETE FROM users WHERE id=$1", [id]); // user_data ikut terhapus (ON DELETE CASCADE)
     res.json({ ok: true });
   } catch (e) { console.error(e); res.status(500).json({ error: "Gagal menghapus user" }); }
+});
+
+// Tautan reset sandi untuk satu user (admin mengirimkannya ke user; berlaku 30 menit, sekali pakai).
+app.post("/api/admin/users/:id/reset-link", requireDb, auth, adminOnly, async (req, res) => {
+  try {
+    const id = parseInt(req.params.id, 10);
+    if (!Number.isInteger(id)) return res.status(400).json({ error: "ID tidak valid" });
+    const { rows } = await pool.query("SELECT id FROM users WHERE id=$1", [id]);
+    if (!rows[0]) return res.status(404).json({ error: "User tidak ditemukan" });
+    res.json(await createPasswordResetCode(pool, id)); // { code, expiresAt } — klien menyusun URL dari origin-nya
+  } catch (e) { console.error(e); res.status(500).json({ error: "Gagal membuat tautan reset" }); }
+});
+
+// Ganti sandi memakai kode reset (tanpa login).
+app.post("/api/password/reset", requireDb, async (req, res) => {
+  try {
+    const code = String(req.body.code || ""), password = String(req.body.password || "");
+    if (!/^[\w-]{16,64}$/.test(code)) return res.status(400).json({ error: "Kode reset tidak valid" });
+    if (password.length < 6) return res.status(400).json({ error: "Password minimal 6 karakter" });
+    const { rows } = await pool.query("DELETE FROM password_reset_codes WHERE code_hash=$1 RETURNING user_id, expires_at", [hashResetCode(code)]);
+    if (!rows[0] || Number(rows[0].expires_at) < Date.now()) return res.status(400).json({ error: "Kode reset salah atau kedaluwarsa. Minta kode baru." });
+    await pool.query("UPDATE users SET password_hash=$2 WHERE id=$1", [rows[0].user_id, await bcrypt.hash(password, 10)]);
+    await pool.query("DELETE FROM password_reset_codes WHERE user_id=$1", [rows[0].user_id]);
+    const { rows: u } = await pool.query("SELECT email FROM users WHERE id=$1", [rows[0].user_id]);
+    res.json({ ok: true, email: u[0] && u[0].email });
+  } catch (e) { console.error(e); res.status(500).json({ error: "Gagal mengganti password" }); }
 });
 
 // Rekap hasil ujian seluruh user (rekor & riwayat per paket) — khusus admin.
