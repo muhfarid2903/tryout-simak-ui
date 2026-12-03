@@ -207,6 +207,9 @@ export function feedbackView(L, sess, q, { outcome, timeMs, webUrl }) {
   if (note(q.answer)) blocks.push(`✅ <b>Kenapa ${keyLetter} benar:</b> ${rich(note(q.answer))}`);
   const pemb = TSRules.stripAnswerLetter(q.pembahasan); // "Jawaban: C" basi setelah opsi diacak
   if (pemb) blocks.push(`💡 <b>Pembahasan</b>\n${rich(pemb)}`);
+  const au = L.audioOf(q);
+  if (au && au.transcript) // [[kalimat kunci]] → tebal
+    blocks.push(`🎧 <b>Transkrip</b>\n<blockquote expandable>${rich(au.transcript).replace(/\[\[([^\]]+)\]\]/g, "<b>$1</b>")}</blockquote>`);
   const steps = Array.isArray(q.steps) ? q.steps.filter(s => String(s || "").trim()) : [];
   if (steps.length) blocks.push(`🪜 <b>Langkah penyelesaian (${steps.length})</b>\n<blockquote expandable>${steps.map((s, i) => `${i + 1}. ${rich(s)}`).join("\n")}</blockquote>`);
   if (outcome !== "correct") blocks.push(`📘 Perkuat ${q.subtopic ? "topik" : "mata uji"}: <b>${esc(q.subtopic || q.subject || "ini")}</b>` + (webUrl ? " — buka menu Materi di web." : "."));

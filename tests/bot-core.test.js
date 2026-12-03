@@ -20,6 +20,13 @@ test("urutan opsi: Written Expression tidak diacak, bacaan ditemukan", () => {
   assert.equal(L.passageOf(rd).title, "Urban Trees");
 });
 
+test("audio Listening ditemukan", () => {
+  const L = new Learner(content, {}, clock);
+  const lq = content.questions.find(q => q.audio);
+  assert.equal(L.audioOf(lq).src, "audio/contoh-listening-1.m4a");
+  assert.equal(L.audioOf(content.questions.find(q => !q.audio && !q.passageId)), null);
+});
+
 test("kalibrasi per ruangan", () => {
   const L = new Learner(content, {}, clock);
   L.setProgram("TOEFL Bappenas");

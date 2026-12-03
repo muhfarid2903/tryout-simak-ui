@@ -477,6 +477,8 @@ function loadStore() {
 }
 function saveStore() {
   store._updatedAt = Date.now();
+  const rooms = store.settings && store.settings.rooms; // buang entri ruangan kosong (efek baca roomSettings)
+  if (rooms) Object.keys(rooms).forEach(k => { if (rooms[k] && !Object.keys(rooms[k]).length) delete rooms[k]; });
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
     schedulePush();   // sinkron ke server jika sedang login
@@ -1338,7 +1340,7 @@ function passageOf(q) {
 }
 function passageBlock(q, open = true) {
   const p = passageOf(q);
-  if (!p) return null;
+  if (!p || (p.audio && p.audio.src)) return null; // bacaan ber-audio = percakapan Listening: teksnya transkrip, jangan tampil
   const body = el("div", { class: "passage-lines", lang: p.lang || null });
   String(p.text || "").split("\n").forEach((ln, i) => body.appendChild(el("div", { class: "pl" }, [
     el("span", { class: "pl-no", "aria-hidden": "true" }, (i + 1) % 5 === 0 ? String(i + 1) : ""),
@@ -1360,19 +1362,40 @@ function toast(msg) {
   t._timer = setTimeout(() => t.classList.remove("show"), 2400);
 }
 
-function confirmModal(title, message, onYes, yesLabel = "Ya, hapus") {
+// Dialog konfirmasi yang bisa diakses (P1-5): role="dialog", fokus terjaga di dalam, Esc = batal,
+// fokus kembali ke pemicu. variant "danger" hanya untuk aksi merusak (hapus, reset, keluar akun).
+// opts.extra(close) → node tambahan (mis. tombol "Periksa soal kosong").
+let _modalSeq = 0;
+function confirmModal(title, message, onYes, yesLabel = "Ya, hapus", opts = {}) {
+  const variant = opts.variant || (/hapus|reset|putuskan|keluar dari akun/i.test(yesLabel + " " + title) ? "danger" : "primary");
+  const opener = document.activeElement;
   const overlay = el("div", { class: "modal-overlay" });
-  const close = () => overlay.remove();
-  overlay.appendChild(el("div", { class: "modal" }, [
-    el("h3", {}, title),
+  const titleId = "mdl-t-" + (++_modalSeq);
+  const close = () => { overlay.remove(); document.removeEventListener("keydown", onKey, true); if (opener && opener.focus && document.contains(opener)) opener.focus(); };
+  const cancelBtn = el("button", { class: "btn", onclick: close }, "Batal");
+  const yesBtn = el("button", { class: "btn " + variant, onclick: () => { close(); onYes(); } }, yesLabel);
+  const box = el("div", { class: "modal", role: "dialog", "aria-modal": "true", "aria-labelledby": titleId }, [
+    el("h3", { id: titleId }, title),
     el("p", {}, message),
-    el("div", { class: "btn-row", style: "justify-content:flex-end;margin-top:16px" }, [
-      el("button", { class: "btn", onclick: close }, "Batal"),
-      el("button", { class: "btn danger", onclick: () => { onYes(); close(); } }, yesLabel),
-    ]),
-  ]));
+    opts.extra ? opts.extra(close) : null,
+    el("div", { class: "btn-row", style: "justify-content:flex-end;margin-top:16px" }, [cancelBtn, yesBtn]),
+  ]);
+  overlay.appendChild(box);
+  function onKey(e) {
+    if (!document.contains(overlay)) { document.removeEventListener("keydown", onKey, true); return; }
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === "Tab") { // jaga fokus berputar di dalam dialog
+      const f = [...box.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")].filter(x => !x.disabled);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+  document.addEventListener("keydown", onKey, true);
   overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
   document.body.appendChild(overlay);
+  (variant === "danger" ? cancelBtn : yesBtn).focus(); // fokus awal ke tombol yang aman
 }
 
 /* =========================================================================
@@ -1400,6 +1423,7 @@ function go(view, arg) {
   // Halaman admin hanya untuk admin.
   if (ADMIN_VIEWS.includes(view) && !isAdmin()) { toast("Khusus admin"); view = "home"; }
   currentView = view;
+  document.body.classList.toggle("exam-mode", view === "exam"); // mode fokus ujian (P1-1)
   setNav(NAV_VIEWS.includes(view) ? view : "");
   updateSidebar();
   window.scrollTo(0, 0);
@@ -1423,8 +1447,8 @@ document.getElementById("mainnav").addEventListener("click", e => {
   const btn = e.target.closest(".navbtn");
   if (!btn) return;
   if (examState) {
-    confirmModal("Keluar dari tryout?", "Tryout yang sedang berjalan akan dibatalkan dan jawaban hilang.",
-      () => { stopTimer(); examState = null; clearExam(); go(btn.dataset.view); }, "Ya, keluar");
+    confirmModal("Keluar dari tryout?", "Jawabanmu tersimpan dan bisa dilanjutkan dari Beranda. Waktu tetap berjalan.",
+      () => { stopTimer(); accrueTime(); persistExam(); examState = null; go(btn.dataset.view); }, "Ya, keluar", { variant: "primary" });
     return;
   }
   if (btn.dataset.view === currentView && !practiceState) return; // sudah di tab ini — tak perlu render ulang
@@ -1459,12 +1483,26 @@ function updateSidebar() {
       nav.parentNode.insertBefore(switchBtn, nav);
     }
     if (switchBtn) switchBtn.style.display = "";
+    const ln = document.getElementById("lobbyNav"); if (ln) ln.remove();
   } else {
     logo.textContent = "TS";
     bt.innerHTML = "";
     bt.appendChild(el("h1", {}, "Tryout Superr"));
     if (nav) nav.style.display = "none";
     if (switchBtn) switchBtn.style.display = "none";
+    // Sidebar Lobi (P1-12): ruangan tersemat + pintasan akun.
+    let ln = document.getElementById("lobbyNav");
+    if (ln) ln.remove();
+    if (isLoggedIn() && nav) {
+      const pins = pinnedRooms().filter(p => availablePrograms().includes(p));
+      ln = el("nav", { id: "lobbyNav", class: "mainnav lobby-nav", "aria-label": "Ruanganku" }, [
+        pins.length ? el("div", { class: "nav-section" }, "Ruanganku") : null,
+        ...pins.map(p => el("button", { class: "navbtn", onclick: () => enterRoom(p) }, [el("span", { class: "nav-ico" }, roomConfig(p).icon), el("span", { class: "nav-label" }, p)])),
+        el("div", { class: "nav-section" }, "Akun"),
+        el("button", { class: "navbtn", onclick: () => go("account") }, [el("span", { class: "nav-ico" }, "👤"), el("span", { class: "nav-label" }, "Akun")]),
+      ]);
+      nav.parentNode.insertBefore(ln, nav.nextSibling);
+    }
   }
 }
 
@@ -1475,44 +1513,116 @@ function enterRoom(prog) {
   go("home");
 }
 
-// Lobi: pilih program/"ruangan" yang ingin dipelajari.
+// Jalankan fn seolah-olah ruangan `prog` aktif (untuk ringkasan per ruangan di Lobi).
+function withProgram(prog, fn) {
+  const prev = store.settings.activeProgram;
+  store.settings.activeProgram = prog;
+  try { return fn(); } finally { store.settings.activeProgram = prev; }
+}
+function pinnedRooms() { return Array.isArray(store.settings.pinnedRooms) ? store.settings.pinnedRooms : []; }
+// Format ringkas dari blueprint: "250 soal · 3 subtes · 3 jam · tanpa minus".
+function roomFormatLine(prog) {
+  const cfg = roomConfig(prog);
+  if (!cfg.blueprint) return cfg.blurb || "";
+  const n = cfg.blueprint.reduce((a, b) => a + b.n, 0), m = cfg.blueprint.reduce((a, b) => a + b.minutes, 0);
+  const dur = m % 60 === 0 ? `${m / 60} jam` : m > 60 ? `${Math.floor(m / 60)} jam ${m % 60} mnt` : `${m} menit`;
+  return `${n} soal · ${cfg.blueprint.length} subtes · ${dur} · ${TSRules.hasPenalty(roomScoring(prog)) ? "ada nilai minus" : "tanpa minus"}`;
+}
+// Onboarding pertama (P1-12): pilih ujian yang disiapkan, lalu tanggal & target tiap ujian.
+function renderRoomOnboarding(progs) {
+  const root = app();
+  root.innerHTML = "";
+  root.appendChild(el("h2", { class: "page-title" }, "Ujian apa yang sedang kamu siapkan?"));
+  root.appendChild(el("p", { class: "page-sub" }, "Boleh pilih lebih dari satu. Ruangan pilihanmu tampil paling atas."));
+  const chosen = new Set(pinnedRooms().filter(p => progs.includes(p)));
+  const list = el("div", { class: "card onboard-pick", role: "group", "aria-label": "Pilih ujian" });
+  const details = el("div");
+  const inputs = {};
+  const drawDetails = () => {
+    details.innerHTML = "";
+    [...chosen].forEach(prog => {
+      const rs = withProgram(prog, () => roomSettings(prog)), sc = roomScale(prog);
+      const [tMin, tMax] = sc ? TSRules.scaleRange(sc) : [1, 100];
+      const d = el("input", { type: "date", value: rs.examDate || "" });
+      const t = el("input", { type: "number", min: String(tMin), max: String(tMax), value: rs.targetScore != null ? String(rs.targetScore) : "",
+        placeholder: roomConfig(prog).defaultTarget ? `mis. ${roomConfig(prog).defaultTarget}` : "mis. 75" });
+      inputs[prog] = { d, t, tMin, tMax };
+      details.appendChild(el("div", { class: "card", style: "margin-bottom:12px" }, [
+        el("h3", { style: "margin-top:0" }, `${roomConfig(prog).icon} ${prog}`),
+        el("div", { class: "target-form" }, [
+          el("label", {}, [el("span", {}, "Tanggal ujian"), d]),
+          el("label", {}, [el("span", {}, sc ? `Target skor (${tMin}–${tMax})` : "Target skor (%)"), t]),
+        ]),
+      ]));
+    });
+  };
+  progs.forEach(prog => {
+    const cb = el("input", { type: "checkbox" }); cb.checked = chosen.has(prog);
+    cb.addEventListener("change", () => { if (cb.checked) chosen.add(prog); else chosen.delete(prog); drawDetails(); });
+    list.appendChild(el("label", { class: "pick-row" }, [cb, el("span", { class: "pick-ic", "aria-hidden": "true" }, roomConfig(prog).icon),
+      el("span", { style: "flex:1" }, [el("strong", {}, prog), el("div", { class: "mode-desc" }, roomFormatLine(prog))])]));
+  });
+  root.append(list, details, el("div", { class: "btn-row", style: "margin-top:8px" }, [
+    el("button", { class: "btn primary lg", onclick: () => {
+      store.settings.pinnedRooms = progs.filter(p => chosen.has(p));
+      store.settings.roomsOnboarded = true;
+      Object.entries(inputs).forEach(([prog, x]) => {
+        if (!chosen.has(prog)) return;
+        const all = store.settings.rooms = store.settings.rooms || {};
+        const rs = all[prog] = all[prog] || {};
+        if (x.d.value) rs.examDate = x.d.value;
+        const tv = parseInt(x.t.value, 10);
+        if (tv >= x.tMin && tv <= x.tMax) rs.targetScore = tv;
+      });
+      saveStore(); updateSidebar(); renderLobby();
+    } }, "Simpan & lanjut →"),
+    el("button", { class: "btn ghost", onclick: () => { store.settings.roomsOnboarded = true; saveStore(); renderLobby(); } }, "Lewati"),
+  ]));
+  drawDetails();
+}
+
+function roomCard(prog, primary) {
+  const cfg = roomConfig(prog);
+  const info = withProgram(prog, () => {
+    const d = daysUntilExam(), p = predictScore(), rs = roomSettings(prog);
+    return { d, p: p ? `estimasi ${fmtPredValue(p.lo, prog)}–${fmtPredValue(p.hi, prog)}` : null, t: rs.targetScore };
+  });
+  const prog2 = [];
+  if (info.d != null) prog2.push(info.d > 0 ? `H-${info.d}` : info.d === 0 ? "Hari ini" : "Ujian sudah lewat");
+  if (info.t != null) prog2.push(`target ${info.t}${roomScale(prog) ? "" : "%"}`);
+  if (info.p) prog2.push(info.p);
+  return el("div", { class: "card room-card" + (primary ? " is-last" : "") }, [
+    el("div", { class: "room-top" }, [el("span", { class: "room-icon", "aria-hidden": "true" }, cfg.icon), el("h3", {}, prog)]),
+    el("p", { class: "room-blurb" }, roomFormatLine(prog)),
+    prog2.length ? el("div", { class: "room-progress" }, prog2.join(" · ")) : null,
+    el("button", { class: "btn " + (primary ? "primary" : ""), style: "margin-top:auto", onclick: () => enterRoom(prog) }, primary ? "Lanjut belajar →" : "Masuk"),
+  ]);
+}
 function renderLobby() {
   const root = app();
   root.innerHTML = "";
-  root.appendChild(el("h2", { class: "page-title" }, "Mau belajar apa hari ini?"));
-  root.appendChild(el("p", { class: "lobby-intro" }, "Pilih ruangan belajar. Setiap ruangan menampilkan paket, latihan, statistik, dan materinya sendiri."));
-
   const progs = availablePrograms();
   if (progs.length === 0) {
+    root.appendChild(el("h2", { class: "page-title" }, "Ruangan belajar"));
     root.appendChild(isAdmin()
       ? emptyState("📦", "Belum ada paket", "Buat paket & soal di menu Input Soal (akan muncul sebagai ruangan di sini).",
           el("button", { class: "btn primary", onclick: () => { setActiveProgram(PROGRAMS[0]); go("input"); } }, "+ Buat Paket"))
       : emptyState("📦", "Belum ada ruangan", "Admin belum mengunggah paket soal. Cek lagi nanti ya."));
     return;
   }
+  if (!store.settings.roomsOnboarded && !pinnedRooms().length) { renderRoomOnboarding(progs); return; }
 
-  const grid = el("div", { class: "grid lobby-grid" });
-  progs.forEach(prog => {
-    const cfg = roomConfig(prog);
-    const pkgs = store.packages.filter(p => programOf(p) === prog);
-    const nPkg = pkgs.length;
-    const nQ = store.questions.filter(q => pkgs.some(p => p.id === q.packageId)).length;
-    // progres ringkas: rekor terbaik di antara paket ruangan ini
-    const recs = pkgs.map(p => store.records[p.id]).filter(r => r && r.best);
-    const bestPct = recs.length ? Math.max(...recs.map(r => r.best.pct)) : null;
-    grid.appendChild(el("div", { class: "card room-card", onclick: () => enterRoom(prog) }, [
-      el("div", { class: "room-icon" }, cfg.icon),
-      el("h3", {}, prog),
-      el("p", { class: "room-blurb" }, cfg.blurb),
-      el("div", { class: "pkg-meta" }, [
-        el("span", { class: "chip yellow" }, `📦 ${nPkg} paket`),
-        el("span", { class: "chip" }, `📝 ${nQ} soal`),
-        bestPct != null ? el("span", { class: "chip record" }, `🏅 ${bestPct}%`) : null,
-      ]),
-      el("button", { class: "btn primary", style: "margin-top:auto", onclick: (e) => { e.stopPropagation(); enterRoom(prog); } }, "Masuk ruangan →"),
-    ]));
-  });
-  root.appendChild(grid);
+  const last = activeProgram();
+  const pins = pinnedRooms().filter(p => progs.includes(p));
+  const others = progs.filter(p => !pins.includes(p));
+  root.appendChild(el("h2", { class: "page-title" }, pins.length ? "Ruanganku" : "Mau belajar apa hari ini?"));
+  root.appendChild(el("div", { class: "lobby-actions" }, [el("button", { class: "linkbtn", onclick: () => renderRoomOnboarding(progs) }, "Atur ujian yang kusiapkan")]));
+  const primaryProg = pins.includes(last) ? last : (pins[0] || (progs.includes(last) ? last : null));
+  if (pins.length) root.appendChild(el("div", { class: "grid lobby-grid" }, pins.map(p => roomCard(p, p === primaryProg))));
+  if (others.length) {
+    if (pins.length) root.appendChild(el("h3", { class: "section-title", style: "margin:26px 0 10px" }, "Ruangan lain"));
+    root.appendChild(el("div", { class: "grid lobby-grid" + (pins.length ? " lobby-others" : "") }, others.map(p => roomCard(p, !pins.length && p === primaryProg))));
+  }
 }
 
 /* =========================================================================
@@ -1580,54 +1690,111 @@ function maybeRemindReviews() {
   } catch (e) { /* abaikan */ }
 }
 
-// Kartu target harian dengan cincin progres (SVG, tanpa CSS tambahan).
-// Dua mode: berbasis jumlah soal ("count") atau waktu belajar ("minutes").
-function dailyGoalCard() {
+// Sheet sederhana (dialog) yang bisa diakses: judul + isi + tombol tutup; Esc menutup.
+function openSheet(title, body, onClose) {
+  const opener = document.activeElement;
+  const overlay = el("div", { class: "modal-overlay" });
+  const tid = "sheet-t-" + (++_modalSeq);
+  const close = () => { overlay.remove(); document.removeEventListener("keydown", onKey, true); if (opener && opener.focus && document.contains(opener)) opener.focus(); if (onClose) onClose(); };
+  function onKey(e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); } }
+  const box = el("div", { class: "modal sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": tid }, [
+    el("div", { style: "display:flex;align-items:center;gap:8px;margin-bottom:8px" }, [
+      el("h3", { id: tid, style: "margin:0;flex:1" }, title),
+      el("button", { class: "btn sm ghost", "aria-label": "Tutup", onclick: close }, "✕"),
+    ]),
+    typeof body === "function" ? body(close) : body,
+  ]);
+  overlay.appendChild(box);
+  document.addEventListener("keydown", onKey, true);
+  overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
+  document.body.appendChild(overlay);
+  const f = box.querySelector("input, button:not([aria-label='Tutup'])"); if (f) f.focus();
+  return close;
+}
+// Pengaturan target harian (P1-9): pilihan cepat + angka bebas, menggantikan prompt().
+function openGoalSheet() {
+  openSheet("Target belajar harian", close => {
+    let byMin = dailyGoalType() === "minutes";
+    const wrap = el("div");
+    const draw = () => {
+      wrap.innerHTML = "";
+      const cur = byMin ? dailyGoalMinValue() : dailyGoalValue();
+      const set = n => {
+        if (!(n >= 1)) { toast("Masukkan angka minimal 1"); return; }
+        store.settings.dailyGoalType = byMin ? "minutes" : "count";
+        if (byMin) store.settings.dailyGoalMin = n; else store.settings.dailyGoal = n;
+        saveStore(); close(); toast("Target harian disimpan"); if (currentView === "home") renderHome();
+      };
+      const numIn = el("input", { type: "number", min: "1", max: "500", value: String(cur), "aria-label": byMin ? "Menit per hari" : "Soal per hari", style: "width:110px" });
+      wrap.append(
+        el("div", { class: "seg", role: "group", "aria-label": "Satuan target" }, [
+          el("button", { class: "seg-btn" + (!byMin ? " active" : ""), "aria-pressed": !byMin ? "true" : "false", onclick: () => { byMin = false; draw(); } }, "Jumlah soal"),
+          el("button", { class: "seg-btn" + (byMin ? " active" : ""), "aria-pressed": byMin ? "true" : "false", onclick: () => { byMin = true; draw(); } }, "Menit belajar"),
+        ]),
+        el("div", { class: "quick-picks" }, (byMin ? [15, 30, 45, 60] : [10, 20, 30, 50]).map(n =>
+          el("button", { class: "btn" + (n === cur ? " primary" : ""), onclick: () => set(n) }, `${n} ${byMin ? "menit" : "soal"}`))),
+        el("div", { style: "display:flex;gap:8px;align-items:center;margin-top:12px" }, [
+          el("span", { class: "q-meta", style: "margin:0" }, "Atau angka lain:"), numIn,
+          el("button", { class: "btn", onclick: () => set(parseInt(numIn.value, 10)) }, "Simpan"),
+        ]),
+      );
+    };
+    draw();
+    return wrap;
+  });
+}
+function openTargetSheet() {
+  openSheet(`Ujian ${examName()}: tanggal & target`, () => el("div", {}, [
+    el("p", { class: "q-meta" }, "Pelatih memakai tanggal dan target ini untuk menyusun porsi harian."),
+    targetSetupForm(),
+  ]));
+}
+// Baris ringkas "Hari ini" (P1-9): cincin target, streak, pengingat. Pengaturan lewat sheet.
+function todayStrip() {
   const byMin = dailyGoalType() === "minutes";
   const goal = byMin ? dailyGoalMinValue() : dailyGoalValue();
   const done = byMin ? todayMinutes() : todayCount();
   const unit = byMin ? "menit" : "soal";
-  const met = done >= goal;
-  const R = 30, C = 2 * Math.PI * R, off = C * (1 - Math.min(1, done / goal));
-  const color = met ? "var(--green)" : "var(--ui-yellow-dark)";
-  const ring = el("div", { style: "flex:none", html:
-    `<svg width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="Progres target harian ${done} dari ${goal} ${unit}">
-       <circle cx="38" cy="38" r="${R}" fill="none" stroke="var(--surface-mute)" stroke-width="8"/>
-       <circle cx="38" cy="38" r="${R}" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round"
-         stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 38 38)"
-         style="transition:stroke-dashoffset .4s ease"/>
-       <text x="38" y="37" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ui-ink)">${done}</text>
-       <text x="38" y="52" text-anchor="middle" font-size="11" fill="var(--ui-ink-soft)">/${goal}</text>
-     </svg>` });
-  const editGoal = () => {
-    const v = prompt(byMin ? "Target menit belajar per hari:" : "Target soal per hari:", String(goal));
-    if (v == null) return;
-    const n = parseInt(v, 10);
-    if (!Number.isFinite(n) || n < 1) { toast("Masukkan angka minimal 1"); return; }
-    if (byMin) store.settings.dailyGoalMin = n; else store.settings.dailyGoal = n;
-    saveStore(); renderHome();
-  };
-  const toggleType = () => {
-    store.settings.dailyGoalType = byMin ? "count" : "minutes";
-    saveStore(); renderHome();
-  };
-  const remindBtn = !notifySupported() ? null
-    : remindersOn()
-      ? el("button", { class: "btn sm", title: "Matikan pengingat", onclick: disableReminders }, "🔔 Pengingat aktif")
-      : el("button", { class: "btn sm", title: "Dapatkan notifikasi saat ada review jatuh tempo", onclick: enableReminders }, "🔕 Aktifkan pengingat");
-  return el("div", { class: "focus-banner", style: "margin-bottom:14px" }, [
-    ring,
-    el("div", { style: "flex:1" }, [
-      el("strong", {}, "Target Belajar Harian"),
-      el("div", { class: "q-meta", style: "font-size:13px" }, byMin ? `⏱ ${done} dari ${goal} menit` : `📝 ${done} dari ${goal} soal`),
+  const R = 15, C = 2 * Math.PI * R, off = C * (1 - Math.min(1, done / goal));
+  const color = done >= goal ? "var(--green)" : "var(--ui-yellow-dark)";
+  const streak = computeStreak();
+  return el("div", { class: "today-strip" }, [
+    el("button", { class: "ts-item", onclick: openGoalSheet, "aria-label": `Target harian ${done} dari ${goal} ${unit}. Ubah target` }, [
+      el("span", { html: `<svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="${R}" fill="none" stroke="var(--surface-mute)" stroke-width="5"/><circle cx="19" cy="19" r="${R}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 19 19)"/></svg>` }),
+      el("span", {}, [el("b", {}, `${done}/${goal}`), ` ${unit} hari ini`]),
     ]),
-    el("div", { class: "btn-row", style: "flex-direction:column;gap:6px;flex:none" }, [
-      el("button", { class: "btn sm", onclick: editGoal }, "Atur target"),
-      el("button", { class: "btn sm", title: "Ganti satuan target", onclick: toggleType }, byMin ? "📝 Pakai jumlah soal" : "⏱ Pakai menit"),
-      remindBtn,
-    ]),
+    el("span", { class: "ts-item ts-static" }, streak ? `🔥 ${streak} hari beruntun` : "🔥 Mulai streak hari ini"),
+    notifySupported()
+      ? el("button", { class: "ts-item", onclick: remindersOn() ? disableReminders : enableReminders, "aria-pressed": remindersOn() ? "true" : "false" },
+          remindersOn() ? "🔔 Pengingat aktif" : "🔕 Pengingat mati")
+      : null,
   ]);
 }
+// Strip ruangan (P1-9): nama ujian · H-n · target · estimasi.
+function roomStrip() {
+  const bits = [el("b", {}, "Ujian")];
+  const d = daysUntilExam(), rs = roomSettings(), pred = predictScore();
+  if (d != null) bits.push(el("span", {}, d > 0 ? `H-${d}` : d === 0 ? "Hari ini!" : "Ujian sudah lewat"));
+  if (rs.targetScore != null) bits.push(el("span", {}, `target ${roomScale(activeProgram()) ? rs.targetScore : rs.targetScore + "%"}`));
+  if (pred) bits.push(el("span", {}, `estimasi ${fmtPredValue(pred.lo)}–${fmtPredValue(pred.hi)}`));
+  if (d == null || rs.targetScore == null) bits.push(el("button", { class: "linkbtn", onclick: openTargetSheet }, "Atur tanggal & target"));
+  return el("div", { class: "room-strip" }, bits);
+}
+// Satu langkah berikutnya (P1-9): tryout tertunda → aksi teratas pelatih.
+function nextStepAction() {
+  if (hasPausedExam()) {
+    let saved = null; try { saved = JSON.parse(localStorage.getItem(EXAM_KEY)); } catch (e) { /* abaikan */ }
+    const left = saved && saved.sections ? Math.max(0, (saved.sections[saved.si] || {}).endsAt - Date.now()) : 0;
+    return { icon: "⏸", title: `Lanjutkan tryout: ${(saved && saved.pkgName) || "tryout"}`,
+      reason: left > 0 ? `Sisa waktu sesi ${fmtTime(left)} — waktu tetap berjalan.` : "Waktu sesi sudah habis; jawabanmu akan dikumpulkan.",
+      label: "Lanjutkan", run: () => { if (tryRestoreExam()) go("exam"); else renderHome(); },
+      alt: { label: "Batalkan tryout", run: () => confirmModal("Batalkan tryout?", "Jawaban tryout yang tertunda akan dihapus.", () => { clearExam(); renderHome(); }, "Ya, hapus") } };
+  }
+  const a = coachActions()[0];
+  if (!a) return null;
+  return { icon: a.icon, title: a.title, reason: `${a.reason} ±${a.minutes} menit.`, label: "Mulai", run: a.run };
+}
+
 function renderHome() {
   const root = app();
   root.innerHTML = "";
@@ -1644,69 +1811,55 @@ function renderHome() {
     return;
   }
 
-  // Target belajar harian (cincin progres).
-  root.appendChild(dailyGoalCard());
+  root.appendChild(roomStrip());
 
-  // Tes Diagnostik (cold-start): hanya untuk ruangan yang relevan (mis. TPA), bila bank cukup besar.
-  if (cfg.features.diagnostic && roomQs.length >= 8 && !store.settings.diagnosticDoneAt) {
-    root.appendChild(el("div", { class: "focus-banner", style: "margin-bottom:14px" }, [
-      el("span", { class: "rb-icon" }, "📋"),
-      el("div", { style: "flex:1" }, [
-        el("strong", {}, "Mulai dari Tes Diagnostik"),
-        el("div", { style: "font-size:13px" }, "≈15 menit lintas mata uji — temukan titik lemahmu, hasilnya langsung jadi rencana belajar."),
+  // Satu kartu, satu tombol utama.
+  const step = nextStepAction();
+  if (step) {
+    root.appendChild(el("div", { class: "next-step" }, [
+      el("div", { class: "ns-label" }, "Langkah berikutnya"),
+      el("div", { class: "ns-body" }, [
+        el("span", { class: "ns-icon", "aria-hidden": "true" }, step.icon),
+        el("div", { style: "flex:1;min-width:0" }, [
+          el("strong", { class: "ns-title" }, step.title),
+          el("div", { class: "ns-reason" }, step.reason),
+        ]),
       ]),
-      el("button", { class: "btn sm primary", onclick: () => startPractice("diagnostic", { title: "Tes Diagnostik" }) }, "Mulai"),
+      el("div", { class: "btn-row" }, [
+        el("button", { class: "btn primary lg", onclick: step.run }, step.label + " →"),
+        step.alt ? el("button", { class: "btn ghost", onclick: step.alt.run }, step.alt.label) : null,
+      ]),
     ]));
   }
 
-  // Pelatih: pointer ke Rencana Hari Ini (PR1) — muncul bila sudah ada data latihan.
-  if (roomQs.length && roomQStats().reduce((a, s) => a + (s.seen || 0), 0) > 0) {
-    const nActs = coachActions().length;
-    const dleft = daysUntilExam();
-    root.appendChild(el("div", { class: "focus-banner", style: "margin-bottom:14px" }, [
-      el("span", { class: "rb-icon" }, "🧭"),
-      el("div", { style: "flex:1" }, [
-        el("strong", {}, "Rencana dari pelatihmu"),
-        el("div", { style: "font-size:13px" }, (nActs ? `${nActs} langkah disiapkan untuk hari ini.` : "Buka untuk melihat langkah berikutnya.")
-          + (dleft != null && dleft > 0 ? ` · ${dleft} hari menuju ujian` : "")),
-      ]),
-      el("button", { class: "btn sm primary", onclick: () => go("stats") }, "Buka rencana"),
+  // Pengguna baru: onboarding tiga langkah, bukan "tidak ada review".
+  const seen = roomQStats().reduce((a, s) => a + (s.seen || 0), 0);
+  if (!seen && !hasPausedExam()) {
+    const rs = roomSettings();
+    const steps = [
+      { done: !!(rs.examDate && rs.targetScore != null), text: `Tentukan tanggal ujian & target ${examName()}`, act: openTargetSheet, label: "Atur" },
+      { done: !!store.settings.diagnosticDoneAt, text: "Kerjakan tes diagnostik (±15 menit)", act: () => startPractice("diagnostic", { title: "Tes Diagnostik" }), label: "Mulai",
+        hide: !(cfg.features.diagnostic && roomQs.length >= 8) },
+      { done: false, text: "Terima rencana harian dari pelatih", act: () => go("stats"), label: "Lihat" },
+    ].filter(s => !s.hide);
+    root.appendChild(el("div", { class: "card onboard" }, [
+      el("h3", { style: "margin-top:0" }, "Mulai dalam 3 langkah"),
+      el("ol", { class: "onboard-list" }, steps.map(s => el("li", { class: s.done ? "done" : "" }, [
+        el("span", {}, (s.done ? "✓ " : "") + s.text),
+        s.done ? null : el("button", { class: "btn sm", onclick: s.act }, s.label),
+      ]))),
     ]));
   }
 
-  // Sesi kilat untuk pengguna sibuk: 7 soal prioritas (jatuh tempo + bandel + terlemah).
-  if (roomQs.length) {
-    root.appendChild(el("div", { class: "focus-banner", style: "margin-bottom:14px" }, [
-      el("span", { class: "rb-icon" }, "⚡"),
-      el("div", { style: "flex:1" }, [
-        el("strong", {}, "Review 5 menit"),
-        el("div", { style: "font-size:13px" }, "Sesi kilat: soal jatuh tempo, bandel, & terlemah — pas untuk sela waktu singkat."),
-      ]),
-      el("button", { class: "btn sm primary", onclick: () => startPractice("micro", { title: "Review 5 menit" }) }, "Mulai"),
-    ]));
-  }
+  root.appendChild(todayStrip());
 
-  // Banner spaced repetition: soal yang jatuh tempo diulang hari ini.
-  const dueIds = dueQuestionIds(), newIds = newQuestionIds();
-  if (dueIds.length || newIds.length) {
-    root.appendChild(el("div", { class: "focus-banner" }, [
-      el("span", { class: "rb-icon" }, dueIds.length ? "📅" : "✨"),
-      el("div", { style: "flex:1" }, [
-        el("strong", {}, dueIds.length ? `Review hari ini: ${dueIds.length} soal` : "Tidak ada review jatuh tempo 🎉"),
-      ]),
-      dueIds.length
-        ? el("button", { class: "btn sm primary", onclick: () => startPractice("due", { title: "Review hari ini" }) }, "Mulai review")
-        : (newIds.length ? el("button", { class: "btn sm primary", onclick: () => startPractice("new", { title: "Soal baru" }) }, "Coba soal baru") : null),
-    ]));
-  }
-
-  root.appendChild(el("h3", { class: "section-title", style: "margin:18px 0 10px" }, "Paket di ruangan ini"));
+  root.appendChild(el("h3", { class: "section-title", style: "margin:22px 0 10px" }, "Simulasi di ruangan ini"));
   const grid = el("div", { class: "grid" });
   roomPackages().forEach(p => {
     const n = questionsOf(p.id).length;
     const subs = subjectsOf(p.id);
     const meta = [
-      el("span", { class: "chip yellow" }, `📝 ${n} soal`),
+      el("span", { class: "chip" }, `📝 ${n} soal`),
       el("span", { class: "chip" }, `⏱ ${totalMinutes(p)} menit`),
       el("span", { class: "chip" }, p.mode === "sections" ? `🗂 ${subs.length} sesi` : "🕐 timer global"),
     ];
@@ -1718,7 +1871,8 @@ function renderHome() {
       subs.length ? el("div", { class: "pkg-meta" }, subs.map(s =>
         el("span", { class: "tag" }, p.mode === "sections" ? `${s} · ${p.sectionMinutes[s] || DEFAULT_SECTION_MIN}m` : s))) : null,
       el("div", { class: "btn-row", style: "margin-top:auto" }, [
-        el("button", { class: "btn primary", onclick: () => startExam(p.id), disabled: n === 0 ? "" : null },
+        el("button", { class: "btn dark", onclick: () => startExam(p.id), disabled: n === 0 || hasPausedExam() ? "" : null,
+          title: hasPausedExam() ? "Selesaikan atau batalkan tryout yang tertunda dulu" : null },
           n === 0 ? "Belum ada soal" : "▶ Mulai Tryout"),
         isAdmin() ? el("button", { class: "btn sm", onclick: () => go("input", p.id) }, "Edit") : null,
       ]),
@@ -2386,7 +2540,7 @@ function fmtDate(ts) {
   catch (e) { return ""; }
 }
 
-let statsTab = "stats"; // tab aktif di halaman Statistik: "stats" | "achievements"
+let statsTab = "ready"; // tab Statistik: "ready" | "weak" | "habit" | "journal" | "achievements"
 // Re-render Pencapaian di konteks yang tepat (tab Statistik atau halaman tersendiri).
 function rerenderAchievements() { if (statsTab === "achievements") renderStats(); else renderAchievements(); }
 function renderAchievements() {
@@ -2642,10 +2796,89 @@ function accrueTime() {
   if (sec && sec.timeSpent) sec.timeSpent[_activeQ.qi] = (sec.timeSpent[_activeQ.qi] || 0) + (Date.now() - _tickStart);
   _tickStart = 0; _activeQ = null;
 }
-function stopTimer() { if (examTimer) { clearInterval(examTimer); examTimer = null; } }
+function stopTimer() { if (examTimer) { clearInterval(examTimer); examTimer = null; } stopExamAudio(); }
 
-// Pacing tracker (QW3): bandingkan jumlah soal terjawab dengan "pace merata" berdasarkan
-// waktu sesi yang sudah berjalan. Manajemen waktu = nyawa TPA (banyak soal, waktu ketat).
+// ---------- Listening (P1-6) ----------
+// q.audio = { src, durationSec, transcript } untuk soal pendek; pkg.passages[].audio untuk percakapan/kuliah
+// yang dipakai beberapa soal. Ujian: diputar otomatis SEKALI tanpa jeda/ulang. Latihan: bisa diulang, 0,75×/1×.
+// Transkrip memakai [[kalimat kunci]] untuk disorot setelah menjawab.
+function audioOf(q) {
+  if (!q) return null;
+  if (q.audio && q.audio.src) return { key: "q:" + q.id, ...q.audio };
+  const p = passageOf(q);
+  if (p && p.audio && p.audio.src) return { key: "p:" + (q.packageId || "") + ":" + p.id, ...p.audio };
+  return null;
+}
+function transcriptBlock(q, open = true) {
+  const a = audioOf(q);
+  if (!a || !a.transcript) return null;
+  return el("details", Object.assign({ class: "transcript" }, open ? { open: "" } : {}), [
+    el("summary", {}, "🎧 Transkrip"),
+    el("div", { lang: "en", html: renderMath(String(a.transcript)).replace(/\[\[([^\]]+)\]\]/g, "<mark>$1</mark>") }),
+  ]);
+}
+function replayAudioBlock(q) {
+  const a = audioOf(q);
+  if (!a) return null;
+  const au = el("audio", { controls: "", preload: "metadata", src: a.src });
+  const sp = el("select", { "aria-label": "Kecepatan putar" }, [el("option", { value: "0.75" }, "0,75×"), el("option", { value: "1" }, "1×")]);
+  sp.value = "1";
+  sp.addEventListener("change", () => { au.playbackRate = parseFloat(sp.value); });
+  return el("div", { class: "audio-box" }, [au, el("label", { class: "audio-speed" }, ["Kecepatan ", sp])]);
+}
+let _examAudio = null, _audioAdvance = null;
+function stopExamAudio() {
+  if (_examAudio) { try { _examAudio.pause(); } catch (e) { /* abaikan */ } _examAudio = null; }
+  if (_audioAdvance) { clearInterval(_audioAdvance); _audioAdvance = null; }
+}
+const LISTEN_ANSWER_SEC = 12; // jeda menjawab setelah audio, seperti TOEFL ITP
+function examAudioBlock(q, sec, si, i) {
+  const a = audioOf(q);
+  if (!a) return null;
+  sec.played = sec.played || {};
+  const box = el("div", { class: "audio-box", role: "status", "aria-live": "polite" });
+  if (sec.played[a.key]) { box.appendChild(el("span", {}, "🔇 Audio sudah diputar. Di ujian asli audio hanya diputar sekali.")); return box; }
+  const label = el("span", {}, "🔊 Memutar audio…");
+  const bar = el("div", { class: "eb-track audio-track", "aria-hidden": "true" }, [el("div", { class: "eb-fill" })]);
+  box.append(label, bar);
+  const afterEnd = () => {
+    let left = LISTEN_ANSWER_SEC;
+    const last = i >= sec.questions.length - 1;
+    const paint = () => { label.textContent = last ? "✓ Audio selesai. Pilih jawaban." : `✓ Audio selesai. Lanjut otomatis dalam ${left} dtk.`; };
+    paint();
+    if (last) return;
+    _audioAdvance = setInterval(() => {
+      left--;
+      if (!examState || examState.si !== si || examState.qi !== i) { clearInterval(_audioAdvance); _audioAdvance = null; return; }
+      if (left <= 0) { clearInterval(_audioAdvance); _audioAdvance = null; examState.qi = i + 1; renderQuestion(); return; }
+      paint();
+    }, 1000);
+  };
+  const start = () => {
+    const au = new Audio(a.src);
+    _examAudio = au;
+    au.addEventListener("timeupdate", () => { if (au.duration) bar.firstChild.style.width = (au.currentTime / au.duration) * 100 + "%"; });
+    au.addEventListener("ended", () => { _examAudio = null; afterEnd(); });
+    au.addEventListener("error", () => { label.textContent = "⚠ Audio gagal dimuat. Lapor ke admin lewat tombol Lapor di hasil."; });
+    au.play().then(() => { sec.played[a.key] = true; persistExam(); })
+      .catch(() => { // autoplay diblokir browser → satu tombol putar
+        box.replaceChildren(el("button", { class: "btn primary", onclick: () => { box.replaceChildren(label, bar); start(); } }, "▶ Putar audio (sekali)"));
+      });
+  };
+  setTimeout(start, 0);
+  return box;
+}
+
+// Tempo (P1-2): target detik/soal dari format ujian asli (blueprint ruangan); tanpa blueprint →
+// waktu paket dibagi jumlah soal. Bandingkan waktu berjalan dengan (soal terjawab × target).
+function paceTargetFor(sec) {
+  const bp = roomConfig(examState.program || "").blueprint;
+  return TSRules.paceTargetSec(bp, sec.subject) || (sec.questions.length ? (sec.minutes * 60) / sec.questions.length : 60);
+}
+function fmtMin(ms) { // "2,5 mnt" / "40 dtk"
+  const s = Math.abs(ms) / 1000;
+  return s < 60 ? `${Math.round(s)} dtk` : `${(Math.round(s / 30) / 2).toLocaleString("id-ID")} mnt`;
+}
 function paceInfo() {
   const sec = curSec();
   const totalMs = sec.minutes * 60000;
@@ -2653,23 +2886,30 @@ function paceInfo() {
   const elapsed = Math.max(0, totalMs - remain);
   const n = sec.questions.length;
   const answered = sec.answers.filter(a => a !== null).length;
-  const left = n - answered;
-  if (left <= 0) return { text: `⏱ Semua ${n} soal terjawab — sisa ${fmtTime(remain)} untuk memeriksa ulang.`, tone: "ahead" };
-  const perLeft = remain / left;                       // sisa waktu per soal yang belum dijawab
-  const expected = totalMs > 0 ? (elapsed / totalMs) * n : 0; // "seharusnya" sudah dijawab segini
-  const diff = answered - expected;
-  const tone = diff <= -1.5 ? "behind" : diff >= 0.8 ? "ahead" : "on";
-  const status = tone === "behind" ? "Tertinggal — percepat sedikit"
-    : tone === "ahead" ? "Di depan jadwal — tetap teliti"
-    : "Sesuai pace";
-  return { text: `⏱ ${status} · ~${fmtDur(perLeft)}/soal untuk ${left} soal tersisa`, tone };
+  if (answered >= n) return { text: `✓ Semua ${n} soal terjawab — sisa ${fmtTime(remain)} untuk memeriksa ulang.`, tone: "ahead" };
+  const tgt = paceTargetFor(sec);
+  const targetMs = answered * tgt * 1000;
+  const diff = elapsed - targetMs; // + = lebih lambat dari target
+  const tone = diff > 30000 ? "behind" : diff < -30000 ? "ahead" : "on";
+  const verdict = tone === "behind" ? `▼ tertinggal ${fmtMin(diff)}` : tone === "ahead" ? `▲ unggul ${fmtMin(diff)}` : "● sesuai target";
+  return { text: `${answered} terjawab · target ${fmtTime(targetMs)} · kamu ${fmtTime(elapsed)} · ${verdict} (target ${Math.round(tgt)} dtk/soal)`, tone };
 }
 function paintPace() {
   const pace = document.getElementById("paceText");
   if (!pace || !examState) return;
   const info = paceInfo();
   pace.textContent = info.text;
-  pace.className = "q-meta pace-" + info.tone;
+  pace.className = "exam-pace pace-" + info.tone;
+}
+function emptyCount(sec) { return sec.answers.filter(a => a === null).length; }
+function firstEmptyIdx(sec) { return sec.answers.findIndex(a => a === null); }
+function goToQuestion(i) { examState.qi = i; document.body.classList.remove("exam-nav-open"); renderQuestion(); }
+// Peringatan soal kosong (P1-2): tanpa nilai minus, soal kosong = poin yang pasti hilang.
+function emptyAdvice(n) {
+  if (!n) return "";
+  return TSRules.hasPenalty(examState.scoring)
+    ? `${n} soal masih kosong.`
+    : `${n} soal masih kosong. Tidak ada nilai minus — isi semuanya, tebakan pun berpeluang benar.`;
 }
 
 function startTimer() {
@@ -2677,11 +2917,20 @@ function startTimer() {
   const tick = () => {
     const t = document.getElementById("timer");
     if (!t || !examState) { stopTimer(); return; }
-    const remain = Math.max(0, curSec().endsAt - Date.now());
-    t.textContent = fmtTime(remain);
-    t.classList.toggle("warn", remain <= 300000 && remain > 60000);
-    t.classList.toggle("danger", remain <= 60000);
+    const sec = curSec();
+    const remain = Math.max(0, sec.endsAt - Date.now());
+    const warn = remain <= 300000 && remain > 60000, danger = remain <= 60000;
+    t.textContent = (danger ? "⚠ " : warn ? "⏳ " : "") + fmtTime(remain);
+    t.classList.toggle("warn", warn);
+    t.classList.toggle("danger", danger);
     paintPace();
+    // Sekali per sesi: 2 menit terakhir & masih ada yang kosong → ingatkan.
+    const warnAt = Math.min(120000, sec.minutes * 60000 * 0.2); // 2 menit, atau 20% waktu sesi yang pendek
+    if (remain <= warnAt && remain > 0 && !sec.warned2m && emptyCount(sec) > 0) {
+      sec.warned2m = true; persistExam();
+      const bar = document.getElementById("emptyAlert");
+      if (bar) { bar.hidden = false; bar.querySelector("span").textContent = `Sisa ${fmtTime(remain)}. ` + emptyAdvice(emptyCount(sec)); }
+    }
     if (remain <= 0) { stopTimer(); onSectionTimeout(); }
   };
   tick();
@@ -2702,39 +2951,55 @@ function advanceSection() {
   persistExam();
   renderExam();
 }
+// Keluar sementara (P1-1): progres tersimpan, waktu tetap berjalan seperti ujian sungguhan.
+function pauseExam() {
+  confirmModal("Keluar dari tryout?",
+    "Jawabanmu tersimpan dan bisa dilanjutkan dari Beranda. Waktu tetap berjalan selama kamu keluar, seperti ujian sungguhan.",
+    () => { stopTimer(); accrueTime(); persistExam(); examState = null; go("home"); }, "Ya, keluar", { variant: "primary" });
+}
+function hasPausedExam() { try { return !!localStorage.getItem(EXAM_KEY); } catch (e) { return false; } }
 
 function renderExam() {
   const root = app();
   root.innerHTML = "";
-  document.body.classList.remove("exam-nav-open"); // mulai bersih (drawer tertutup)
+  document.body.classList.remove("exam-nav-open");
   const s = examState;
   const sec = curSec();
   const isSections = s.mode === "sections";
+  const lastSection = s.si === s.sections.length - 1;
+  const short = sec.subject.replace(/^Kemampuan\s+/, "");
 
-  const titleBits = [el("h2", { class: "page-title", style: "margin:0" }, s.pkgName)];
-  if (isSections) titleBits.push(el("div", { class: "q-meta" }, `Mata Uji: ${sec.subject} · Sesi ${s.si + 1} dari ${s.sections.length}`));
-  titleBits.push(el("div", { class: "q-meta", id: "progressText" }, ""));
-  titleBits.push(el("div", { class: "q-meta pace-on", id: "paceText" }, "")); // QW3: indikator pace
-
-  root.appendChild(el("div", { class: "exam-header" }, [
-    el("div", {}, titleBits),
-    el("div", { style: "display:flex;align-items:center;gap:10px" }, [
-      el("button", { class: "btn sm exam-nav-toggle", onclick: () => document.body.classList.toggle("exam-nav-open") }, "☰ Navigasi"),
-      el("div", { class: "timer", id: "timer" }, "--:--"),
+  // Bar ujian satu baris, menempel di atas (P1-1).
+  root.appendChild(el("div", { class: "exam-bar", role: "region", "aria-label": "Status ujian" }, [
+    el("div", { class: "eb-info" }, [
+      el("div", { class: "eb-sec" }, isSections ? `${short} · ${s.si + 1}/${s.sections.length}` : (s.pkgName || "Tryout")),
+      el("div", { class: "eb-prog" }, [
+        el("span", { id: "progressText" }, ""),
+        el("div", { class: "eb-track", "aria-hidden": "true" }, [el("div", { class: "eb-fill", id: "progressFill" })]),
+      ]),
     ]),
+    el("div", { class: "timer", id: "timer", role: "timer", "aria-label": "Sisa waktu sesi" }, "--:--"),
+    el("button", { class: "btn sm exam-nav-toggle", onclick: () => document.body.classList.toggle("exam-nav-open") }, "☰ Nomor"),
+    el("button", { class: "btn sm dark", onclick: confirmFinishSection }, isSections && !lastSection ? "Selesai sesi" : "Selesai"),
+    el("button", { class: "btn sm ghost", onclick: pauseExam, title: "Keluar sementara — progres tersimpan" }, "Keluar"),
   ]));
+  root.appendChild(el("div", { class: "exam-pace pace-on", id: "paceText", "aria-live": "off" }, ""));
+  const alertBar = el("div", { class: "exam-alert", id: "emptyAlert", role: "status" }, [
+    el("span", {}, ""),
+    el("button", { class: "btn sm", onclick: () => { const k = firstEmptyIdx(curSec()); if (k >= 0) goToQuestion(k); } }, "Ke soal kosong pertama"),
+  ]);
+  alertBar.hidden = true;
+  root.appendChild(alertBar);
 
   const layout = el("div", { class: "exam-layout" });
   layout.appendChild(el("div", { id: "examMain" }));
 
+  const filterIn = el("input", { type: "checkbox", id: "navFilter", onchange: updateNav });
   const sideChildren = [
-    el("strong", {}, isSections ? `Navigasi · ${sec.subject}` : "Navigasi Soal"),
-    el("div", { class: "nav-grid", id: "navGrid" }),
-    el("div", { class: "legend" }, [
-      el("span", { class: "l-ans" }, "Sudah dijawab"),
-      el("span", { class: "l-flag" }, "Ragu-ragu"),
-      el("span", { class: "l-empty" }, "Belum dijawab"),
-    ]),
+    el("strong", {}, isSections ? `Nomor soal · ${sec.subject}` : "Nomor soal"),
+    el("div", { class: "nav-grid", id: "navGrid", role: "list" }),
+    el("div", { class: "legend", id: "navLegend" }),
+    el("label", { class: "nav-filter" }, [filterIn, "Hanya kosong / ragu"]),
   ];
   if (isSections) {
     sideChildren.push(el("div", { class: "divider" }));
@@ -2743,9 +3008,9 @@ function renderExam() {
         `${i < s.si ? "✓" : i === s.si ? "▶" : "🔒"} ${sc.subject} (${sc.minutes}m)`))));
   }
   sideChildren.push(el("div", { class: "divider" }));
-  const lastSection = s.si === s.sections.length - 1;
   sideChildren.push(el("button", { class: "btn dark", style: "width:100%", onclick: confirmFinishSection },
     isSections && !lastSection ? "Selesaikan Sesi →" : "Selesai & Lihat Hasil"));
+  sideChildren.push(el("button", { class: "btn ghost", style: "width:100%;margin-top:6px", onclick: pauseExam }, "Keluar sementara"));
 
   layout.appendChild(el("div", { class: "exam-side" }, [el("div", { class: "card sidebar-card" }, sideChildren)]));
   root.appendChild(layout);
@@ -2755,94 +3020,152 @@ function renderExam() {
   startTimer();
 }
 
+let _focusChoice = null; // pertahankan fokus keyboard pada opsi setelah render ulang
 function renderQuestion() {
   const s = examState, sec = curSec(), i = s.qi, q = sec.questions[i];
-  accrueTime();                                   // catat waktu soal sebelumnya
+  stopExamAudio();
+  accrueTime();
   _activeQ = { si: s.si, qi: i }; _tickStart = Date.now();
   const main = document.getElementById("examMain");
   main.innerHTML = "";
+  const qTextId = "qtext-" + i;
 
-  const card = el("div", { class: "card" }, [
+  const card = el("div", { class: "card exam-card" }, [
     el("div", { class: "q-head" }, [
       el("span", { class: "q-no" }, String(i + 1)),
       el("div", { class: "q-head-meta" }, [
-        el("span", { class: "q-no-label" }, `Soal ${i + 1} / ${sec.questions.length}`),
-        q.subject ? el("span", { class: "tag" }, q.subject) : null,
+        el("span", { class: "q-no-label" }, `Soal ${i + 1} dari ${sec.questions.length}`),
+        q.subtopic ? el("span", { class: "tag" }, q.subtopic) : null,
       ]),
     ]),
-    mathText("div", "q-text", q.text),
+    examAudioBlock(q, sec, s.si, i),
+    el("div", { class: "q-text", id: qTextId, html: renderMath(q.text) }),
     q.image ? el("img", { class: "q-img", src: q.image, alt: "gambar soal", onerror: function () { this.style.display = "none"; } }) : null,
   ]);
   if (programOf(pkgById(q.packageId)).indexOf("TOEFL") === 0) card.setAttribute("lang", "en");
 
+  // Opsi = radiogroup dengan roving tabindex (P1-3).
+  const chosen = sec.answers[i];
+  const group = el("div", { class: "choices", role: "radiogroup", "aria-labelledby": qTextId });
+  const pick = (displayIdx) => {
+    sec.answers[i] = (sec.answers[i] === displayIdx) ? null : displayIdx;
+    _focusChoice = displayIdx;
+    persistExam(); renderQuestion();
+  };
   q.order.forEach((origIdx, displayIdx) => {
-    const selected = sec.answers[i] === displayIdx;
-    const choice = el("div", { class: "choice" + (selected ? " selected" : "") }, [
-      el("div", { class: "key" }, OPT_KEYS[displayIdx]),
+    const selected = chosen === displayIdx;
+    const tabbable = chosen == null ? displayIdx === 0 : selected;
+    const choice = el("div", { class: "choice" + (selected ? " selected" : ""), role: "radio", "aria-checked": selected ? "true" : "false",
+      tabindex: tabbable ? "0" : "-1", "data-idx": String(displayIdx) }, [
+      el("div", { class: "key", "aria-hidden": "true" }, OPT_KEYS[displayIdx]),
       el("div", { class: "ctext", html: optHtml(q, origIdx) }),
     ]);
-    choice.addEventListener("click", () => {
-      sec.answers[i] = (sec.answers[i] === displayIdx) ? null : displayIdx;
-      persistExam(); renderQuestion(); updateNav(); updateProgress();
+    choice.addEventListener("click", () => pick(displayIdx));
+    choice.addEventListener("keydown", e => {
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); pick(displayIdx); }
+      else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const all = [...group.querySelectorAll(".choice")];
+        const nx = all[(displayIdx + (e.key === "ArrowDown" ? 1 : all.length - 1)) % all.length];
+        all.forEach(c => c.setAttribute("tabindex", "-1")); nx.setAttribute("tabindex", "0"); nx.focus();
+      }
     });
-    card.appendChild(choice);
+    group.appendChild(choice);
   });
+  card.appendChild(group);
+  if (chosen != null) card.appendChild(el("button", { class: "linkbtn clear-ans", onclick: () => { sec.answers[i] = null; persistExam(); renderQuestion(); } }, "Bersihkan jawaban"));
 
   const flagged = sec.flags[i];
   const lastQ = i === sec.questions.length - 1;
   const lastSection = s.si === s.sections.length - 1;
-  card.appendChild(el("div", { class: "btn-row", style: "margin-top:18px" }, [
-    el("button", { class: "btn", onclick: () => { s.qi = Math.max(0, i - 1); renderQuestion(); updateNav(); }, disabled: i === 0 ? "" : null }, "← Sebelumnya"),
-    el("button", { class: "btn" + (flagged ? " primary" : ""), onclick: () => { sec.flags[i] = !sec.flags[i]; persistExam(); renderQuestion(); updateNav(); } }, flagged ? "★ Ditandai" : "☆ Ragu-ragu"),
-    el("button", { class: "btn", onclick: () => { sec.answers[i] = null; persistExam(); renderQuestion(); updateNav(); updateProgress(); } }, "Bersihkan"),
-    el("span", { style: "flex:1" }),
+  card.appendChild(el("div", { class: "exam-actions" }, [
+    el("button", { class: "btn", onclick: () => { s.qi = Math.max(0, i - 1); renderQuestion(); }, disabled: i === 0 ? "" : null }, "← Sebelumnya"),
+    el("button", { class: "btn flag-btn" + (flagged ? " is-on" : ""), "aria-pressed": flagged ? "true" : "false",
+      onclick: () => { sec.flags[i] = !sec.flags[i]; persistExam(); renderQuestion(); } }, "⚑ Ragu-ragu"),
     !lastQ
-      ? el("button", { class: "btn dark", onclick: () => { s.qi = i + 1; renderQuestion(); updateNav(); } }, "Selanjutnya →")
-      : el("button", { class: "btn dark", onclick: confirmFinishSection }, (s.mode === "sections" && !lastSection) ? "Selesaikan Sesi →" : "Selesai →"),
+      ? el("button", { class: "btn dark", onclick: () => { s.qi = i + 1; renderQuestion(); } }, "Selanjutnya →")
+      : el("button", { class: "btn dark", onclick: confirmFinishSection }, (s.mode === "sections" && !lastSection) ? "Selesai sesi →" : "Selesai →"),
   ]));
   const pBlock = passageBlock(q, true);
   main.appendChild(pBlock ? el("div", { class: "q-split" }, [pBlock, card]) : card);
   updateNav(); updateProgress();
+  if (_focusChoice != null) { const c = group.querySelector(`[data-idx="${_focusChoice}"]`); if (c) c.focus(); _focusChoice = null; }
 }
 
+// Grid nomor (P1-4): dijawab = isi navy; ragu = kuning + bendera; kosong = garis; aktif = cincin tebal.
 function updateNav() {
   const grid = document.getElementById("navGrid");
   if (!grid) return;
   grid.innerHTML = "";
   const sec = curSec();
+  const onlyOpen = !!(document.getElementById("navFilter") || {}).checked;
+  let nAns = 0, nFlag = 0, nEmpty = 0;
   sec.questions.forEach((_, i) => {
+    const ans = sec.answers[i] !== null, flag = !!sec.flags[i];
+    if (flag) nFlag++; if (ans) nAns++; else nEmpty++;
+    if (onlyOpen && ans && !flag && i !== examState.qi) return;
     let cls = "nav-cell";
-    if (sec.answers[i] !== null) cls += " answered";
-    if (sec.flags[i]) cls += " flagged";
+    if (ans) cls += " answered";
+    if (flag) cls += " flagged";
     if (i === examState.qi) cls += " current";
-    grid.appendChild(el("button", { class: cls, onclick: () => { examState.qi = i; document.body.classList.remove("exam-nav-open"); renderQuestion(); updateNav(); } }, String(i + 1)));
+    const label = `Soal ${i + 1}: ${ans ? "dijawab" : "kosong"}${flag ? ", ragu-ragu" : ""}`;
+    grid.appendChild(el("button", { class: cls, role: "listitem", "aria-label": label, "aria-current": i === examState.qi ? "true" : null,
+      onclick: () => goToQuestion(i) }, String(i + 1)));
   });
+  const lg = document.getElementById("navLegend");
+  if (lg) {
+    lg.innerHTML = "";
+    lg.appendChild(el("span", { class: "l-ans" }, `Dijawab ${nAns}`));
+    lg.appendChild(el("span", { class: "l-flag" }, `Ragu ${nFlag}`));
+    lg.appendChild(el("span", { class: "l-empty" }, `Kosong ${nEmpty}`));
+  }
 }
 function updateProgress() {
   const p = document.getElementById("progressText");
   if (!p) return;
   const sec = curSec();
-  p.textContent = `Terjawab ${sec.answers.filter(a => a !== null).length}/${sec.questions.length}`;
-  paintPace(); // QW3: refresh pace seketika saat jawaban berubah
+  const n = sec.questions.length, a = sec.answers.filter(x => x !== null).length;
+  p.textContent = `${a}/${n}`;
+  const f = document.getElementById("progressFill");
+  if (f) f.style.width = (n ? (a / n) * 100 : 0) + "%";
+  paintPace();
 }
 
+// Ringkasan status satu sesi untuk modal konfirmasi (P1-5).
+function sectionTally(sec) {
+  const answered = sec.answers.filter(a => a !== null).length;
+  return { answered, empty: sec.questions.length - answered, flagged: sec.flags.filter(Boolean).length };
+}
+function reviewButtons(sec, close) {
+  const btns = [];
+  const k = firstEmptyIdx(sec);
+  if (k >= 0) btns.push(el("button", { class: "btn sm", onclick: () => { close(); goToQuestion(k); } }, "Periksa soal kosong"));
+  const f = sec.flags.findIndex(Boolean);
+  if (f >= 0) btns.push(el("button", { class: "btn sm", onclick: () => { close(); goToQuestion(f); } }, "Periksa soal ragu"));
+  return btns.length ? el("div", { class: "btn-row", style: "margin-top:10px" }, btns) : null;
+}
 function confirmFinishSection() {
   const s = examState, sec = curSec();
-  const answered = sec.answers.filter(a => a !== null).length;
   const lastSection = s.si === s.sections.length - 1;
   if (s.mode === "sections" && !lastSection) {
-    const next = s.sections[s.si + 1].subject;
+    const t = sectionTally(sec), next = s.sections[s.si + 1].subject;
     confirmModal("Selesaikan sesi ini?",
-      `Kamu menjawab ${answered}/${sec.questions.length} soal "${sec.subject}". Setelah lanjut kamu TIDAK bisa kembali ke mata uji ini. Lanjut ke "${next}"?`,
-      () => { sec.done = true; advanceSection(); }, "Ya, lanjut");
+      `Subtes ${sec.subject}: ${t.answered} dijawab, ${t.empty} kosong, ${t.flagged} ragu. Setelah lanjut ke "${next}", kamu tidak bisa kembali.` +
+        (t.empty ? " " + emptyAdvice(t.empty) : ""),
+      () => { sec.done = true; advanceSection(); }, "Ya, lanjut", { variant: "primary", extra: close => reviewButtons(sec, close) });
   } else {
     confirmFinish();
   }
 }
 function confirmFinish() {
-  const total = examState.sections.reduce((a, sc) => a + sc.questions.length, 0);
-  const answered = examState.sections.reduce((a, sc) => a + sc.answers.filter(x => x !== null).length, 0);
-  confirmModal("Selesaikan tryout?", `Total terjawab ${answered} dari ${total} soal. Akhiri dan lihat hasil?`, finishExam, "Ya, selesai");
+  const secs = examState.sections;
+  const total = secs.reduce((a, sc) => a + sc.questions.length, 0);
+  const answered = secs.reduce((a, sc) => a + sc.answers.filter(x => x !== null).length, 0);
+  const flagged = secs.reduce((a, sc) => a + sc.flags.filter(Boolean).length, 0);
+  const empty = total - answered;
+  confirmModal("Selesaikan tryout?",
+    `${answered} dari ${total} soal dijawab, ${empty} kosong, ${flagged} ragu.` + (empty ? " " + emptyAdvice(empty) : "") + " Akhiri dan lihat hasil?",
+    finishExam, "Ya, selesai", { variant: "primary", extra: close => reviewButtons(curSec(), close) });
 }
 
 function finishExam() {
@@ -2874,7 +3197,7 @@ function finishExam() {
   const totalQ = correct + wrong + empty;
   const scale = roomScale(program);
   const scaled = scale ? TSRules.toScale(scale, bySubject) : null;
-  const result = { pkgId: s.pkgId, pkgName: s.pkgName, mode: s.mode, sections: s.sections, correct, wrong, empty, score, maxScore: TSRules.maxScoreOf(totalQ, scoring), bySubject, totalTimeMs, program, scoring, scaled };
+  const result = { pkgId: s.pkgId, pkgName: s.pkgName, mode: s.mode, sections: s.sections, correct, wrong, empty, score, maxScore: TSRules.maxScoreOf(totalQ, scoring), bySubject, totalTimeMs, program, scoring, scaled, custom: s.custom || null };
   result.completion = processCompletion(result);
   examState = null;
   clearExam();
@@ -2933,6 +3256,18 @@ function processCompletion(r) {
 /* =========================================================================
    VIEW: RESULT
    ========================================================================= */
+// Tombol simpan soal (bookmark, P1-4): ikon pita + "Simpan/Tersimpan" — beda dari "Ragu-ragu".
+function bookmarkButton(qId) {
+  const btn = el("button", { class: "bookmark-btn" + (isBookmarked(qId) ? " on" : ""), "aria-pressed": isBookmarked(qId) ? "true" : "false",
+    title: "Simpan soal untuk dilatih lagi" }, isBookmarked(qId) ? "🔖 Tersimpan" : "🔖 Simpan");
+  btn.addEventListener("click", () => {
+    const on = toggleBookmark(qId);
+    btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on ? "🔖 Tersimpan" : "🔖 Simpan";
+  });
+  return btn;
+}
+
 function renderResult(r) {
   const root = app();
   root.innerHTML = "";
@@ -2941,21 +3276,27 @@ function renderResult(r) {
   const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v);
   const scale = roomScale(r.program);
   const sc = r.scaled;
+  const nTotal = r.correct + r.wrong + r.empty;
+  const T = r.program ? roomSettings(r.program).targetScore : null;
+
+  // 1) Skor utama mengikuti aturan ruangan + rentang + selisih ke target.
   const heroTop = [];
   if (scale && sc && sc.total != null) {
-    // Skor pada skala ujian asli + rentang (interval Wilson 80% dari jumlah benar).
-    const n = r.correct + r.wrong + r.empty, w = TSRules.wilson(r.correct, n);
+    const w = TSRules.wilson(r.correct, nTotal);
     const lo = TSRules.pctToScale(scale, w.lo * 100), hi = TSRules.pctToScale(scale, w.hi * 100);
+    const tgt = T == null ? "" : sc.total >= T ? ` · target ${T} tercapai ✓` : ` · kurang ${T - sc.total} dari target ${T}`;
     heroTop.push(el("div", {}, `Estimasi skor ${roomExamName(r.program)}`), bigCount(sc.total),
-      el("div", {}, `rentang ${lo}–${hi} · ${r.correct} benar dari ${n} soal · estimasi, bukan skor resmi`));
+      el("div", {}, `rentang ${lo}–${hi}${tgt}`),
+      el("div", { class: "hero-note" }, `${r.correct} benar dari ${nTotal} soal · estimasi, bukan skor resmi`));
   } else if (scale && sc && !sc.complete) {
-    heroTop.push(el("div", {}, `Skor per bagian ${roomExamName(r.program)}`), bigCount(r.correct),
-      el("div", {}, `soal benar dari ${r.correct + r.wrong + r.empty} · ` +
-        Object.entries(sc.parts).map(([k, v]) => `${k}: ${v}`).join(" · ") +
-        ` · skor total butuh semua bagian (belum ada: ${sc.missing.join(", ")})`));
+    heroTop.push(el("div", {}, `Skor per bagian ${roomExamName(r.program)}`),
+      el("div", { class: "part-scores" }, Object.entries(sc.parts).map(([k, v]) => el("div", {}, [el("b", {}, String(v)), k]))),
+      el("div", { class: "hero-note" }, `Skor total butuh semua bagian (belum ada: ${sc.missing.join(", ")}). Estimasi, bukan skor resmi.`));
   } else {
-    heroTop.push(el("div", {}, "Skor Tryout"), bigCount(r.score), el("div", {}, `dari maksimal ${r.maxScore} · ${pct}%`));
+    const tgt = T == null ? "" : pct >= T ? ` · target ${T}% tercapai ✓` : ` · kurang ${T - pct} poin persen dari target ${T}%`;
+    heroTop.push(el("div", {}, "Skor Tryout"), bigCount(r.score), el("div", {}, `dari maksimal ${r.maxScore} · ${pct}%${tgt}`));
   }
+  root.appendChild(el("h2", { class: "page-title", style: "font-size:var(--text-xl)" }, r.pkgName || "Hasil tryout"));
   root.appendChild(el("div", { class: "score-hero" }, [
     ...heroTop,
     el("div", { class: "stat-row" }, [
@@ -2963,120 +3304,139 @@ function renderResult(r) {
       el("div", {}, [el("b", { class: "res-bad" }, String(r.wrong)), `Salah (${sgn(rsc.wrong)})`]),
       el("div", {}, [el("b", { class: "res-empty" }, String(r.empty)), `Kosong (${sgn(rsc.empty)})`]),
     ]),
-    !TSRules.hasPenalty(rsc) && r.empty > 0
-      ? el("div", { style: "margin-top:8px;font-size:13px" }, `${r.empty} soal kosong = poin yang lepas. Ujian ini tanpa nilai minus, jadi tebakan pun berpeluang benar.`)
-      : null,
   ]));
 
-  // ----- Rekor & pencapaian baru -----
-  const c = r.completion;
-  if (c) {
-    if (c.isNewRecord) {
-      root.appendChild(el("div", { class: "record-banner new" }, [
-        el("span", { class: "rb-icon" }, "📈"),
-        el("div", {}, [
-          el("strong", {}, "Rekor Baru! 🎉"),
-          el("div", { style: "font-size:13px" }, `Skor ${r.score} memecahkan rekor sebelumnya (${c.prevBest.score}).`),
-        ]),
-      ]));
-    } else if (c.best) {
-      const tie = c.best.score === r.score;
-      root.appendChild(el("div", { class: "record-banner" }, [
-        el("span", { class: "rb-icon" }, "🏅"),
-        el("div", {}, [
-          el("strong", {}, tie && c.attempts === 1 ? "Skor pertamamu di paket ini" : "Rekor tertinggi paket ini"),
-          el("div", { style: "font-size:13px" }, `${c.best.score} (${c.best.pct}%) · sudah dikerjakan ${c.attempts}×`),
-        ]),
-      ]));
-    }
-
-    if (c.newly.length) {
-      const badges = el("div", { class: "ach-grid" });
-      c.newly.forEach(a => badges.appendChild(el("div", { class: "ach-badge unlocked" }, [
-        el("div", { class: "ach-ic" }, a.icon),
-        el("div", { class: "ach-info" }, [el("strong", {}, a.name), el("span", {}, a.desc)]),
-      ])));
-      root.appendChild(el("div", { class: "card", style: "margin-bottom:18px;border-color:var(--ui-yellow-dark)" }, [
-        el("h3", { style: "margin-top:0" }, `🎁 Pencapaian Baru Terbuka (${c.newly.length})`),
-        badges,
-      ]));
-    }
-  }
-
-  const hasTime = (r.totalTimeMs || 0) > 0;
-  const tableCard = el("div", { class: "card", style: "margin-bottom:18px" }, [el("h3", { style: "margin-top:0" }, "Rincian per Mata Uji")]);
+  // 2) Tabel per subtes: benar/total, akurasi, kosong, waktu vs target tempo.
+  const bp = roomConfig(r.program || "").blueprint;
+  const tableCard = el("div", { class: "card", style: "margin-bottom:18px" }, [el("h3", { style: "margin-top:0" }, "Per subtes")]);
   const table = el("table", { class: "subj" });
-  table.appendChild(el("tr", {}, [el("th", {}, "Mata Uji"), el("th", {}, "Benar"), el("th", {}, "Salah"), el("th", {}, "Kosong"), el("th", {}, "Skor"), hasTime ? el("th", {}, "Waktu/soal") : null]));
+  table.appendChild(el("tr", {}, ["Subtes", "Benar", "Akurasi", "Kosong", "Waktu/soal"].map(h => el("th", {}, h))));
   Object.entries(r.bySubject).forEach(([subj, d]) => {
-    const sc = TSRules.scoreOf(d.correct, d.wrong, d.empty, r.scoring || SCORE);
-    table.appendChild(el("tr", {}, [el("td", {}, subj), el("td", {}, String(d.correct)), el("td", {}, String(d.wrong)), el("td", {}, String(d.empty)), el("td", {}, String(sc)),
-      hasTime ? el("td", {}, d.total ? fmtDur(d.timeMs / d.total) : "–") : null]));
+    const answered = d.correct + d.wrong;
+    const acc = answered ? Math.round((d.correct / answered) * 100) : null;
+    const per = d.total ? d.timeMs / d.total : 0;
+    const tgt = TSRules.paceTargetSec(bp, subj);
+    const slow = tgt && per > tgt * 1000 * 1.15;
+    table.appendChild(el("tr", {}, [
+      el("td", {}, subj), el("td", {}, `${d.correct}/${d.total}`), el("td", {}, acc == null ? "–" : acc + "%"), el("td", {}, String(d.empty)),
+      el("td", { class: slow ? "res-bad-text" : "" }, (per ? fmtDur(per) : "–") + (tgt ? ` / target ${Math.round(tgt)} dtk` : "")),
+    ]));
   });
   tableCard.appendChild(el("div", { class: "table-scroll" }, [table]));
-  if (hasTime) tableCard.appendChild(el("div", { class: "q-meta", style: "margin-top:10px" }, `⏱ Total waktu pengerjaan: ${fmtDur(r.totalTimeMs)}`));
+  if (r.totalTimeMs) tableCard.appendChild(el("div", { class: "q-meta", style: "margin-top:10px" }, `Total waktu pengerjaan: ${fmtDur(r.totalTimeMs)}`));
   root.appendChild(tableCard);
 
-  // Tindak lanjut: latih soal yang salah & lihat statistik
-  if (r.wrong > 0 || r.empty > 0) {
-    root.appendChild(el("div", { class: "btn-row", style: "margin:0 0 18px" }, [
-      el("button", { class: "btn primary", onclick: () => startPractice("wrong", { title: "Ulang soal yang salah" }) }, "🎯 Latih soal yang salah"),
-      el("button", { class: "btn", onclick: () => go("stats") }, "📊 Lihat statistik"),
-    ]));
-  }
+  // Kumpulkan status per soal untuk "poin yang lepas" dan filter pembahasan.
+  const items = [];
+  r.sections.forEach(sec => sec.questions.forEach((q, i) => {
+    const d = sec.answers[i];
+    const status = d === null ? "empty" : q.order[d] === q.answer ? "correct" : "wrong";
+    items.push({ q, d, sec, status, flag: !!(sec.flags && sec.flags[i]), t: (sec.timeSpent && sec.timeSpent[i]) || 0, no: items.length + 1 });
+  }));
 
-  const actions = () => el("div", { class: "btn-row", style: "margin:0 0 22px" }, [
-    el("button", { class: "btn", onclick: () => startExam(r.pkgId) }, "🔁 Ulangi Tryout"),
-    el("button", { class: "btn", onclick: () => go("home") }, "Kembali ke Beranda"),
-  ]);
-  root.appendChild(actions());
+  // 3) Poin yang lepas.
+  const nOpt = roomConfig(r.program || "").options || 5;
+  const lost = [];
+  if (r.empty) lost.push(TSRules.hasPenalty(rsc)
+    ? `${r.empty} soal kosong.`
+    : `${r.empty} soal kosong. Tanpa nilai minus, menebak acak pun rata-rata memberi ±${(r.empty / nOpt).toLocaleString("id-ID", { maximumFractionDigits: 1 })} benar.`);
+  const sureWrong = items.filter(x => x.status === "wrong" && !x.flag).length;
+  if (sureWrong) lost.push(`${sureWrong} soal salah padahal tidak ditandai ragu — kemungkinan miskonsepsi. Baca pembahasannya dulu.`);
+  const slowest = items.filter(x => x.t > 0).sort((a, b) => b.t - a.t).slice(0, 3);
+  if (slowest.length && slowest[0].t > 90000) lost.push(`Soal paling lama: ${slowest.map(x => `no. ${x.no} (${fmtDur(x.t)})`).join(", ")}.`);
+  if (lost.length) root.appendChild(el("div", { class: "card lost-card", style: "margin-bottom:18px" }, [
+    el("h3", { style: "margin-top:0" }, "Poin yang lepas"),
+    el("ul", { class: "intro-list" }, lost.map(t => el("li", {}, t))),
+  ]));
 
-  root.appendChild(el("h3", {}, "Pembahasan"));
-  let no = 0;
-  r.sections.forEach(sec => {
-    if (r.mode === "sections" && sec.subject)
-      root.appendChild(el("h4", { style: "margin:18px 0 8px;color:var(--ui-ink-soft)" }, `Mata Uji: ${sec.subject}`));
-    sec.questions.forEach((q, i) => {
-      no++;
-      const d = sec.answers[i];
-      const status = d === null
-        ? el("span", { class: "tag", style: "margin-left:8px;background:#fee2e2;color:#dc2626" }, "Tidak dijawab")
-        : q.order[d] === q.answer
-          ? el("span", { class: "tag", style: "margin-left:8px;background:#dcfce7;color:#16a34a" }, "Benar")
-          : el("span", { class: "tag", style: "margin-left:8px;background:#fee2e2;color:#dc2626" }, "Salah");
-      const star = el("button", { class: "bookmark-btn" + (isBookmarked(q.id) ? " on" : ""), title: "Tandai untuk dilatih lagi" },
-        isBookmarked(q.id) ? "★ Ditandai" : "☆ Tandai");
-      star.addEventListener("click", () => {
-        const on = toggleBookmark(q.id);
-        star.classList.toggle("on", on);
-        star.textContent = on ? "★ Ditandai" : "☆ Tandai";
-      });
-      const card = el("div", { class: "card review-q" }, [
-        el("div", { class: "q-meta", style: "display:flex;align-items:center;gap:8px" }, [el("strong", {}, `Soal ${no}`), status, el("span", { style: "flex:1" }), star, reportBtn(q.id)]),
-        passageBlock(q, false),
-        mathText("div", "q-text", q.text),
-        q.image ? el("img", { class: "q-img", src: q.image, alt: "gambar soal", onerror: function () { this.style.display = "none"; } }) : null,
-      ]);
-      q.order.forEach((origIdx, displayIdx) => {
-        let cls = "choice";
-        const isCorrect = origIdx === q.answer;
-        const isChosen = displayIdx === d;
-        if (isCorrect) cls += " correct";
-        else if (isChosen) cls += " wrong";
-        card.appendChild(el("div", { class: cls }, [
-          el("div", { class: "key" }, OPT_KEYS[displayIdx]),
-          el("div", { class: "ctext", html: optHtml(q, origIdx) + (isCorrect ? "  ✓ kunci" : (isChosen ? "  ✗ jawabanmu" : "")) }),
-        ]));
-        const note = optNoteEl(q, origIdx, isCorrect); if (note) card.appendChild(note);
-      });
-      const trap = recurringTrapBlock(q); if (trap) card.appendChild(trap); // QW2: jebakan langganan
-      card.appendChild(pembahasanBlock(q));
-      const sbRes = stepsBlock(q); if (sbRes) card.appendChild(sbRes);
-      // Remediasi saat salah/kosong: tautan ke materi topik soal ini.
-      if (d == null || q.order[d] !== q.answer) { const rem = remediationLink(q); if (rem) card.appendChild(rem); }
-      root.appendChild(card);
+  // 5) Tindak lanjut.
+  const weakest = Object.entries(r.bySubject).filter(([, d]) => d.total)
+    .sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total)[0];
+  root.appendChild(el("div", { class: "btn-row", style: "margin:0 0 22px" }, [
+    r.wrong + r.empty > 0 ? el("button", { class: "btn primary", onclick: () => startPractice("wrong", { title: "Ulang soal yang salah" }) }, "Latih ulang yang salah sekarang") : null,
+    weakest ? el("button", { class: "btn", onclick: () => startPractice("subject", { subject: weakest[0], title: "Latihan " + weakest[0] }) }, `Ulangi subtes terlemah (${weakest[0]})`) : null,
+    el("button", { class: "btn", onclick: () => r.custom ? (r.custom.kind === "we" ? startWEQuick() : simulateSubject(r.custom.subject)) : startExam(r.pkgId) },
+      r.custom ? "Ulangi simulasi" : "Ulangi tryout"),
+    el("button", { class: "btn ghost", onclick: () => go("home") }, "Beranda"),
+  ]));
+
+  // 4) Pembahasan dengan filter + grid lompat.
+  const FILTERS = [
+    ["wrong", "Salah", x => x.status === "wrong"],
+    ["empty", "Kosong", x => x.status === "empty"],
+    ["flag", "Ragu", x => x.flag],
+    ["luck", "Benar tapi ragu", x => x.flag && x.status === "correct"],
+    ["all", "Semua", () => true],
+  ];
+  let active = r.wrong ? "wrong" : r.empty ? "empty" : "all";
+  root.appendChild(el("h3", { style: "margin:8px 0 10px" }, "Pembahasan"));
+  const chips = el("div", { class: "filter-chips", role: "group", "aria-label": "Saring pembahasan" });
+  const jump = el("div", { class: "nav-grid review-jump", "aria-label": "Lompat ke soal" });
+  const list = el("div");
+  const cards = items.map(x => {
+    const { q, d } = x;
+    const label = { correct: "Benar", wrong: "Salah", empty: "Kosong" }[x.status];
+    const sum = el("summary", { class: "rq-sum" }, [
+      el("strong", {}, `Soal ${x.no}`),
+      el("span", { class: "st-tag st-" + x.status }, (x.status === "correct" ? "✓ " : x.status === "wrong" ? "✗ " : "○ ") + label),
+      x.flag ? el("span", { class: "st-tag st-flag" }, "⚑ Ragu") : null,
+      x.t ? el("span", { class: "q-meta", style: "margin:0" }, fmtDur(x.t)) : null,
+      el("span", { class: "rq-preview" }, truncate(String(q.text).replace(/\{\{[A-E]\|([^{}]+)\}\}/g, "$1").replace(/\$/g, ""), 70)),
+    ]);
+    const body = el("div", { class: "rq-body" }, [
+      el("div", { class: "q-meta", style: "display:flex;gap:8px;justify-content:flex-end" }, [bookmarkButton(q.id), reportBtn(q.id)]),
+      passageBlock(q, false),
+      replayAudioBlock(q),
+      mathText("div", "q-text", q.text),
+      q.image ? el("img", { class: "q-img", src: q.image, alt: "gambar soal", onerror: function () { this.style.display = "none"; } }) : null,
+    ]);
+    q.order.forEach((origIdx, displayIdx) => {
+      const isCorrect = origIdx === q.answer, isChosen = displayIdx === d;
+      body.appendChild(el("div", { class: "choice" + (isCorrect ? " correct" : isChosen ? " wrong" : "") }, [
+        el("div", { class: "key" }, OPT_KEYS[displayIdx]),
+        el("div", { class: "ctext", html: optHtml(q, origIdx) + (isCorrect ? "  ✓ kunci" : (isChosen ? "  ✗ jawabanmu" : "")) }),
+      ]));
+      const note = optNoteEl(q, origIdx, isCorrect); if (note) body.appendChild(note);
     });
+    const trap = recurringTrapBlock(q); if (trap) body.appendChild(trap);
+    body.appendChild(pembahasanBlock(q));
+    const tb = transcriptBlock(q, false); if (tb) body.appendChild(tb);
+    const sb = stepsBlock(q); if (sb) body.appendChild(sb);
+    if (x.status !== "correct") { const rem = remediationLink(q); if (rem) body.appendChild(rem); }
+    const det = el("details", Object.assign({ class: "card review-q", id: "rq-" + x.no }, x.status === "wrong" ? { open: "" } : {}), [sum, body]);
+    if (programOf(pkgById(q.packageId)).indexOf("TOEFL") === 0) body.setAttribute("lang", "en");
+    return det;
   });
-  root.appendChild(actions());
+  const apply = () => {
+    const fn = FILTERS.find(f => f[0] === active)[2];
+    chips.querySelectorAll("button").forEach(b => { const on = b.dataset.f === active; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    let shown = 0;
+    items.forEach((x, k) => { const ok = fn(x); cards[k].hidden = !ok; if (ok) shown++; });
+    empty.hidden = shown > 0;
+  };
+  FILTERS.forEach(([key, name, fn]) => {
+    const n = items.filter(fn).length;
+    chips.appendChild(el("button", { class: "chip-btn", "data-f": key, onclick: () => { active = key; apply(); } }, `${name} ${n}`));
+  });
+  items.forEach((x, k) => jump.appendChild(el("button", {
+    class: "nav-cell " + (x.status === "correct" ? "answered" : x.status === "wrong" ? "rv-wrong" : "") + (x.flag ? " flagged" : ""),
+    "aria-label": `Soal ${x.no}: ${x.status === "correct" ? "benar" : x.status === "wrong" ? "salah" : "kosong"}${x.flag ? ", ragu" : ""}`,
+    onclick: () => { if (cards[k].hidden) { active = "all"; apply(); } cards[k].open = true; cards[k].scrollIntoView({ behavior: "smooth", block: "start" }); },
+  }, (x.status === "wrong" ? "✗" : "") + x.no)));
+  const empty = el("p", { class: "q-meta" }, "Tidak ada soal untuk filter ini.");
+  root.append(chips, jump, empty, list);
+  cards.forEach(c => list.appendChild(c));
+  apply();
+
+  // 6) Rekor & pencapaian: baris kecil di paling bawah.
+  const c = r.completion;
+  if (c) {
+    const bits = [];
+    if (c.isNewRecord) bits.push(`📈 Rekor baru paket ini: ${r.score} (sebelumnya ${c.prevBest.score})`);
+    else if (c.best) bits.push(`🏅 Rekor paket: ${c.best.score} (${c.best.pct}%) · dikerjakan ${c.attempts}×`);
+    if (c.newly.length) bits.push(`🎁 Pencapaian baru: ${c.newly.map(a => a.icon + " " + a.name).join(", ")}`);
+    if (bits.length) root.appendChild(el("div", { class: "q-meta result-foot" }, bits.map(b => el("div", {}, b))));
+  }
 }
 
 /* =========================================================================
@@ -3471,12 +3831,13 @@ function managerCards() {
       el("h3", { style: "margin-top:0" }, "Cakupan Bank"),
       el("p", { class: "q-meta", style: "margin-top:0" }, "Berapa banyak bank yang sudah kamu sentuh & kuasai per mata uji."),
     ]);
-    cov.forEach(c => {
-      const tone = c.pct >= 75 ? "good" : c.pct >= 40 ? "mid" : "bad";
+    cov.forEach(c => { // bar utama = dikuasai/total; hijau hanya untuk yang dikuasai (P1-11)
+      const mp = c.total ? Math.round((c.mastered / c.total) * 100) : 0;
+      const tone = mp >= 75 ? "good" : mp >= 40 ? "mid" : "bad";
       cc.appendChild(el("div", { class: "mastery-row" }, [
-        el("div", { class: "mr-head" }, [el("strong", {}, c.subject), el("span", { class: "mr-acc " + tone }, `${c.pct}%`)]),
-        el("div", { class: "meter" }, [el("div", { class: "meter-fill " + tone, style: `width:${c.pct}%` })]),
-        el("div", { class: "mr-meta" }, [el("span", {}, `${c.attempted}/${c.total} dikerjakan · ${c.mastered} dikuasai`)]),
+        el("div", { class: "mr-head" }, [el("strong", {}, c.subject), el("span", { class: "mr-acc " + tone }, `${mp}% dikuasai`)]),
+        el("div", { class: "meter" }, [el("div", { class: "meter-fill " + tone, style: `width:${mp}%` })]),
+        el("div", { class: "mr-meta" }, [el("span", {}, `${c.mastered}/${c.total} dikuasai · ${c.attempted} sudah dikerjakan`)]),
       ]));
     });
     out.push(cc);
@@ -3487,14 +3848,14 @@ function managerCards() {
 function renderStats() {
   const root = app();
   root.innerHTML = "";
-  root.appendChild(el("h2", { class: "page-title" }, `Statistik Belajar · ${activeProgram()}`));
+  root.appendChild(el("h2", { class: "page-title" }, `Statistik · ${activeProgram()}`));
+  if (!["ready", "weak", "habit", "journal", "achievements"].includes(statsTab)) statsTab = "ready";
 
-  // Tab: Statistik | Jurnal Kesalahan | Pencapaian (dilebur ke sini agar sidebar ramping).
-  root.appendChild(el("div", { class: "materi-tabs" }, [
-    el("button", { class: "materi-tab" + (statsTab === "stats" ? " active" : ""), onclick: () => { statsTab = "stats"; renderStats(); window.scrollTo(0, 0); } }, [el("span", { class: "mt-ic" }, "📊"), el("span", {}, "Statistik")]),
-    el("button", { class: "materi-tab" + (statsTab === "journal" ? " active" : ""), onclick: () => { statsTab = "journal"; renderStats(); window.scrollTo(0, 0); } }, [el("span", { class: "mt-ic" }, "📓"), el("span", {}, "Jurnal Kesalahan")]),
-    el("button", { class: "materi-tab" + (statsTab === "achievements" ? " active" : ""), onclick: () => { statsTab = "achievements"; renderStats(); window.scrollTo(0, 0); } }, [el("span", { class: "mt-ic" }, "🏆"), el("span", {}, "Pencapaian")]),
-  ]));
+  // Tab (P1-11): Kesiapan | Kelemahan | Kebiasaan, plus Jurnal & Pencapaian.
+  const TABS = [["ready", "🎯", "Kesiapan"], ["weak", "🩹", "Kelemahan"], ["habit", "📆", "Kebiasaan"], ["journal", "📓", "Jurnal"], ["achievements", "🏆", "Pencapaian"]];
+  root.appendChild(el("div", { class: "materi-tabs", role: "tablist" }, TABS.map(([k, ic, name]) =>
+    el("button", { class: "materi-tab" + (statsTab === k ? " active" : ""), role: "tab", "aria-selected": statsTab === k ? "true" : "false",
+      onclick: () => { statsTab = k; renderStats(); window.scrollTo(0, 0); } }, [el("span", { class: "mt-ic" }, ic), el("span", {}, name)]))));
   if (statsTab === "achievements") { achievementsBody(root); return; }
   if (statsTab === "journal") { journalBody(root); return; }
 
@@ -3514,24 +3875,26 @@ function renderStats() {
     return;
   }
 
-  root.appendChild(coachPanel()); // PR1: panel pelatih memimpin halaman Statistik
+  // Tiap kartu masuk ke satu tab saja — tidak ada metrik yang muncul dua kali.
+  const put = { ready: [], weak: [], habit: [] };
+  put.ready.push(coachPanel());
 
   const dueNow = dueQuestionIds().length;
-  root.appendChild(el("div", { class: "stat-cards" }, [
+  put.habit.push(el("div", { class: "stat-cards" }, [
     statCard("🔥", streak, "hari beruntun"),
     statCard("📅", dueNow, "review hari ini"),
     statCard("🎯", overallAcc == null ? "–" : overallAcc + "%", "akurasi keseluruhan"),
     statCard("📚", sumSeen, "soal dikerjakan"),
   ]));
 
-  managerCards().forEach(c => root.appendChild(c)); // PR3: manajer — mingguan, rebalancing, cakupan bank
-
-  root.appendChild(el("h3", { style: "margin:22px 0 4px" }, "Rincian"));
+  const mgr = managerCards(); // [tinjauan mingguan, cakupan bank?]
+  put.habit.push(mgr[0]);
+  if (mgr[1]) put.ready.push(mgr[1]);
 
   // ----- Prediksi skor & rekomendasi fokus -----
   const pred = predictScore();
   if (pred) {
-    const band = readinessBand(pred.pred), foc = focusRecommendation();
+    const band = readinessBand(pred.pred);
     const card = el("div", { class: "card", style: "margin-bottom:18px" }, [
       el("h3", { style: "margin-top:0" }, "Prediksi Skor Ujian"),
       el("div", { style: "display:flex;align-items:baseline;gap:10px;flex-wrap:wrap" }, [
@@ -3550,17 +3913,7 @@ function renderStats() {
             : `Estimasi dari ${pred.n} ujian terakhir (terbaru paling berpengaruh), dengan aturan nilai ${examName()}.`)
         + ` Akurasi = persen benar dari soal yang dijawab; prediksi = perkiraan skor ujian dengan aturan nilainya. Estimasi internal, bukan skor resmi ${examName()}.`),
     ]);
-    if (foc && foc.gain >= 1) {
-      card.appendChild(el("div", { class: "focus-banner", style: "margin:12px 0 0" }, [
-        el("span", { class: "rb-icon" }, "🎯"),
-        el("div", { style: "flex:1" }, [
-          el("strong", {}, `Ungkit terbesar: ${foc.subject}`),
-          el("div", { style: "font-size:13px" }, `Akurasi ${foc.accuracy}% · +${foc.gain} poin`),
-        ]),
-        el("button", { class: "btn sm primary", onclick: () => startPractice("subject", { subject: foc.subject, title: "Latihan " + foc.subject }) }, "Latih"),
-      ]));
-    }
-    root.appendChild(card);
+    put.ready.unshift(card);
   }
 
   // ----- Jadwal review (spaced repetition) -----
@@ -3574,7 +3927,7 @@ function renderStats() {
     if (dueNow) card.appendChild(el("div", { class: "btn-row", style: "margin-top:12px" }, [
       el("button", { class: "btn sm primary", onclick: () => startPractice("due", { title: "Review hari ini" }) }, `Mulai review ${dueNow} soal`),
     ]));
-    root.appendChild(card);
+    put.habit.push(card);
   }
 
   // ----- Kalibrasi keyakinan (metakognisi) -----
@@ -3604,22 +3957,23 @@ function renderStats() {
       ]));
     });
     card.appendChild(el("div", { class: "focus-banner", style: "margin-top:12px" }, [el("span", { class: "rb-icon" }, "🧭"), el("div", { style: "flex:1;font-size:13px" }, insight)]));
-    root.appendChild(card);
+    put.weak.push(card);
   }
 
   // ----- Penguasaan per mata uji (terlemah di atas) -----
   const mastery = subjectMastery().filter(m => m.attempts > 0).sort((a, b) => (a.accuracy ?? 999) - (b.accuracy ?? 999));
   if (mastery.length) {
-    const weakest = mastery.find(m => m.accuracy != null && m.accuracy < 65);
-    if (weakest) {
-      root.appendChild(el("div", { class: "focus-banner" }, [
-        el("span", { class: "rb-icon" }, "🎯"),
-        el("div", { style: "flex:1" }, [
-          el("strong", {}, `Fokus latihan: ${weakest.subject}`),
-          el("div", { style: "font-size:13px" }, `Akurasi ${weakest.accuracy}%`),
-        ]),
-        el("button", { class: "btn sm primary", onclick: () => startPractice("subject", { subject: weakest.subject, title: "Latihan " + weakest.subject }) }, "Latih sekarang"),
-      ]));
+    // 3 sub-topik terlemah lintas subtes, dengan tombol latihan.
+    const subs = [];
+    mastery.forEach(m => subtopicMastery(m.subject).forEach(t => { if (t.subtopic !== "Umum" && t.answered >= 2 && t.accuracy != null) subs.push({ ...t, subject: m.subject }); }));
+    subs.sort((x, y) => x.accuracy - y.accuracy);
+    if (subs.length) {
+      const wc = el("div", { class: "card", style: "margin-bottom:18px" }, [el("h3", { style: "margin-top:0" }, "3 sub-topik terlemah")]);
+      subs.slice(0, 3).forEach(t => wc.appendChild(el("div", { class: "mode-row" }, [
+        el("div", { style: "flex:1" }, [el("strong", {}, t.subtopic), el("div", { class: "mode-desc" }, `${t.subject} · akurasi ${t.accuracy}% dari ${t.answered} jawaban`)]),
+        el("button", { class: "btn sm", onclick: () => startPractice("subtopic", { subject: t.subject, subtopic: t.subtopic, title: "Latihan " + t.subtopic }) }, "Latih"),
+      ])));
+      put.weak.push(wc);
     }
     const card = el("div", { class: "card", style: "margin-bottom:18px" }, [el("h3", { style: "margin-top:0" }, "Penguasaan per Mata Uji")]);
     mastery.forEach(m => {
@@ -3637,7 +3991,7 @@ function renderStats() {
       if (heat) row.appendChild(heat);
       card.appendChild(row);
     });
-    root.appendChild(card);
+    put.weak.push(card);
   }
 
   // ----- Kecepatan vs Akurasi (manajemen waktu) -----
@@ -3664,11 +4018,12 @@ function renderStats() {
           el("span", { class: "mr-acc " + Q.tone }, `${Q.icon} ${Q.label}`),
         ]),
         el("div", { class: "mr-meta" }, [
-          el("span", {}, `🎯 ${m.accuracy}% · ⏱ ${fmtDur(m.avgMs)}/soal`),
+          el("span", {}, `🎯 ${m.accuracy}% · ⏱ ${fmtDur(m.avgMs)}/soal` +
+            (TSRules.paceTargetSec(roomConfig(activeProgram()).blueprint, m.subject) ? ` · target ${Math.round(TSRules.paceTargetSec(roomConfig(activeProgram()).blueprint, m.subject))} dtk` : "")),
         ]),
       ]));
     });
-    root.appendChild(card);
+    put.weak.push(card);
   }
 
   // ----- Tren skor per paket -----
@@ -3684,23 +4039,22 @@ function renderStats() {
       `${h.length} percobaan · terbaru ${last.score} (${last.pct}%)` +
       (h.length >= 2 ? (trend >= 0 ? ` · ▲ +${trend}% dari sebelumnya` : ` · ▼ ${trend}% dari sebelumnya`) : "") +
       ` · rekor ${rec.best.score} (${rec.best.pct}%)`));
-    root.appendChild(card);
+    put.ready.push(card);
   });
 
-  root.appendChild(el("div", { class: "btn-row", style: "margin-top:4px" }, [
-    el("button", { class: "btn primary", onclick: () => go("practice") }, "🏋️ Buka Latihan"),
-  ]));
+  const list = put[statsTab] || put.ready;
+  if (!list.length) list.push(el("p", { class: "q-meta" }, statsTab === "weak"
+    ? "Belum cukup data untuk memetakan kelemahan. Kerjakan beberapa soal per subtes dulu."
+    : "Belum ada data untuk tab ini."));
+  list.forEach(c => root.appendChild(c));
+  if (statsTab === "ready") root.appendChild(el("p", { class: "q-meta" },
+    `Akurasi = persen benar dari soal yang dijawab. Estimasi = perkiraan skor ${examName()} dengan aturan nilainya; bukan skor resmi.`));
 }
 
 /* =========================================================================
    VIEW: LATIHAN (latihan tanpa waktu + spaced repetition)
    ========================================================================= */
-function bookmarkBtn(qId) {
-  const b = el("button", { class: "bookmark-btn" + (isBookmarked(qId) ? " on" : ""), title: "Tandai untuk dilatih lagi" },
-    isBookmarked(qId) ? "★ Ditandai" : "☆ Tandai");
-  b.addEventListener("click", () => { const on = toggleBookmark(qId); b.classList.toggle("on", on); b.textContent = on ? "★ Ditandai" : "☆ Tandai"; });
-  return b;
-}
+function bookmarkBtn(qId) { return bookmarkButton(qId); }
 // "Lapor soal" (QW5): user menandai soal yang keliru/ambigu → tersimpan di store.reports
 // (ikut tersinkron lewat progressData) → admin melihat antrian QA di halaman Hasil Ujian.
 function isReported(qId) { return !!(store.reports && store.reports[qId]); }
@@ -3731,19 +4085,58 @@ function openReportModal(qId, onDone) {
   overlay.addEventListener("click", e => { if (e.target === overlay) close(); });
   document.body.appendChild(overlay);
 }
-function practiceCard(icon, title, sub, disabled, onstart) {
-  return el("div", { class: "card pkg-card" }, [
-    el("h3", { style: "margin:0 0 4px" }, title),
-    el("div", { class: "pkg-meta" }, [el("span", { class: "chip yellow" }, icon + " " + sub)]),
-    el("button", { class: "btn primary", style: "margin-top:auto", disabled: disabled ? "" : null, onclick: disabled ? null : onstart },
-      disabled ? "Belum tersedia" : "Mulai latihan"),
+// Baris mode di akordeon "Mode lain" (P1-7): satu kalimat awam; mode yang belum tersedia = teks redup tanpa tombol.
+function modeRow(icon, title, desc, lockedReason, onstart) {
+  return el("div", { class: "mode-row" + (lockedReason ? " locked" : "") }, [
+    el("span", { class: "mode-ic", "aria-hidden": "true" }, icon),
+    el("div", { style: "flex:1;min-width:0" }, [el("strong", {}, title), el("div", { class: "mode-desc" }, lockedReason || desc)]),
+    lockedReason ? null : el("button", { class: "btn sm", onclick: onstart }, "Mulai"),
   ]);
 }
+// Simulasi format asli dari bank ruangan (P1-7): satu subtes, Written Expression kilat.
+function beginCustomExam({ id, name, subject, qs, minutes }) {
+  if (!qs.length) { toast("Belum ada soal untuk simulasi ini"); return; }
+  if (hasPausedExam()) { toast("Selesaikan atau batalkan tryout yang tertunda dulu"); return; }
+  const prog = activeProgram();
+  const prepared = shuffle(qs.map(q => ({ ...q }))).map(q => prepareQuestion(q, TSRules.shouldShuffle(q, pkgById(q.packageId))));
+  examState = {
+    pkgId: id, pkgName: name, mode: "sections", si: 0, qi: 0, program: prog, scoring: roomScoring(prog), custom: { kind: id.split(":")[0], subject },
+    sections: [{ subject, minutes, questions: prepared, answers: new Array(prepared.length).fill(null), flags: new Array(prepared.length).fill(false),
+      timeSpent: new Array(prepared.length).fill(0), endsAt: Date.now() + minutes * 60000, done: false }],
+  };
+  persistExam();
+  go("exam");
+}
+function simulateSubject(subject) {
+  const bp = (roomConfig(activeProgram()).blueprint || []).find(b => b.subject === subject);
+  const pool = roomQuestions().filter(q => (q.subject || "Lainnya") === subject);
+  const n = Math.min(pool.length, bp ? bp.n : 30);
+  const per = bp ? bp.minutes * 60 / bp.n : 60;
+  const minutes = Math.max(1, Math.round(n * per / 60));
+  const pick = pool.slice().sort((a, b) => srsPriority(b.id) - srsPriority(a.id)).slice(0, n);
+  confirmModal(`Simulasi ${subject}`, `${n} soal, ${minutes} menit${bp && n < bp.n ? ` (ujian asli: ${bp.n} soal, ${bp.minutes} menit — bank belum cukup)` : ""}. Waktu berjalan seperti ujian; pembahasan di akhir.`,
+    () => beginCustomExam({ id: "sim:" + subject, name: `Simulasi ${subject}`, subject, qs: pick, minutes }), "Mulai simulasi", { variant: "primary" });
+}
+function isWrittenExpression(q) { return /\{\{[A-E]\|/.test(String(q.text || "")); }
+function startWEQuick() {
+  const pool = roomQuestions().filter(isWrittenExpression);
+  const n = Math.min(25, pool.length), minutes = Math.max(1, Math.round(n * 0.6));
+  beginCustomExam({ id: "we:Written Expression", name: "Written Expression kilat", subject: "Structure & Written Expression",
+    qs: pool.sort((a, b) => srsPriority(b.id) - srsPriority(a.id)).slice(0, n), minutes });
+}
+// Bacaan dengan soal terbanyak yang belum dicoba (mode "Satu bacaan").
+function pickPassageGroup() {
+  const groups = {};
+  roomQuestions().forEach(q => { if (q.passageId) (groups[q.packageId + "|" + q.passageId] = groups[q.packageId + "|" + q.passageId] || []).push(q); });
+  const seen = q => (store.qstats[q.id] && store.qstats[q.id].seen) || 0;
+  return Object.values(groups).sort((a, b) => a.reduce((s, q) => s + seen(q), 0) / a.length - b.reduce((s, q) => s + seen(q), 0) / b.length)[0] || null;
+}
+
 function renderPractice() {
   if (practiceState) return renderPracticeSession();
   const root = app();
   root.innerHTML = "";
-  root.appendChild(el("h2", { class: "page-title" }, `Latihan Soal · ${activeProgram()}`));
+  root.appendChild(el("h2", { class: "page-title" }, "Latihan"));
 
   const roomQs = roomQuestions();
   if (!roomQs.length) {
@@ -3753,55 +4146,86 @@ function renderPractice() {
     return;
   }
 
+  // Lapis 1: disarankan sekarang — satu tombol utama.
+  const a = coachActions()[0];
+  if (a) root.appendChild(el("div", { class: "next-step" }, [
+    el("div", { class: "ns-label" }, "Disarankan sekarang"),
+    el("div", { class: "ns-body" }, [
+      el("span", { class: "ns-icon", "aria-hidden": "true" }, a.icon),
+      el("div", { style: "flex:1;min-width:0" }, [el("strong", { class: "ns-title" }, a.title), el("div", { class: "ns-reason" }, `${a.reason} ±${a.minutes} menit.`)]),
+    ]),
+    el("button", { class: "btn primary lg", onclick: a.run }, "Mulai →"),
+  ]));
+
+  // Lapis 2: per subtes — baris ringkas dengan bar penguasaan.
+  root.appendChild(el("h3", { class: "section-title", style: "margin:22px 0 10px" }, "Per subtes"));
+  const mast = {}; subjectMastery().forEach(m => { mast[m.subject] = m; });
+  const subjects = [...new Set(roomQs.map(q => q.subject || "Lainnya"))];
+  const bpSubs = roomSubjects(activeProgram()) || [];
+  subjects.sort((x, y) => (bpSubs.indexOf(x) + 1 || 99) - (bpSubs.indexOf(y) + 1 || 99));
+  const subjList = el("div", { class: "card subj-list" });
+  subjects.forEach(s => {
+    const n = roomQs.filter(q => (q.subject || "Lainnya") === s).length;
+    const m = mast[s], accv = m && m.accuracy != null ? m.accuracy : null;
+    subjList.appendChild(el("div", { class: "subj-row" }, [
+      el("div", { style: "flex:1;min-width:0" }, [
+        el("div", { class: "subj-head" }, [el("strong", {}, s), el("span", { class: "q-meta", style: "margin:0" }, `${n} soal${accv != null ? ` · akurasi ${accv}%` : " · belum dicoba"}`)]),
+        el("div", { class: "meter", "aria-hidden": "true" }, [el("div", { class: "meter-fill " + accTone(accv), style: `width:${accv || 0}%` })]),
+      ]),
+      el("button", { class: "btn sm", onclick: () => startPractice("subject", { subject: s, title: "Latihan " + s }) }, "Latih"),
+    ]));
+  });
+  root.appendChild(subjList);
+
+  // Latihan format ujian (Bappenas & ruangan ber-blueprint).
+  const cfg = roomConfig(activeProgram());
+  const special = [];
+  if (cfg.blueprint) {
+    special.push(modeRow("⏱️", "Drill kecepatan", `Tiap soal diberi waktu sesuai ujian asli (mis. ${Math.round(TSRules.paceTargetSec(cfg.blueprint, cfg.blueprint[0].subject))} dtk). Waktu habis = lanjut.`, null,
+      () => startPractice("drill", { title: "Drill kecepatan" })));
+    cfg.blueprint.forEach(b => {
+      const have = roomQs.filter(q => q.subject === b.subject).length;
+      if (have) special.push(modeRow("🧪", `Simulasi ${b.subject}`, `Satu subtes dengan waktu seperti ujian (${b.n} soal · ${b.minutes} menit di ujian asli).`, null, () => simulateSubject(b.subject)));
+    });
+  }
+  const weN = roomQs.filter(isWrittenExpression).length;
+  if (weN) special.push(modeRow("✍️", "Written Expression kilat", `${Math.min(25, weN)} soal, ±${Math.max(1, Math.round(Math.min(25, weN) * 0.6))} menit — cari bagian bergaris bawah yang salah.`, null, startWEQuick));
+  const pg = pickPassageGroup();
+  if (pg) special.push(modeRow("📖", "Satu bacaan", `Satu bacaan utuh dengan ${pg.length} soalnya, seperti di Reading.`, null,
+    () => startPractice("passage", { title: "Satu bacaan", ids: pg.map(q => q.id) })));
+  if (special.length) {
+    root.appendChild(el("h3", { class: "section-title", style: "margin:22px 0 10px" }, `Format ${examName()}`));
+    root.appendChild(el("div", { class: "card mode-list" }, special));
+  }
+
+  // Lapis 3: mode lain (akordeon tertutup).
+  const wrongN = weakQuestionIds().length;
+  const roomIdSet = new Set(roomQs.map(q => q.id));
+  const bmN = Object.keys(store.bookmarks).filter(id => roomIdSet.has(id)).length;
+  const dueN = dueQuestionIds().length, newN = newQuestionIds().length, leechN = leechQuestionIds().length, hcN = hcMissQuestionIds().length;
+  const taggedN = roomQs.filter(q => DIFFICULTY_LEVELS.includes(q.difficulty)).length;
+  const weakSubs = weakestSubjects(3);
+  const rows = [
+    cfg.features.diagnostic && roomQs.length >= 8 ? modeRow("📋", "Tes diagnostik", "Sampel lintas subtes untuk memetakan kelemahan (±15 menit).", null, () => startPractice("diagnostic", { title: "Tes Diagnostik" })) : null,
+    modeRow("⚡", "Review 5 menit", "7 soal paling mendesak untuk sela waktu singkat.", null, () => startPractice("micro", { title: "Review 5 menit" })),
+    modeRow("📅", "Review jadwal hari ini", "Soal yang hampir terlupa, diulang tepat waktu.", dueN ? null : "Tidak ada yang jatuh tempo hari ini.", () => startPractice("due", { title: "Review hari ini" })),
+    modeRow("🎯", "Soal yang pernah salah", "Ulangi soal yang kamu jawab salah.", wrongN ? null : "Terbuka setelah ada soal yang salah.", () => startPractice("wrong", { title: "Soal yang salah" })),
+    modeRow("⚠️", "Yakin tapi salah", "Soal yang kamu yakini tapi keliru — miskonsepsi yang paling perlu dikoreksi.", hcN ? null : "Terbuka bila ada jawaban \"Yakin\" yang salah.", () => startPractice("hcmiss", { title: "Yakin tapi salah" })),
+    modeRow("🧯", "Soal yang sering salah", "Soal yang berulang kali salah — baca materinya dulu.", leechN ? null : "Belum ada.", () => startPractice("leech", { title: "Soal bandel" })),
+    modeRow("🩹", "Subtes terlemah", weakSubs.length ? `Campuran dari ${weakSubs.join(", ")}.` : "", weakSubs.length ? null : "Terbuka setelah beberapa soal dikerjakan.", () => startPractice("weakness", { title: "Latih kelemahanku" })),
+    modeRow("🔖", "Soal tersimpan", `Soal yang kamu simpan (${bmN}).`, bmN ? null : "Simpan soal dengan tombol 🔖 saat latihan.", () => startPractice("bookmark", { title: "Soal tersimpan" })),
+    modeRow("✨", "Soal baru", `${newN} soal belum pernah dicoba.`, newN ? null : "Semua soal sudah dicoba.", () => startPractice("new", { title: "Soal baru" })),
+    modeRow("🔀", "Campuran berselang", "Soal dari beberapa subtes diselang-seling — melatih memilih strategi.", null, () => startPractice("mix", { title: "Campur cerdas" })),
+    modeRow("🪜", "Naik tingkat", "Mulai dari mudah, naik setelah 2 benar beruntun.", taggedN >= 4 ? null : "Butuh minimal 4 soal yang sudah diberi level kesulitan.", () => startPractice("ladder", { title: "Tangga kesulitan" })),
+  ];
   const cb = el("input", { type: "checkbox" });
   cb.checked = store.settings.calibrate !== false;
   cb.addEventListener("change", () => { store.settings.calibrate = cb.checked; saveStore(); });
-  root.appendChild(el("label", { style: "display:flex;align-items:center;gap:8px;cursor:pointer;margin:-4px 0 14px;font-size:14px" }, [
-    cb, el("span", {}, "🧭 Mode kalibrasi keyakinan (Yakin/Ragu/Tebak)"),
+  root.appendChild(el("details", { class: "card more-modes" }, [
+    el("summary", {}, "Mode lain"),
+    el("div", { class: "mode-list" }, rows),
+    el("label", { class: "calib-toggle" }, [cb, "Tanya tingkat keyakinan (Yakin / Ragu / Tebak) setelah menjawab"]),
   ]));
-
-  const weakSubs = weakestSubjects(3);
-  if (weakSubs.length) {
-    root.appendChild(el("div", { class: "focus-banner", style: "margin-bottom:16px" }, [
-      el("span", { class: "rb-icon" }, "🩹"),
-      el("div", { style: "flex:1" }, [
-        el("strong", {}, "Latih kelemahanku"),
-        el("div", { style: "font-size:13px" }, weakSubs.join(", ")),
-      ]),
-      el("button", { class: "btn sm primary", onclick: () => startPractice("weakness", { title: "Latih kelemahanku" }) }, "Mulai"),
-    ]));
-  }
-
-  const wrongN = weakQuestionIds().length;
-  const roomIdSet = new Set(roomQuestions().map(q => q.id));
-  const bmN = Object.keys(store.bookmarks).filter(id => roomIdSet.has(id)).length;
-  const dueN = dueQuestionIds().length;
-  const newN = newQuestionIds().length;
-  const leechN = leechQuestionIds().length;
-  const hcN = hcMissQuestionIds().length;
-  const taggedN = roomQs.filter(q => DIFFICULTY_LEVELS.includes(q.difficulty)).length;
-  const grid = el("div", { class: "grid" }, [
-    (roomConfig(activeProgram()).features.diagnostic && roomQs.length >= 8) ? practiceCard("📋", "Tes Diagnostik", store.settings.diagnosticDoneAt ? "ukur ulang kelemahan lintas mata uji" : "ukur kelemahan lintas mata uji", false, () => startPractice("diagnostic", { title: "Tes Diagnostik" })) : null,
-    practiceCard("⚡", "Review 5 menit", "sesi kilat · 7 soal prioritas", false, () => startPractice("micro", { title: "Review 5 menit" })),
-    practiceCard("📅", "Review hari ini", dueN ? `${dueN} soal jatuh tempo` : "tidak ada yang jatuh tempo", dueN === 0, () => startPractice("due", { title: "Review hari ini" })),
-    hcN ? practiceCard("⚠️", "Yakin tapi salah", `${hcN} soal · kamu yakin tapi keliru — paling penting dikoreksi`, false, () => startPractice("hcmiss", { title: "Yakin tapi salah" })) : null,
-    practiceCard("🎯", "Soal yang salah", `${wrongN} soal perlu diulang`, wrongN === 0, () => startPractice("wrong", { title: "Soal yang salah" })),
-    leechN ? practiceCard("🧯", "Soal bandel", `${leechN} soal sering salah · baca materi`, false, () => startPractice("leech", { title: "Soal bandel" })) : null,
-    practiceCard("★", "Soal ditandai", `${bmN} soal di-bookmark`, bmN === 0, () => startPractice("bookmark", { title: "Soal ditandai" })),
-    practiceCard("🔀", "Campur cerdas", `${roomQs.length} soal · prioritas SRS`, false, () => startPractice("mix", { title: "Campur cerdas" })),
-    taggedN >= 4 ? practiceCard("🪜", "Tangga kesulitan", "mudah → sulit, menyesuaikan jawabanmu", false, () => startPractice("ladder", { title: "Tangga kesulitan" })) : null,
-    practiceCard("✨", "Soal baru", newN ? `${newN} soal belum dicoba` : "semua sudah dicoba", newN === 0, () => startPractice("new", { title: "Soal baru" })),
-  ]);
-  root.appendChild(grid);
-
-  root.appendChild(el("h3", { style: "margin-top:22px" }, "Latihan per Mata Uji"));
-  const subjects = [...new Set(roomQs.map(q => q.subject || "Lainnya"))];
-  const sg = el("div", { class: "grid" });
-  subjects.forEach(s => {
-    const n = roomQs.filter(q => (q.subject || "Lainnya") === s).length;
-    sg.appendChild(practiceCard("📚", s, `${n} soal`, n === 0, () => startPractice("subject", { subject: s, title: "Latihan " + s })));
-  });
-  root.appendChild(sg);
 }
 
 /* ---------- Tangga kesulitan (QW4): latihan adaptif berbasis level kesulitan ----------
@@ -3912,6 +4336,7 @@ function startPractice(mode, opts = {}) {
     (opts.difficulty == null || q.difficulty === opts.difficulty)).map(q => q.id);
   else if (mode === "weakness") { const subs = new Set(weakestSubjects(3)); ids = roomQuestions().filter(q => subs.has(q.subject || "Lainnya")).map(q => q.id); }
   else if (mode === "diagnostic") ids = diagnosticQuestionIds();
+  else if (mode === "passage" || mode === "ids") ids = (opts.ids || []).filter(inRoom);
   else ids = roomQuestions().map(q => q.id);
 
   let qs = ids.map(id => byId[id]).filter(Boolean);
@@ -3929,7 +4354,8 @@ function startPractice(mode, opts = {}) {
       : "Belum ada soal");
     return;
   }
-  if (mode === "subject" || mode === "subtopic" || mode === "new") qs = shuffle(qs);
+  if (mode === "passage" || mode === "ids") { /* urutan apa adanya (urutan bacaan / urutan hasil) */ }
+  else if (mode === "subject" || mode === "subtopic" || mode === "new") qs = shuffle(qs);
   else if (mode === "diagnostic") qs = interleaveBySubject(qs); // jaga sebaran kesulitan, hanya selang-seling mata uji
   else qs = interleaveBySubject(qs.slice().sort((a, b) => srsPriority(b.id) - srsPriority(a.id))); // prioritas SRS + selang-seling mata uji
   qs = qs.slice(0, mode === "micro" ? 7 : 25);
@@ -3944,81 +4370,120 @@ function startPractice(mode, opts = {}) {
     pending: new Array(prepared.length).fill(null),
     confidence: new Array(prepared.length).fill(null),
     times: new Array(prepared.length).fill(0),
+    skipped: 0,
+    drill: mode === "drill" ? true : null, // P1-7: waktu per soal mengikuti blueprint ruangan
   };
+  if (mode === "drill") practiceState.calibrate = false;
   go("practice");
 }
+// Target detik per soal untuk latihan (blueprint ruangan; fallback 60 dtk).
+function practiceTargetSec(q) {
+  return TSRules.paceTargetSec(roomConfig(activeProgram()).blueprint, q.subject) || 60;
+}
+let _drillTimer = null;
+function stopDrillTimer() { if (_drillTimer) { clearInterval(_drillTimer); _drillTimer = null; } }
 function renderPracticeSession() {
+  stopDrillTimer();
   const root = app();
   root.innerHTML = "";
   const ps = practiceState, i = ps.idx, q = ps.pool[i];
   if (!ps.qStart) ps.qStart = Date.now();
   const answeredCount = ps.revealed.filter(Boolean).length;
+  const revealed = ps.revealed[i], chosen = ps.answers[i], pending = ps.pending[i];
+  const tgt = practiceTargetSec(q);
 
   root.appendChild(el("div", { class: "exam-header" }, [
     el("div", {}, [
-      el("h2", { class: "page-title", style: "margin:0" }, ps.title),
-      el("div", { class: "q-meta" }, `Soal ${i + 1} dari ${practiceTotal()} · ✅ ${ps.correct} · ❌ ${ps.wrong}`
+      el("h2", { class: "page-title", style: "margin:0;font-size:var(--text-xl)" }, ps.title),
+      el("div", { class: "q-meta" }, `Soal ${i + 1} dari ${practiceTotal()} · ✓ ${ps.correct} · ✗ ${ps.wrong}`
         + (ps.ladder && DIFFICULTY[q.difficulty] ? ` · ${DIFFICULTY[q.difficulty].icon} ${DIFFICULTY[q.difficulty].label}` : "")),
     ]),
+    ps.drill && !revealed ? el("div", { class: "timer", id: "drillTimer", role: "timer" }, `${Math.round(tgt)}`) : null,
     el("button", { class: "btn sm", onclick: () => finishPractice() }, "Akhiri"),
   ]));
   root.appendChild(el("div", { class: "meter", style: "margin-bottom:14px" }, [el("div", { class: "meter-fill good", style: `width:${Math.round((answeredCount / Math.max(1, practiceTotal())) * 100)}%` })]));
 
-  const revealed = ps.revealed[i], chosen = ps.answers[i], pending = ps.pending[i];
-  const card = el("div", { class: "card", id: "practiceMain" }, [
-    el("div", { class: "q-meta", style: "display:flex;align-items:center;gap:8px;flex-wrap:wrap" }, [
-      q.subject ? el("span", { class: "tag" }, q.subject) : null,
-      isLeech(q.id) ? el("span", { class: "chip yellow", title: "Soal ini sering kamu jawab salah — baca materinya, jangan cuma diulang." }, "🧯 Sering salah") : null,
-      el("span", { style: "flex:1" }), bookmarkBtn(q.id), reportBtn(q.id),
-    ]),
-    passageBlock(q, true),
-    mathText("div", "q-text", q.text),
-    q.image ? el("img", { class: "q-img", src: q.image, alt: "gambar soal", onerror: function () { this.style.display = "none"; } }) : null,
-  ]);
+  const card = el("div", { class: "card", id: "practiceMain" });
+  if (programOf(pkgById(q.packageId)).indexOf("TOEFL") === 0) card.setAttribute("lang", "en");
+
+  // (1) Vonis di paling atas, terbaca tanpa menggulir (P1-8).
+  if (revealed) {
+    const ok = chosen != null && q.order[chosen] === q.answer;
+    const keyL = OPT_KEYS[q.order.indexOf(q.answer)];
+    const t = ps.times[i] || 0;
+    const timeTxt = t ? `Waktu ${fmtDur(t)} (target ${Math.round(tgt)} dtk)` : "";
+    card.appendChild(el("div", { class: "verdict " + (chosen == null ? "v-skip" : ok ? "v-ok" : "v-bad"), role: "status" }, [
+      el("span", { class: "v-ic", "aria-hidden": "true" }, chosen == null ? "○" : ok ? "✓" : "✗"),
+      el("div", {}, [
+        el("strong", {}, chosen == null ? `${ps.drill && !t ? "Waktu habis" : "Dilewati"}. Kuncinya ${keyL}.` : ok ? "Benar." : `Salah. Kamu pilih ${OPT_KEYS[chosen]}, kuncinya ${keyL}.`),
+        timeTxt ? el("div", { class: "v-sub" }, timeTxt) : null,
+      ]),
+    ]));
+  }
+
+  card.appendChild(el("div", { class: "q-meta", style: "display:flex;align-items:center;gap:8px;flex-wrap:wrap" }, [
+    q.subject ? el("span", { class: "tag" }, q.subject) : null,
+    isLeech(q.id) ? el("span", { class: "chip yellow", title: "Soal ini sering kamu jawab salah — baca materinya, jangan cuma diulang." }, "🧯 Sering salah") : null,
+    el("span", { style: "flex:1" }), bookmarkBtn(q.id), reportBtn(q.id),
+  ]));
+  const pb = passageBlock(q, !revealed); if (pb) card.appendChild(pb);
+  const ab = replayAudioBlock(q); if (ab) card.appendChild(ab);
+  card.appendChild(el("div", { class: "q-text", id: "pq-text", html: renderMath(q.text) }));
+  if (q.image) card.appendChild(el("img", { class: "q-img", src: q.image, alt: "gambar soal", onerror: function () { this.style.display = "none"; } }));
+
+  const group = el("div", { class: "choices", role: revealed ? null : "radiogroup", "aria-labelledby": "pq-text" });
+  const sel = ps.calibrate ? pending : chosen;
   q.order.forEach((origIdx, displayIdx) => {
     let cls = "choice";
     if (revealed) { if (origIdx === q.answer) cls += " correct"; else if (displayIdx === chosen) cls += " wrong"; }
-    else if (displayIdx === (ps.calibrate ? pending : chosen)) cls += " selected";
-    const choice = el("div", { class: cls }, [
-      el("div", { class: "key" }, OPT_KEYS[displayIdx]),
+    else if (displayIdx === sel) cls += " selected";
+    const attrs = revealed ? { class: cls } : { class: cls, role: "radio", "aria-checked": displayIdx === sel ? "true" : "false",
+      tabindex: (sel == null ? displayIdx === 0 : displayIdx === sel) ? "0" : "-1" };
+    const choice = el("div", attrs, [
+      el("div", { class: "key", "aria-hidden": "true" }, OPT_KEYS[displayIdx]),
       el("div", { class: "ctext", html: optHtml(q, origIdx) + (revealed && origIdx === q.answer ? "  ✓ kunci" : (revealed && displayIdx === chosen ? "  ✗ jawabanmu" : "")) }),
     ]);
-    if (!revealed) choice.addEventListener("click", () => answerPractice(displayIdx));
-    card.appendChild(choice);
-    if (revealed) { const note = optNoteEl(q, origIdx, origIdx === q.answer); if (note) card.appendChild(note); }
+    if (!revealed) {
+      choice.addEventListener("click", () => answerPractice(displayIdx));
+      choice.addEventListener("keydown", e => {
+        if (e.key === " " || e.key === "Enter") { e.preventDefault(); e.stopPropagation(); answerPractice(displayIdx); }
+        else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          const all = [...group.querySelectorAll(".choice")];
+          const nx = all[(displayIdx + (e.key === "ArrowDown" ? 1 : all.length - 1)) % all.length];
+          all.forEach(c => c.setAttribute("tabindex", "-1")); nx.setAttribute("tabindex", "0"); nx.focus();
+        }
+      });
+    }
+    group.appendChild(choice);
+    // (3) Kenapa pilihanmu keliru: catatan per opsi tepat di bawah opsinya.
+    if (revealed) { const note = optNoteEl(q, origIdx, origIdx === q.answer); if (note) group.appendChild(note); }
   });
-  if (revealed && ps.confidence[i]) {
-    const ok = q.order[chosen] === q.answer, cm = CONF_META[ps.confidence[i]];
-    card.appendChild(el("div", { class: "q-meta", style: "margin-top:12px;padding:8px 12px;border-radius:8px;background:var(--surface-soft)" },
-      `${cm.icon} Kamu merasa ${cm.label} — ${ok ? "dan benar ✅" : "tapi salah ❌"}.` +
-      (ps.confidence[i] === "sure" && !ok ? " Hati-hati terlalu percaya diri; cermati lagi soal seperti ini." :
-       ps.confidence[i] === "guess" && ok ? " Tebakan tepat — perkuat dasarnya agar lain kali yakin." : "")));
-  }
-  // Klasifikasi error per-soal: bantu user bedakan ceroboh vs konsep belum kuat.
-  if (revealed && chosen != null && q.order[chosen] !== q.answer) {
-    const ek = errorKind(q, ps.times[i]);
-    if (ek) card.appendChild(el("div", { class: "q-meta", style: "margin-top:12px;padding:8px 12px;border-radius:8px;background:var(--surface-soft)" },
-      `${ek.icon} ${ek.label}. ${ek.tip}`));
-  }
-  // Petunjuk kecepatan untuk soal yang dijawab (benar maupun salah).
-  if (revealed && chosen != null) {
-    const sh = speedHint(q, ps.times[i]);
-    if (sh) card.appendChild(el("div", { class: "q-meta", style: "margin-top:8px" }, sh));
-  }
-  // "Jebakan langgananmu" (QW2): soroti opsi salah yang berulang kali kamu pilih.
-  if (revealed) { const trap = recurringTrapBlock(q); if (trap) card.appendChild(trap); }
-  if (revealed) card.appendChild(pembahasanBlock(q));
-  if (revealed) { const sbPr = stepsBlock(q, true); if (sbPr) card.appendChild(sbPr); }
-  // Remediasi tepat saat salah/kosong: tautan ke materi topik soal ini.
-  if (revealed && (chosen == null || q.order[chosen] !== q.answer)) { const rem = remediationLink(q); if (rem) card.appendChild(rem); }
-  // Self-explanation (QW1): hanya saat salah/kosong — momen paling produktif untuk koreksi.
-  if (revealed && (chosen == null || q.order[chosen] !== q.answer)) card.appendChild(selfExplainBlock(q));
+  card.appendChild(group);
 
-  const lastQ = practiceAtEnd();
   if (revealed) {
-    card.appendChild(el("div", { class: "btn-row", style: "margin-top:18px" }, [
-      el("span", { style: "flex:1" }),
-      el("button", { class: "btn dark", onclick: () => lastQ ? finishPractice() : nextPractice() }, lastQ ? "Selesai →" : "Lanjut →"),
+    const wrongOrEmpty = chosen == null || q.order[chosen] !== q.answer;
+    const trap = recurringTrapBlock(q); if (trap) card.appendChild(trap);
+    // (2) Kenapa: pembahasan + langkah terlipat (+ transkrip Listening dengan kalimat kunci disorot).
+    card.appendChild(pembahasanBlock(q));
+    const tb = transcriptBlock(q, true); if (tb) card.appendChild(tb);
+    const sbPr = stepsBlock(q, true); if (sbPr) card.appendChild(sbPr);
+    if (wrongOrEmpty) { const rem = remediationLink(q); if (rem) card.appendChild(rem); }
+    // (4) Satu baris kalibrasi / jenis kesalahan.
+    const bits = [];
+    if (ps.confidence[i]) {
+      const ok = !wrongOrEmpty, cm = CONF_META[ps.confidence[i]];
+      bits.push(`${cm.icon} Kamu merasa ${cm.label} — ${ok ? "dan benar" : "tapi salah"}.` +
+        (ps.confidence[i] === "sure" && !ok ? " Cermati lagi soal sejenis." : ps.confidence[i] === "guess" && ok ? " Perkuat dasarnya agar lain kali yakin." : ""));
+    }
+    if (chosen != null && wrongOrEmpty) { const ek = errorKind(q, ps.times[i]); if (ek) bits.push(`${ek.icon} ${ek.label}. ${ek.tip}`); }
+    if (bits.length) card.appendChild(el("div", { class: "q-meta calib-line" }, bits.join(" ")));
+    // (5) Jelaskan dengan kata-katamu — terlipat, opsional.
+    if (wrongOrEmpty) card.appendChild(el("details", { class: "se-details" }, [el("summary", {}, "✍️ Jelaskan dengan kata-katamu (opsional)"), selfExplainBlock(q)]));
+    const lastQ = practiceAtEnd();
+    card.appendChild(el("div", { class: "practice-next" }, [
+      el("span", { class: "q-meta", style: "margin:0" }, "Tekan Enter untuk lanjut"),
+      el("button", { class: "btn dark", id: "practiceNextBtn", onclick: () => lastQ ? finishPractice() : nextPractice() }, lastQ ? "Selesai →" : "Lanjut →"),
     ]));
   } else if (ps.calibrate && pending != null) {
     card.appendChild(el("div", { class: "q-meta", style: "margin-top:16px" }, "Seberapa yakin dengan jawaban ini?"));
@@ -4030,13 +4495,31 @@ function renderPracticeSession() {
       el("button", { class: "btn sm", onclick: () => skipPractice() }, "Lewati →"),
     ]));
   } else {
+    const nOpt = q.order.length;
     card.appendChild(el("div", { class: "btn-row", style: "margin-top:18px" }, [
-      el("div", { class: "q-meta", style: "align-self:center" }, ps.calibrate ? "Pilih jawaban (tombol 1–5 / A–E), lalu nilai keyakinanmu." : "Pilih jawaban (atau tombol 1–5 / A–E) untuk melihat kunci & pembahasan."),
+      el("div", { class: "q-meta kbd-hint-inline", style: "align-self:center" }, `Pilih jawaban (tombol 1–${nOpt} / A–${OPT_KEYS[nOpt - 1]}).`),
       el("span", { style: "flex:1" }),
       el("button", { class: "btn", onclick: () => skipPractice() }, "Lewati →"),
     ]));
   }
   root.appendChild(card);
+  if (revealed) { const nb = document.getElementById("practiceNextBtn"); if (nb) nb.focus({ preventScroll: true }); }
+
+  // Drill kecepatan: hitung mundur per soal; habis → dilewati.
+  if (ps.drill && !revealed) {
+    const deadline = ps.qStart + tgt * 1000;
+    const tick = () => {
+      const t = document.getElementById("drillTimer");
+      if (!t || practiceState !== ps || ps.idx !== i || ps.revealed[i]) { stopDrillTimer(); return; }
+      const left = Math.max(0, deadline - Date.now());
+      t.textContent = Math.ceil(left / 1000) + " dtk";
+      t.classList.toggle("warn", left <= 10000 && left > 5000);
+      t.classList.toggle("danger", left <= 5000);
+      if (left <= 0) { stopDrillTimer(); ps.timedOut = (ps.timedOut || 0) + 1; skipPractice(); }
+    };
+    tick();
+    _drillTimer = setInterval(tick, 250);
+  }
 }
 function answerPractice(displayIdx) {
   const ps = practiceState, i = ps.idx;
@@ -4065,7 +4548,8 @@ function finalizeAnswer(displayIdx, conf) {
 function skipPractice() {
   const ps = practiceState, i = ps.idx, q = ps.pool[i];
   if (ps.revealed[i]) return;
-  ps.revealed[i] = true; ps.pending[i] = null;
+  ps.revealed[i] = true; ps.pending[i] = null; ps.skipped = (ps.skipped || 0) + 1;
+  ps.times[i] = 0;
   if (ps.ladder) ps.ladder.streak = 0; // QW4: melewati soal mereset streak naik-level
   recordQStat(q.id, "empty", Date.now() - (ps.qStart || Date.now()));
   saveStore();
@@ -4083,6 +4567,7 @@ function nextPractice() {
   renderPracticeSession();
 }
 function finishPractice() {
+  stopDrillTimer();
   const ps = practiceState;
   if (!ps) { go("practice"); return; }
   store.practiceLog.push(Date.now());
@@ -4090,7 +4575,10 @@ function finishPractice() {
   if (ps.mode === "diagnostic") store.settings.diagnosticDoneAt = Date.now();
   saveStore();
   if (ps.mode === "diagnostic") { const data = buildDiagnosticSummary(ps); practiceState = null; renderDiagnosticResult(data); return; }
-  const summary = { title: ps.title, mode: ps.mode, subject: ps.subject, total: ps.pool.length, done: ps.revealed.filter(Boolean).length, correct: ps.correct, wrong: ps.wrong };
+  const wrongItems = ps.pool.map((q, k) => ({ q, chosen: ps.answers[k], k })).filter(x => ps.revealed[x.k] && x.chosen != null && x.q.order[x.chosen] !== x.q.answer);
+  const total = practiceTotal();
+  const summary = { title: ps.title, mode: ps.mode, subject: ps.subject, ids: ps.mode === "passage" || ps.mode === "ids" ? ps.pool.map(q => q.id) : null,
+    total, done: ps.revealed.filter(Boolean).length, correct: ps.correct, wrong: ps.wrong, skipped: ps.skipped || 0, wrongItems };
   practiceState = null;
   renderPracticeSummary(summary);
 }
@@ -4185,26 +4673,44 @@ function renderDiagnosticResult(d) {
     el("button", { class: "btn", onclick: () => go("home") }, "Beranda"),
   ]));
 }
+// Ringkasan sesi (P1-8): pisahkan "dilewati" (sengaja) dari "tidak dikerjakan" (sesi diakhiri),
+// lalu daftar soal salah + tombol "Ulangi yang salah".
 function renderPracticeSummary(s) {
   const root = app();
   root.innerHTML = "";
   const ans = s.correct + s.wrong;
   const acc = ans > 0 ? Math.round((s.correct / ans) * 100) : 0;
+  const notDone = Math.max(0, s.total - s.done);
   root.appendChild(el("div", { class: "score-hero" }, [
-    el("div", {}, "Latihan Selesai · " + s.title),
+    el("div", {}, "Latihan selesai · " + s.title),
     bigCount(acc, "%"),
-    el("div", {}, `${s.correct} benar dari ${ans} dijawab`),
+    el("div", {}, ans ? `${s.correct} benar dari ${ans} dijawab` : "Belum ada soal yang dijawab"),
     el("div", { class: "stat-row" }, [
-      el("div", {}, [el("b", { style: "color:#86efac" }, String(s.correct)), "Benar"]),
-      el("div", {}, [el("b", { style: "color:#fca5a5" }, String(s.wrong)), "Salah"]),
-      el("div", {}, [el("b", { style: "color:#cbd5e1" }, String(s.total - s.done)), "Dilewati"]),
+      el("div", {}, [el("b", { class: "res-ok" }, String(s.correct)), "Benar"]),
+      el("div", {}, [el("b", { class: "res-bad" }, String(s.wrong)), "Salah"]),
+      el("div", {}, [el("b", { class: "res-empty" }, String(s.skipped)), "Dilewati"]),
+      notDone ? el("div", {}, [el("b", { class: "res-empty" }, String(notDone)), "Tidak dikerjakan"]) : null,
     ]),
   ]));
-  root.appendChild(el("div", { class: "btn-row", style: "margin-top:18px" }, [
-    el("button", { class: "btn primary", onclick: () => startPractice(s.mode, { subject: s.subject, title: s.title }) }, "🔁 Latihan lagi"),
-    el("button", { class: "btn", onclick: () => go("practice") }, "Pilih latihan lain"),
-    el("button", { class: "btn", onclick: () => go("stats") }, "📊 Statistik"),
+  const wrongIds = (s.wrongItems || []).map(x => x.q.id);
+  root.appendChild(el("div", { class: "btn-row", style: "margin:18px 0" }, [
+    wrongIds.length ? el("button", { class: "btn primary", onclick: () => startPractice("ids", { ids: wrongIds, title: "Ulangi yang salah" }) }, `Ulangi yang salah (${wrongIds.length})`) : null,
+    el("button", { class: wrongIds.length ? "btn" : "btn primary", onclick: () => startPractice(s.mode, { subject: s.subject, title: s.title, ids: s.ids }) }, "Latihan lagi"),
+    el("button", { class: "btn ghost", onclick: () => go("practice") }, "Pilih latihan lain"),
   ]));
+  if (s.wrongItems && s.wrongItems.length) {
+    root.appendChild(el("h3", {}, "Soal yang salah"));
+    s.wrongItems.forEach((x, n) => {
+      const q = x.q;
+      root.appendChild(el("details", { class: "card review-q" }, [
+        el("summary", { class: "rq-sum" }, [
+          el("strong", {}, `${n + 1}.`), el("span", { class: "st-tag st-wrong" }, `✗ pilih ${OPT_KEYS[x.chosen]}, kunci ${OPT_KEYS[q.order.indexOf(q.answer)]}`),
+          el("span", { class: "rq-preview" }, truncate(String(q.text).replace(/\{\{[A-E]\|([^{}]+)\}\}/g, "$1").replace(/\$/g, ""), 80)),
+        ]),
+        el("div", { class: "rq-body" }, [mathText("div", "q-text", q.text), pembahasanBlock(q)]),
+      ]));
+    });
+  }
 }
 
 /* ---------- guard ---------- */
@@ -4256,6 +4762,8 @@ function handlePracticeKey(e) {
     else { const li = ["a", "b", "c", "d", "e"].indexOf(key); if (li >= 0) optIdx = li; }
     if (optIdx >= 0 && optIdx < q.order.length) { e.preventDefault(); answerPractice(optIdx); }
   } else if (e.key === "Enter" || e.key === "ArrowRight" || key === " ") {
+    const t = (e.target.tagName || "").toLowerCase();
+    if ((t === "button" || t === "summary" || t === "a") && e.key !== "ArrowRight") return; // biarkan tombol yang fokus bekerja sendiri
     e.preventDefault();
     practiceAtEnd() ? finishPractice() : nextPractice();
   }

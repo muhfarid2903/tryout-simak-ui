@@ -266,6 +266,14 @@ export class Learner {
     const pkg = this.pkgOf(q);
     return pkg && Array.isArray(pkg.passages) ? pkg.passages.find(p => p.id === q.passageId) || null : null;
   }
+  // Audio Listening (q.audio atau pkg.passages[].audio), setara audioOf() di web.
+  audioOf(q) {
+    if (!q) return null;
+    if (q.audio && q.audio.src) return { key: "q:" + q.id, ...q.audio };
+    const p = this.passageOf(q);
+    if (p && p.audio && p.audio.src) return { key: "p:" + (q.packageId || "") + ":" + p.id, ...p.audio };
+    return null;
+  }
   // Urutan opsi tampil: diacak kecuali paket/soal melarang atau opsinya berurutan (sama dgn web).
   optionOrder(q) {
     const imgs = Array.isArray(q.optionImages) ? q.optionImages : [];

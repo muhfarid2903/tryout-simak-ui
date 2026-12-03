@@ -82,6 +82,11 @@ test("validator menangkap opsi setara, kembar, dan huruf kunci", () => {
   assert.deepEqual(R.validateQuestion({ options: ["a", "b", "c", "d"], answer: 1, subject: "Reading Comprehension" }, { options: 4, subjects: ["Reading Comprehension"] }), []);
 });
 
+test("validator audio Listening", () => {
+  assert.ok(R.validateQuestion({ options: ["a", "b", "c", "d"], answer: 0, audio: {} }, { options: 4 }).some(s => s.includes("audio tanpa src")));
+  assert.deepEqual(R.validateQuestion({ options: ["a", "b", "c", "d"], answer: 0, audio: { src: "audio/x.m4a" } }, { options: 4 }), []);
+});
+
 test("target tempo dari blueprint", () => {
   const bp = [{ subject: "Kemampuan Verbal", n: 90, minutes: 60 }];
   assert.equal(R.paceTargetSec(bp, "Kemampuan Verbal"), 40);
