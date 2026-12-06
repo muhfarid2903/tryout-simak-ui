@@ -39,10 +39,12 @@
     const half = (z * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n))) / den;
     return { p, lo: Math.max(0, center - half), hi: Math.min(1, center + half) };
   }
-  // Rentang skala: linear {min,max}; toefl-itp {sections:{nama:[lo,hi]}} → total = Σ × 10/3.
+  // Skala per bagian: TOEFL ITP ("toefl-itp") & TPA OTO ("sections") → {sections:{nama:[lo,hi]}}, total = Σ × 10/3.
+  function isSectioned(scale) { return !!scale && (scale.type === "toefl-itp" || scale.type === "sections"); }
+  // Rentang skala: linear {min,max}; berbagian → Σ rentang bagian × 10/3.
   function scaleRange(scale) {
     if (!scale) return [0, 100];
-    if (scale.type === "toefl-itp") {
+    if (isSectioned(scale)) {
       let lo = 0, hi = 0;
       Object.values(scale.sections || {}).forEach(r => { lo += r[0]; hi += r[1]; });
       return [Math.round(lo * 10 / 3), Math.round(hi * 10 / 3)];
@@ -62,7 +64,7 @@
   // Estimasi kasar: konversi resmi tidak dipublikasikan / berbeda per form ujian.
   function toScale(scale, bySubject) {
     if (!scale || !bySubject) return null;
-    if (scale.type === "toefl-itp") {
+    if (isSectioned(scale)) {
       const secs = scale.sections || {}, names = Object.keys(secs), parts = {};
       let sum = 0, have = 0;
       names.forEach(name => {
@@ -189,11 +191,17 @@
     "TPA Bappenas": {
       options: 5,
       scoring: { correct: 1, wrong: 0, empty: 0 },
-      scale: { type: "linear", min: 200, max: 800 },
+      // TPA OTO Bappenas: tiap subtes berskala 20–80, total = (V + K + P) ÷ 3 × 10 → 200–800.
+      scale: { type: "sections", sections: {
+        "Kemampuan Verbal": [20, 80],
+        "Kemampuan Kuantitatif": [20, 80],
+        "Kemampuan Penalaran": [20, 80],
+      } },
+      // Komposisi TPA OTO: 250 soal, 180 menit (Verbal 90/40, Numerik 100/90, Penalaran 60/50).
       blueprint: [
-        { subject: "Kemampuan Verbal", n: 90, minutes: 60 },
-        { subject: "Kemampuan Kuantitatif", n: 90, minutes: 60 },
-        { subject: "Kemampuan Penalaran", n: 70, minutes: 60 },
+        { subject: "Kemampuan Verbal", n: 90, minutes: 40 },
+        { subject: "Kemampuan Kuantitatif", n: 100, minutes: 90 },
+        { subject: "Kemampuan Penalaran", n: 60, minutes: 50 },
       ],
     },
     "TOEFL Bappenas": {
@@ -235,7 +243,7 @@
     const subjects = [];
     const add = (s) => { if (s && !subjects.includes(s)) subjects.push(s); };
     blueprint.forEach(b => add(b.subject));
-    if (scale && scale.type === "toefl-itp") Object.keys(scale.sections || {}).forEach(add);
+    if (isSectioned(scale)) Object.keys(scale.sections || {}).forEach(add);
     hist.forEach(h => Object.keys(h.bySubject).forEach(add));
     Object.keys(practice).forEach(s => { if (!blueprint.length || subjects.includes(s)) add(s); });
 
@@ -261,14 +269,14 @@
     const attempts = hist.length;
     const last = hist.length ? hist[hist.length - 1] : null;
     const valueOf = (h) => (scale ? (h.scaled != null ? h.scaled : null) : h.pct);
-    const out = { scaleType: scale ? scale.type : null, range: scale ? scaleRange(scale) : [0, 100], unit: scale ? "" : "%",
+    const out = { scaleType: scale ? scale.type : null, sectioned: isSectioned(scale), range: scale ? scaleRange(scale) : [0, 100], unit: scale ? "" : "%",
                   attempts, sections, last: last ? { date: last.date, pct: last.pct, value: valueOf(last), parts: scale ? (toScale(scale, last.bySubject) || {}).parts || {} : {} } : null,
                   trend: hist.slice(-5).map(h => (scale ? (h.scaled != null ? h.scaled : null) : h.pct)), estimate: null };
     if (!have.length) return out;
 
     const N = have.reduce((a, x) => a + x.n, 0);
     let est;
-    if (scale && scale.type === "toefl-itp") {
+    if (isSectioned(scale)) {
       const secs = scale.sections || {}, names = Object.keys(secs), meanP = have.reduce((a, x) => a + x.p, 0) / have.length;
       const meanLo = have.reduce((a, x) => a + x.lo, 0) / have.length, meanHi = have.reduce((a, x) => a + x.hi, 0) / have.length;
       let v = 0, lo = 0, hi = 0; const parts = {}, missing = [];
@@ -279,7 +287,7 @@
         v += a + (b - a) * (x ? x.p : meanP); lo += a + (b - a) * (x ? x.lo : meanLo); hi += a + (b - a) * (x ? x.hi : meanHi);
       });
       est = { value: Math.round(v * 10 / 3), lo: Math.round(lo * 10 / 3), hi: Math.round(hi * 10 / 3), parts, missing, complete: !missing.length };
-    } else if (scale) { // linear (TPA): bobot bagian = jumlah soal di blueprint
+    } else if (scale) { // linear (skala kustom): bobot bagian = jumlah soal di blueprint
       const wOf = (s) => { const b = blueprint.find(x => x.subject === s.subject); return b ? b.n : s.n; };
       const W = have.reduce((a, x) => a + wOf(x), 0);
       const avg = (k) => have.reduce((a, x) => a + wOf(x) * pctFromAccuracy(x[k], scoring), 0) / W;
@@ -328,7 +336,7 @@
   const TSRules = {
     ROOM_EXAM, roomExam,
     OPT_KEYS, DEFAULT_SCORING, normScoring, scoreOf, maxScoreOf, hasPenalty, pctFromAccuracy, wilson,
-    scaleRange, pctToScale, scaleToPct, toScale,
+    scaleRange, pctToScale, scaleToPct, toScale, isSectioned,
     hasFixedOrderOptions, shouldShuffle, stripAnswerLetter,
     numericValue, validateQuestion, paceTargetSec, scoreEstimate,
   };

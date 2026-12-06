@@ -92,3 +92,13 @@ test("target tempo dari blueprint", () => {
   assert.equal(R.paceTargetSec(bp, "Kemampuan Verbal"), 40);
   assert.equal(R.paceTargetSec(bp, "Lain"), null);
 });
+
+test("skala TPA OTO per subtes 20–80, total = Σ × 10/3", () => {
+  const sc = R.roomExam("TPA Bappenas").scale;
+  assert.ok(R.isSectioned(sc));
+  assert.deepEqual(R.scaleRange(sc), [200, 800]);
+  const t = R.toScale(sc, { "Kemampuan Verbal": { correct: 45, total: 90 }, "Kemampuan Kuantitatif": { correct: 100, total: 100 }, "Kemampuan Penalaran": { correct: 0, total: 60 } });
+  assert.deepEqual(t.parts, { "Kemampuan Verbal": 50, "Kemampuan Kuantitatif": 80, "Kemampuan Penalaran": 20 });
+  assert.equal(t.total, 500);
+  assert.equal(R.paceTargetSec(R.roomExam("TPA Bappenas").blueprint, "Kemampuan Kuantitatif"), 54);
+});

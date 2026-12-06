@@ -12,7 +12,7 @@ const content = { packages: banks.flatMap(b => b.packages), questions: banks.fla
 test("bank Bappenas: semua soal lolos validator & jumlahnya sesuai", () => {
   banks.forEach(b => assert.deepEqual(b.issues, [], b.file));
   const by = (prog) => content.questions.filter(q => content.packages.find(p => p.id === q.packageId).program === prog).length;
-  assert.equal(by("TPA Bappenas"), 90);
+  assert.equal(by("TPA Bappenas"), 340);
   assert.equal(by("TOEFL Bappenas"), 320);
   content.questions.forEach(q => assert.ok(!/\bJawaban\s*:/.test(q.pembahasan), q.text));
 });
@@ -31,9 +31,9 @@ test("tryout: susun sesi per mata uji dengan waktu sendiri", () => {
   const L = new Learner(content, {}, clock);
   L.setProgram("TPA Bappenas");
   const list = L.examPackages();
-  assert.equal(list.length, 2);
+  assert.equal(list.length, 3);
   const now = 1_700_000_000_000;
-  const exam = L.buildExam(list[0].pkg, now);
+  const exam = L.buildExam(list.find(x => x.pkg.id === "bank-tpa-bappenas-01").pkg, now);
   assert.deepEqual(exam.sections.map(s => [s.subject, s.qids.length, s.minutes]),
     [["Kemampuan Verbal", 15, 10], ["Kemampuan Kuantitatif", 15, 10], ["Kemampuan Penalaran", 15, 13]]);
   assert.equal(exam.sections[0].endsAt, now + 10 * 60000);
@@ -48,7 +48,7 @@ test("tryout: skor tanpa nilai minus, skala 200–800, rekor & pencapaian", () =
   const progress = {};
   const L = new Learner(content, progress, clock);
   L.setProgram("TPA Bappenas");
-  const pkg = L.examPackages()[0].pkg;
+  const pkg = L.examPackages().find(x => x.pkg.id === "bank-tpa-bappenas-01").pkg;
   const exam = L.buildExam(pkg);
   // jawab semua benar di sesi 1, semua salah di sesi 2, kosongkan sesi 3
   exam.sections[0].answers = exam.sections[0].qids.map((id, i) => exam.sections[0].orders[i].indexOf(L.byId.get(id).answer));
@@ -56,7 +56,9 @@ test("tryout: skor tanpa nilai minus, skala 200–800, rekor & pencapaian", () =
   const r = L.examResult(exam);
   assert.equal(r.correct, 15); assert.equal(r.wrong, 15); assert.equal(r.empty, 15);
   assert.equal(r.score, 15); assert.equal(r.maxScore, 45);
-  assert.equal(r.scaled.total, 200 + Math.round(600 * 15 / 45));
+  // per subtes 20–80: Verbal 15/15 → 80, Kuantitatif 0 → 20, Penalaran kosong → 20; total = Σ × 10/3
+  assert.deepEqual(r.scaled.parts, { "Kemampuan Verbal": 80, "Kemampuan Kuantitatif": 20, "Kemampuan Penalaran": 20 });
+  assert.equal(r.scaled.total, Math.round((80 + 20 + 20) * 10 / 3));
   const comp = L.recordExam(r);
   assert.equal(comp.pct, 33);
   assert.equal(progress.records[pkg.id].attempts, 1);
@@ -269,4 +271,36 @@ test("hasil tryout bot: skor tryout ini + perkiraan tes sungguhan, ringkas; /sko
   assert.match(rv.text, /TPA Bappenas · aktif/); assert.match(rv.text, /TOEFL Bappenas/);
   assert.equal((rv.text.match(/Perkiraan tes/g) || []).length, 2);
   assert.match(X.raporView([]).text, /Belum ada data/);
+});
+
+test("TPA Simulasi OTO 1: 250 soal format OTO (90/40, 100/90, 60/50), gambar & bacaan lengkap, skala per subtes", async () => {
+  const { existsSync } = await import("node:fs");
+  const pkg = content.packages.find(p => p.id === "bank-tpa-bappenas-03");
+  const qs = content.questions.filter(q => q.packageId === pkg.id);
+  assert.equal(qs.length, 250); assert.equal(pkg.durationMin, 180);
+  const L = new Learner(content, {}, clock);
+  L.setProgram("TPA Bappenas");
+  const exam = L.buildExam(pkg, 1_700_000_000_000);
+  assert.deepEqual(exam.sections.map(s => [s.subject, s.qids.length, s.minutes]),
+    [["Kemampuan Verbal", 90, 40], ["Kemampuan Kuantitatif", 100, 90], ["Kemampuan Penalaran", 60, 50]]);
+  const count = (sub) => qs.filter(q => q.subtopic === sub).length;
+  assert.equal(count("Sinonim (Padanan Kata)"), 20); assert.equal(count("Antonim (Lawan Kata)"), 20);
+  assert.equal(count("Analogi (Padanan Hubungan)"), 20); assert.equal(count("Pengelompokan Kata"), 20);
+  assert.equal(count("Bilangan Berpola"), 20); assert.equal(count("Penalaran Analitis"), 20); assert.equal(count("Penalaran Gambar"), 20);
+  // bacaan: 2 wacana × 5 soal
+  const wac = qs.filter(q => q.passageId);
+  assert.equal(wac.length, 10);
+  wac.forEach(q => assert.ok(L.passageOf ? L.passageOf(q) : pkg.passages.find(p => p.id === q.passageId), q.passageId));
+  // gambar: berkas ada, opsi berlabel A–E tidak diacak
+  const img = qs.filter(q => q.image);
+  assert.equal(img.length, 20);
+  img.forEach(q => {
+    assert.ok(existsSync(new URL(`../public${q.image}`, import.meta.url)), q.image);
+    assert.deepEqual(q.options, ["A", "B", "C", "D", "E"]); assert.ok(q.noShuffle);
+  });
+  // semua benar → 800; skala per subtes
+  exam.sections.forEach(sec => { sec.answers = sec.qids.map((id, i) => sec.orders[i].indexOf(L.byId.get(id).answer)); });
+  const r = L.examResult(exam);
+  assert.equal(r.correct, 250); assert.equal(r.scaled.total, 800);
+  assert.deepEqual(Object.values(r.scaled.parts), [80, 80, 80]);
 });
