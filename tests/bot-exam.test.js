@@ -13,7 +13,7 @@ test("bank Bappenas: semua soal lolos validator & jumlahnya sesuai", () => {
   banks.forEach(b => assert.deepEqual(b.issues, [], b.file));
   const by = (prog) => content.questions.filter(q => content.packages.find(p => p.id === q.packageId).program === prog).length;
   assert.equal(by("TPA Bappenas"), 90);
-  assert.equal(by("TOEFL Bappenas"), 60);
+  assert.equal(by("TOEFL Bappenas"), 180);
   content.questions.forEach(q => assert.ok(!/\bJawaban\s*:/.test(q.pembahasan), q.text));
 });
 
@@ -106,8 +106,27 @@ test("tampilan tryout: kartu, daftar soal, konfirmasi, pembahasan — aman untuk
   const items = L.examResult(exam).items;
   const rv = X.examReviewView(L, exam, items, { filter: "a", page: 0 });
   rv.messages.forEach(m => assert.ok(visibleLength(m) <= 3800));
-  assert.match(rv.messages[0], /1\/6/);
+  assert.match(rv.messages[0], /1\/\d+/);
   okData(rv.reply_markup);
+});
+
+test("bank TOEFL lanjutan: format mini-ITP (15 Structure + 25 Written Expression + 2 bacaan)", () => {
+  ["bank-toefl-bappenas-03", "bank-toefl-bappenas-04"].forEach(id => {
+    const qs = content.questions.filter(q => q.packageId === id);
+    const sw = qs.filter(q => q.subject === "Structure & Written Expression");
+    assert.equal(sw.filter(q => q.subtopic.startsWith("Structure")).length, 15);
+    assert.equal(sw.filter(q => q.subtopic.startsWith("Written Expression")).length, 25);
+    assert.equal(new Set(qs.filter(q => q.passageId).map(q => q.passageId)).size, 2);
+    sw.filter(q => q.noShuffle).forEach(q => {
+      const parts = [...q.text.matchAll(/\{\{([A-D])\|([^{}]+)\}\}/g)].map(m => m[2]);
+      assert.deepEqual(parts, q.options, q.text); // opsi = bagian bergaris, urut A–D
+    });
+    // rujukan "Lines a–b" di soal lokasi informasi berada di dalam bacaan
+    qs.filter(q => /Where in the passage/.test(q.text)).forEach(q => {
+      const pkg = content.packages.find(p => p.id === id), n = pkg.passages.find(p => p.id === q.passageId).text.split("\n").length;
+      q.options.forEach(o => { const last = Number(o.match(/(\d+)$/)[1]); assert.ok(last <= n, o); });
+    });
+  });
 });
 
 test("format jam & rentang skala tetap sejalan dengan web", () => {
