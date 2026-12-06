@@ -1,0 +1,1479 @@
+{
+  "packages": [
+    {
+      "id": "bank-toefl-bappenas-05",
+      "name": "TOEFL Bappenas — Simulasi ITP 1 (Structure & Reading, 90 soal)",
+      "program": "TOEFL Bappenas",
+      "mode": "sections",
+      "durationMin": 80,
+      "sectionMinutes": {
+        "Structure & Written Expression": 25,
+        "Reading Comprehension": 55
+      },
+      "shuffleQuestions": false,
+      "shuffleOptions": true,
+      "bankRev": 1,
+      "passages": [
+        {
+          "id": "monsoon",
+          "title": "Monsoons",
+          "lang": "en",
+          "text": "A monsoon is a seasonal reversal of the prevailing wind that brings a sharp\nchange in rainfall. The word comes from the Arabic mausim, meaning \"season,\"\nand was first used by sailors who relied on the regular winds to cross the\nArabian Sea. Although monsoons occur in several parts of the world, the most\npowerful system affects South and Southeast Asia, where more than half of the\nworld's population depends on its rains.\n     The basic cause of a monsoon is the difference in the way land and water\nabsorb heat. In summer, land heats up much faster than the ocean. The warm air\nabove the land rises, creating an area of low pressure, and cooler, moist air\nfrom the ocean flows in to replace it. As this moist air rises over the land,\nit cools and releases its water as heavy rain. In winter the process is\nreversed: the land cools more quickly than the sea, and dry winds blow from\nthe continent toward the ocean.\n     In Indonesia, which lies across the equator, the pattern is slightly\ndifferent. From roughly December to March, winds that have crossed the warm\nwaters of the Pacific and Indian oceans bring the wet season to Java and much\nof the archipelago. From about June to September, winds blowing from the dry\ninterior of Australia bring the dry season. Because farmers time their\nplanting to these cycles, a monsoon that arrives late or ends early can reduce\nharvests across an entire region.\n     Forecasting the onset of the monsoon remains difficult. Ocean\ntemperatures far away in the Pacific, such as those associated with El Niño,\ncan delay the rains or weaken them. Meteorologists now combine satellite data\nwith computer models to issue seasonal outlooks, but even the best forecasts\nare expressed as probabilities rather than certainties."
+        },
+        {
+          "id": "atlantic-cable",
+          "title": "The Atlantic Telegraph Cable",
+          "lang": "en",
+          "text": "Before the middle of the nineteenth century, news from Europe could take ten\ndays or more to reach North America, since it traveled only as fast as the\nships that carried it. The electric telegraph, which sent coded signals along\nwires, had already transformed communication on land, and inventors soon began\nto imagine a cable laid across the floor of the Atlantic Ocean.\n     The first attempt, in 1857, failed when the cable snapped and sank. A\nsecond cable was completed in August 1858, and Queen Victoria sent a message\nof congratulations to the president of the United States. Celebrations were\nheld in several cities, yet the cable was weak from the start. Its signals\ngrew fainter each day, and an engineer who tried to strengthen them by\napplying a very high voltage only damaged the insulation further. After about\nthree weeks the cable fell silent altogether.\n     Several years passed before investors were willing to try again. In the\nmeantime, scientists studied why the signals had faded, and manufacturers\nlearned to produce copper wire of more uniform quality and better insulation\nmade from gutta-percha, a natural latex from trees that grow in Southeast\nAsia. The decisive advance, however, was a ship. The Great Eastern, at that\ntime the largest vessel ever built, could carry the entire length of a new,\nheavier cable in a single voyage. In 1866 it completed a line that worked\nreliably, and messages that once took days now crossed the ocean in minutes.\n     Within a few decades, cables linked every inhabited continent, forming a\nnetwork that some historians call the first internet. Governments, newspapers,\nand merchants all came to depend on it, and the speed of news began to shape\ndecisions in politics and trade."
+        },
+        {
+          "id": "batik",
+          "title": "Batik",
+          "lang": "en",
+          "text": "Batik is a method of decorating cloth in which parts of the fabric are covered\nwith wax so that they resist dye. The craftsperson draws a design in hot wax,\ndips the cloth in a dye bath, and then removes the wax by boiling or scraping,\nrevealing the undyed areas beneath. By repeating these steps with different\ncolors, a skilled worker can build up patterns of remarkable complexity.\nAlthough wax-resist dyeing has been practiced in many parts of the world, it\nreached an especially high level of refinement on the island of Java.\n     Traditional Javanese batik is made with a canting, a small copper cup\nwith a thin spout attached to a bamboo handle. The artist fills the cup with\nmelted wax and moves it across the cloth like a pen. Producing a single large\npiece by hand in this way can take several months. In the nineteenth century,\ncraftspeople introduced the cap, a copper stamp that applies an entire section\nof a pattern at once. Stamped batik could be produced far more quickly and\ncheaply, and it made batik clothing affordable for many more people.\n     Batik patterns carry meanings as well as beauty. Some designs were once\nreserved for members of the royal courts of Yogyakarta and Surakarta, while\ncoastal towns such as Pekalongan developed brighter styles influenced by\nChinese, Arab, and European traders. A garment's pattern could therefore\nindicate the wearer's social position or the region from which the cloth came.\n     In 2009 UNESCO recognized Indonesian batik as part of the Intangible\nCultural Heritage of Humanity. Since then, the second of October has been\ncelebrated in Indonesia as National Batik Day, when office workers and\nstudents are encouraged to wear batik. Today the tradition faces competition\nfrom factory-printed fabrics that imitate batik designs without using wax at\nall."
+        },
+        {
+          "id": "heat-island",
+          "title": "Urban Heat Islands",
+          "lang": "en",
+          "text": "On a calm summer evening, the center of a large city can be several degrees\nwarmer than the surrounding countryside. This phenomenon, known as the urban\nheat island effect, was first described in the early nineteenth century by the\nEnglish chemist Luke Howard, who recorded temperatures in London and in nearby\nvillages and noticed that the city was consistently warmer, especially at\nnight.\n     Several factors contribute to the effect. Dark surfaces such as asphalt\nroads and roofs absorb a large share of the sunlight that strikes them and\nrelease the stored heat slowly after sunset. Tall buildings trap this warmth\nand block the winds that would otherwise carry it away. In addition, cities\nhave relatively little vegetation. Trees and other plants cool their\nsurroundings through evapotranspiration, the process by which they draw water\nfrom the soil and release it into the air as vapor. Finally, cars, air\nconditioners, and factories give off heat of their own.\n     The consequences are not merely a matter of comfort. Higher temperatures\nincrease the demand for electricity, since more people turn on fans and air\nconditioners, which in turn release still more heat into the streets. Heat\nalso worsens air pollution, because some pollutants form more readily in warm\nconditions. During heat waves, elderly residents and people who work outdoors\nface a greater risk of illness.\n     Fortunately, the effect can be reduced. Some cities now require roofs to\nbe painted white or covered with plants, and others are planting trees along\nstreets and creating parks. Researchers have found that even a small increase\nin the number of trees in a neighborhood can lower its afternoon temperature\nnoticeably. Such measures are relatively inexpensive, and they bring other\nbenefits as well, such as cleaner air and more pleasant public spaces."
+        },
+        {
+          "id": "defaults",
+          "title": "The Power of Defaults",
+          "lang": "en",
+          "text": "Traditional economic theory assumes that people make choices by carefully\nweighing costs and benefits. In practice, however, many decisions are shaped\nby factors that this model ignores. One of the most powerful is the default,\nthe option that takes effect automatically if a person does nothing.\n     A well-known example comes from retirement savings. In many companies,\nemployees who wished to save part of their salary in a retirement plan once\nhad to fill out a form to join. Studies found that fewer than half of new\nworkers did so, even though the plan offered clear advantages. When some firms\nchanged the rule so that new employees were enrolled automatically unless they\nchose to leave the plan, participation rose dramatically, in some cases to\nabout ninety percent. The choices available had not changed at all; only the\ndefault had.\n     Researchers offer several explanations for this behavior. Making an\nactive decision requires time and effort, and people tend to postpone tasks\nthat seem complicated. Many also interpret the default as a recommendation,\nassuming that whoever designed the system chose the most sensible option. In\naddition, people often value what they already have more highly than an\nequivalent thing they do not have, so switching away from the default can feel\nlike a loss.\n     The power of defaults raises difficult questions. Governments and\nbusinesses can use them to encourage choices that benefit individuals, such as\nsaving money or donating organs. Yet the same technique can be used to steer\npeople toward options that mainly benefit the designer, such as subscriptions\nthat renew automatically. For this reason, some scholars argue that defaults\nshould be transparent and easy to change, so that people remain free to choose\nfor themselves."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Kausatif",
+      "difficulty": 2,
+      "text": "The manager had the technician ___ the faulty server before the audit.",
+      "options": [
+        "replace",
+        "replaced",
+        "to replace",
+        "replacing"
+      ],
+      "answer": "A",
+      "pembahasan": "Pola kausatif 'have + orang + bentuk dasar': 'had the technician replace'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · So … That",
+      "difficulty": 2,
+      "text": "The lecture was ___ that many students asked for a recording of it.",
+      "options": [
+        "so complex",
+        "too complex",
+        "so complex a lecture",
+        "such complex"
+      ],
+      "answer": "A",
+      "pembahasan": "'So + adjektiva + that' menyatakan akibat. 'Such' butuh frasa benda, dan 'too' tidak berpasangan dengan 'that'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Such … That",
+      "difficulty": 3,
+      "text": "It was ___ that all flights were postponed until the next morning.",
+      "options": [
+        "so strong storm",
+        "such strong a storm",
+        "such a strong storm",
+        "a so strong storm"
+      ],
+      "answer": "C",
+      "pembahasan": "'Such + a + adjektiva + kata benda + that'. Bentuk 'so' membutuhkan 'so strong a storm'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Konstruksi It … That",
+      "difficulty": 3,
+      "text": "It was not until the 1960s ___ began to use satellites for weather forecasting.",
+      "options": [
+        "did meteorologists",
+        "that meteorologists",
+        "meteorologists",
+        "when meteorologists"
+      ],
+      "answer": "B",
+      "pembahasan": "Pola baku 'It was not until … that + subjek + kata kerja'. Inversi ('did') hanya dipakai bila kalimat diawali 'Not until'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Nomina",
+      "difficulty": 2,
+      "text": "___ the earth revolves around the sun was once a controversial idea.",
+      "options": [
+        "What",
+        "Because",
+        "That",
+        "It"
+      ],
+      "answer": "C",
+      "pembahasan": "Klausa nomina lengkap (subjek 'the earth' + kata kerja 'revolves') menjadi subjek kalimat, diawali 'That'. 'What' hanya untuk klausa yang kehilangan subjek/objek."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Subjek & Kata Kerja (There)",
+      "difficulty": 1,
+      "text": "In the center of the old town ___ a market that has operated for three hundred years.",
+      "options": [
+        "where is",
+        "it is",
+        "has",
+        "there is"
+      ],
+      "answer": "D",
+      "pembahasan": "Kalimat butuh subjek + kata kerja untuk menyatakan keberadaan: 'there is a market'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Aposisi",
+      "difficulty": 2,
+      "text": "The Komodo dragon, ___, can grow to a length of three meters.",
+      "options": [
+        "it is the largest living lizard",
+        "which the largest living lizard",
+        "is the largest living lizard",
+        "the largest living lizard"
+      ],
+      "answer": "D",
+      "pembahasan": "Di antara koma dibutuhkan aposisi berupa frasa benda tanpa kata kerja. Kata kerja utamanya 'can grow'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Adverbial Tereduksi",
+      "difficulty": 2,
+      "text": "While ___ the archives, the historian discovered a forgotten map of Batavia.",
+      "options": [
+        "she searching",
+        "was searching",
+        "searching",
+        "searched"
+      ],
+      "answer": "C",
+      "pembahasan": "Klausa adverbial tereduksi: 'While (she was) searching …'. Subjeknya sama dengan klausa utama."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Konjungsi Berpasangan",
+      "difficulty": 1,
+      "text": "The new railway not only shortens travel time ___ reduces air pollution.",
+      "options": [
+        "and also",
+        "also",
+        "but also",
+        "as well as it"
+      ],
+      "answer": "C",
+      "pembahasan": "Pasangan baku 'not only … but also'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Inversi (So + Adjektiva)",
+      "difficulty": 3,
+      "text": "So successful ___ that it was extended for another year.",
+      "options": [
+        "was the program",
+        "did the program",
+        "the program was",
+        "the program"
+      ],
+      "answer": "A",
+      "pembahasan": "'So + adjektiva' di awal kalimat memicu inversi: 'So successful was the program that …'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Adjektiva",
+      "difficulty": 2,
+      "text": "Bali is an island ___ economy depends heavily on tourism.",
+      "options": [
+        "where its",
+        "that its",
+        "whose",
+        "which"
+      ],
+      "answer": "C",
+      "pembahasan": "Kepemilikan (ekonomi milik pulau itu) memakai 'whose'. 'That its' dan 'where its' mengulang kata ganti."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Konektor Adverbial Lain",
+      "difficulty": 1,
+      "text": "___ the village is remote, it has reliable internet access.",
+      "options": [
+        "Nevertheless",
+        "Despite",
+        "In spite of",
+        "Even though"
+      ],
+      "answer": "D",
+      "pembahasan": "Diikuti klausa lengkap, jadi butuh konjungsi 'Even though'. 'In spite of' dan 'despite' diikuti frasa benda, 'nevertheless' adalah adverb penghubung."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Urutan Kata",
+      "difficulty": 2,
+      "text": "The old bridge is not ___ to carry heavy trucks.",
+      "options": [
+        "enough strong",
+        "strong enough",
+        "as strong",
+        "so strong"
+      ],
+      "answer": "B",
+      "pembahasan": "'Enough' diletakkan setelah adjektiva: 'strong enough to …'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Komparatif & Superlatif",
+      "difficulty": 3,
+      "text": "Annual rainfall in Bogor is about twice ___ in Jakarta.",
+      "options": [
+        "as heavy as that",
+        "as heavy than that",
+        "heavier as that",
+        "more heavy as that"
+      ],
+      "answer": "A",
+      "pembahasan": "Perbandingan kelipatan memakai 'twice as + adjektiva + as'. 'That' merujuk 'annual rainfall'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Kalimat Pasif",
+      "difficulty": 2,
+      "text": "Most of the world's vanilla ___ by hand in Madagascar and Indonesia.",
+      "options": [
+        "is pollinated",
+        "it is pollinated",
+        "pollinates",
+        "pollinating"
+      ],
+      "answer": "A",
+      "pembahasan": "Vanili diserbuki (pasif) dan kalimat butuh kata kerja utama: 'is pollinated'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Kerja Mirip (Rise/Raise, Lie/Lay)",
+      "difficulty": 2,
+      "text": "The government {{A|has}} {{B|risen}} the minimum wage {{C|for}} {{D|three}} consecutive years.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "has",
+        "risen",
+        "for",
+        "three"
+      ],
+      "answer": "B",
+      "pembahasan": "'Raise' (menaikkan) butuh objek ('the minimum wage'), jadi 'has raised'. 'Rise' (naik) tidak berobjek.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Kerja Mirip (Rise/Raise, Lie/Lay)",
+      "difficulty": 3,
+      "text": "The documents were {{A|laying}} on the desk {{B|when}} the inspector {{C|entered}} {{D|the}} room.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "laying",
+        "when",
+        "entered",
+        "the"
+      ],
+      "answer": "A",
+      "pembahasan": "Dokumen 'terletak' (tanpa objek) memakai 'lie' → 'were lying'. 'Lay' (meletakkan) butuh objek.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Bentuk Kata",
+      "difficulty": 2,
+      "text": "The {{A|region's}} {{B|rapid}} {{C|economy}} growth has attracted {{D|foreign}} investors.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "region's",
+        "rapid",
+        "economy",
+        "foreign"
+      ],
+      "answer": "C",
+      "pembahasan": "Di depan kata benda 'growth' dibutuhkan adjektiva 'economic'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Bentuk Kata",
+      "difficulty": 1,
+      "text": "The museum offers free {{A|admission}} to students and {{B|senior}} citizens on the {{C|first}} Sunday of each {{D|monthly}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "admission",
+        "senior",
+        "first",
+        "monthly"
+      ],
+      "answer": "D",
+      "pembahasan": "Setelah 'each' dibutuhkan kata benda 'month', bukan adjektiva/adverb 'monthly'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Berlebih",
+      "difficulty": 2,
+      "text": "The volcano {{A|that}} erupted in 1815 {{B|it}} {{C|caused}} a year without {{D|a}} summer.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "that",
+        "it",
+        "caused",
+        "a"
+      ],
+      "answer": "B",
+      "pembahasan": "Subjeknya sudah 'The volcano (that erupted in 1815)', jadi 'it' berlebih dan harus dihapus.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kausatif",
+      "difficulty": 2,
+      "text": "The professor made the students {{A|to rewrite}} {{B|their}} essays {{C|before}} the {{D|final}} deadline.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "to rewrite",
+        "their",
+        "before",
+        "final"
+      ],
+      "answer": "A",
+      "pembahasan": "Kausatif 'make + orang + bentuk dasar': 'made the students rewrite'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kesesuaian Subjek–Verba",
+      "difficulty": 2,
+      "text": "The number of tourists {{A|visiting}} Lombok {{B|in}} recent years {{C|have}} increased {{D|sharply}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "visiting",
+        "in",
+        "have",
+        "sharply"
+      ],
+      "answer": "C",
+      "pembahasan": "'The number of …' tunggal, jadi 'has increased'. (Bandingkan 'A number of tourists have …'.)",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Benda",
+      "difficulty": 1,
+      "text": "{{A|There}} {{B|were}} not {{C|much}} applicants for the position, so the deadline {{D|was}} extended.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "There",
+        "were",
+        "much",
+        "was"
+      ],
+      "answer": "C",
+      "pembahasan": "'Applicants' dapat dihitung, jadi 'many'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Pilihan Kata (Usage)",
+      "difficulty": 2,
+      "text": "Rising sea levels {{A|will}} {{B|effect}} millions of people {{C|living}} in {{D|coastal}} cities.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "will",
+        "effect",
+        "living",
+        "coastal"
+      ],
+      "answer": "B",
+      "pembahasan": "Sebagai kata kerja (memengaruhi) dipakai 'affect'. 'Effect' umumnya kata benda (akibat).",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Pilihan Kata (Usage)",
+      "difficulty": 2,
+      "text": "{{A|Almost}} of the {{B|participants}} {{C|completed}} the course {{D|successfully}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "Almost",
+        "participants",
+        "completed",
+        "successfully"
+      ],
+      "answer": "A",
+      "pembahasan": "'Almost' adalah adverb dan tidak diikuti 'of'. Yang tepat 'Most of the participants' (atau 'Almost all of').",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Adjektiva & Adverbia",
+      "difficulty": 2,
+      "text": "Several students fell asleep {{A|during}} the {{B|long}} and {{C|bored}} {{D|lecture}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "during",
+        "long",
+        "bored",
+        "lecture"
+      ],
+      "answer": "C",
+      "pembahasan": "Kuliah yang membuat bosan: 'boring'. 'Bored' untuk orang yang merasa bosan.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Benda",
+      "difficulty": 2,
+      "text": "Scientists {{A|have}} {{B|observed}} several unusual {{C|phenomenon}} {{D|in}} the deep ocean.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "have",
+        "observed",
+        "phenomenon",
+        "in"
+      ],
+      "answer": "C",
+      "pembahasan": "Jamak tak beraturan: 'phenomenon' → 'phenomena'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Ganti",
+      "difficulty": 1,
+      "text": "The {{A|engineers}} {{B|which}} designed the dam {{C|received}} a national {{D|award}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "engineers",
+        "which",
+        "received",
+        "award"
+      ],
+      "answer": "B",
+      "pembahasan": "Untuk orang dipakai 'who'. 'Which' untuk benda.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Ganti",
+      "difficulty": 2,
+      "text": "Orangutans build a new nest {{A|every}} night, {{B|using}} branches {{C|that}} {{D|it}} bend and weave together.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "every",
+        "using",
+        "that",
+        "it"
+      ],
+      "answer": "D",
+      "pembahasan": "Kata ganti merujuk 'Orangutans' (jamak): 'they'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Pilihan Kata (Usage)",
+      "difficulty": 2,
+      "text": "Some delegates {{A|supported}} the proposal, {{B|while}} {{C|other}} opposed {{D|it}} strongly.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "supported",
+        "while",
+        "other",
+        "it"
+      ],
+      "answer": "C",
+      "pembahasan": "Tanpa kata benda sesudahnya dipakai kata ganti 'others'. 'Other' adalah adjektiva ('other delegates').",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Struktur Paralel",
+      "difficulty": 1,
+      "text": "The course teaches students to analyze data, write reports, and {{A|presenting}} {{B|their}} findings {{C|in}} {{D|public}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "presenting",
+        "their",
+        "in",
+        "public"
+      ],
+      "answer": "A",
+      "pembahasan": "Sejajar dengan 'analyze' dan 'write': 'present'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kesesuaian Subjek–Verba",
+      "difficulty": 2,
+      "text": "{{A|One}} of the most {{B|important}} {{C|exports}} of Indonesia {{D|are}} palm oil.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "One",
+        "important",
+        "exports",
+        "are"
+      ],
+      "answer": "D",
+      "pembahasan": "Subjeknya 'One' (tunggal), bukan 'exports', jadi 'is'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Penggunaan Tenses",
+      "difficulty": 2,
+      "text": "When the earthquake {{A|struck}}, most residents {{B|sleep}} {{C|in}} {{D|their}} homes.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "struck",
+        "sleep",
+        "in",
+        "their"
+      ],
+      "answer": "B",
+      "pembahasan": "Kegiatan yang sedang berlangsung saat peristiwa lampau terjadi memakai past continuous: 'were sleeping'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kalimat Pasif",
+      "difficulty": 1,
+      "text": "The ancient {{A|temple}} {{B|was}} {{C|nearly}} {{D|destroy}} by a volcanic eruption centuries ago.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "temple",
+        "was",
+        "nearly",
+        "destroy"
+      ],
+      "answer": "D",
+      "pembahasan": "Pasif: 'was nearly destroyed'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Artikel",
+      "difficulty": 1,
+      "text": "The ministry plans to build {{A|a}} {{B|underground}} railway {{C|in}} {{D|the}} capital.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "a",
+        "underground",
+        "in",
+        "the"
+      ],
+      "answer": "A",
+      "pembahasan": "'Underground' diawali bunyi vokal, jadi 'an underground railway'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Komparatif & Superlatif",
+      "difficulty": 1,
+      "text": "The new terminal is {{A|more larger}} than the old one, {{B|which}} {{C|was}} built {{D|in}} 1985.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "more larger",
+        "which",
+        "was",
+        "in"
+      ],
+      "answer": "A",
+      "pembahasan": "Komparatif ganda tidak baku. Yang benar 'larger' (atau 'much larger').",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Preposisi",
+      "difficulty": 2,
+      "text": "The success of the program {{A|is}} the {{B|result}} {{C|from}} careful {{D|planning}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "is",
+        "result",
+        "from",
+        "planning"
+      ],
+      "answer": "C",
+      "pembahasan": "Frasa benda baku 'the result of'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Gerund & Infinitif",
+      "difficulty": 2,
+      "text": "The committee {{A|decided}} to wait {{B|until}} more information {{C|was}} available before {{D|to vote}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "decided",
+        "until",
+        "was",
+        "to vote"
+      ],
+      "answer": "D",
+      "pembahasan": "Setelah preposisi 'before' dipakai gerund: 'before voting'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Adjektiva & Adverbia",
+      "difficulty": 1,
+      "text": "The {{A|population}} of the city {{B|has}} {{C|grown}} {{D|considerable}} over the past decade.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "population",
+        "has",
+        "grown",
+        "considerable"
+      ],
+      "answer": "D",
+      "pembahasan": "Menerangkan kata kerja 'has grown' memakai adverb 'considerably'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Subjunctive",
+      "difficulty": 3,
+      "text": "It is essential that every passenger {{A|wears}} a seat belt {{B|while}} the {{C|vehicle}} is {{D|moving}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "wears",
+        "while",
+        "vehicle",
+        "moving"
+      ],
+      "answer": "A",
+      "pembahasan": "Setelah 'It is essential that' dipakai subjunctive (bentuk dasar): 'wear'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Main Idea",
+      "difficulty": 1,
+      "text": "What is the main topic of the passage?",
+      "options": [
+        "The history of sailing in the Arabian Sea",
+        "The causes and effects of monsoon winds",
+        "The differences between El Niño and La Niña",
+        "Methods farmers use to irrigate rice"
+      ],
+      "answer": "B",
+      "pembahasan": "Bacaan menjelaskan pengertian, penyebab, pola di Indonesia, dan sulitnya meramalkan monsun.",
+      "passageId": "monsoon"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Definition (Structural Clue)",
+      "difficulty": 1,
+      "text": "According to the passage, the word \"monsoon\" originally meant",
+      "options": [
+        "rain",
+        "wind",
+        "sailor",
+        "season"
+      ],
+      "answer": "D",
+      "pembahasan": "Petunjuk struktur di kalimat kedua: 'from the Arabic mausim, meaning \"season\"'.",
+      "passageId": "monsoon"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"prevailing\" in line 1 is closest in meaning to",
+      "options": [
+        "warm",
+        "dangerous",
+        "dominant",
+        "changing"
+      ],
+      "answer": "C",
+      "pembahasan": "'The prevailing wind' = angin yang dominan/paling sering bertiup.",
+      "passageId": "monsoon"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 2,
+      "text": "According to paragraph 2, summer monsoon rain occurs because",
+      "options": [
+        "high pressure forms over the land",
+        "moist ocean air cools as it rises over the land",
+        "dry winds blow from the continent",
+        "the ocean heats up faster than the land"
+      ],
+      "answer": "B",
+      "pembahasan": "Udara laut yang lembap naik di atas daratan, mendingin, lalu melepaskan airnya sebagai hujan. Justru daratan yang memanas lebih cepat.",
+      "passageId": "monsoon"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Reference",
+      "difficulty": 2,
+      "text": "The word \"it\" in line 10 refers to",
+      "options": [
+        "the ocean",
+        "the warm air",
+        "the summer",
+        "the land"
+      ],
+      "answer": "B",
+      "pembahasan": "Udara laut mengalir masuk untuk menggantikan udara hangat yang naik dari atas daratan.",
+      "passageId": "monsoon"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to the passage, the dry season in Java is brought by winds from",
+      "options": [
+        "the Indian Ocean",
+        "mainland Asia",
+        "the Pacific Ocean",
+        "Australia"
+      ],
+      "answer": "D",
+      "pembahasan": "'Winds blowing from the dry interior of Australia bring the dry season.'",
+      "passageId": "monsoon"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Inference",
+      "difficulty": 2,
+      "text": "It can be inferred from the passage that a monsoon that arrives late would most likely",
+      "options": [
+        "harm crops in farming regions",
+        "make the dry season shorter",
+        "improve the accuracy of forecasts",
+        "bring more rain than usual"
+      ],
+      "answer": "A",
+      "pembahasan": "Petani menyesuaikan waktu tanam dengan siklus monsun, sehingga monsun yang terlambat dapat menurunkan panen.",
+      "passageId": "monsoon"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Negative Fact (NOT)",
+      "difficulty": 2,
+      "text": "Which of the following is NOT mentioned as something used in or affecting monsoon forecasts?",
+      "options": [
+        "Ocean temperatures in the Pacific",
+        "Satellite data",
+        "Records kept by ancient sailors",
+        "Computer models"
+      ],
+      "answer": "C",
+      "pembahasan": "Data satelit, model komputer, dan suhu laut Pasifik disebut di paragraf terakhir. Catatan pelaut kuno tidak disebut; pelaut hanya disebut sebagai asal kata.",
+      "passageId": "monsoon"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Author's Purpose",
+      "difficulty": 2,
+      "text": "Why does the author mention sailors in paragraph 1?",
+      "options": [
+        "To show that monsoons are dangerous for ships",
+        "To argue that sailors predicted the weather better than scientists",
+        "To explain the origin of the word \"monsoon\"",
+        "To describe trade between Arabia and Indonesia"
+      ],
+      "answer": "C",
+      "pembahasan": "Pelaut disebut untuk menjelaskan bahwa istilah itu pertama kali dipakai oleh mereka yang mengandalkan angin musiman.",
+      "passageId": "monsoon"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"onset\" in line 21 is closest in meaning to",
+      "options": [
+        "strength",
+        "end",
+        "direction",
+        "beginning"
+      ],
+      "answer": "D",
+      "pembahasan": "'The onset of the monsoon' = awal datangnya monsun.",
+      "passageId": "monsoon"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Main Idea",
+      "difficulty": 1,
+      "text": "The passage mainly discusses",
+      "options": [
+        "the history of shipbuilding in Europe",
+        "the invention of the telephone",
+        "the life of Queen Victoria",
+        "the efforts to establish a lasting telegraph connection across the Atlantic"
+      ],
+      "answer": "D",
+      "pembahasan": "Bacaan mengikuti upaya memasang kabel telegraf transatlantik dari kegagalan sampai berhasil.",
+      "passageId": "atlantic-cable"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to the passage, before the cable existed, news from Europe reached North America",
+      "options": [
+        "by a chain of signal fires",
+        "by land telegraph",
+        "by radio",
+        "by ship"
+      ],
+      "answer": "D",
+      "pembahasan": "Berita bergerak 'only as fast as the ships that carried it'.",
+      "passageId": "atlantic-cable"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"transformed\" in line 4 is closest in meaning to",
+      "options": [
+        "measured",
+        "slowed",
+        "copied",
+        "changed greatly"
+      ],
+      "answer": "D",
+      "pembahasan": "Telegraf 'transformed' (mengubah secara besar-besaran) komunikasi di darat.",
+      "passageId": "atlantic-cable"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 2,
+      "text": "According to the passage, why did the 1858 cable stop working?",
+      "options": [
+        "Its signals weakened and its insulation was damaged.",
+        "It was cut by a ship's anchor.",
+        "The government ordered it closed.",
+        "It was never connected to land."
+      ],
+      "answer": "A",
+      "pembahasan": "Sinyalnya makin lemah setiap hari, dan tegangan tinggi justru merusak isolasinya.",
+      "passageId": "atlantic-cable"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Definition (Structural Clue)",
+      "difficulty": 1,
+      "text": "According to the passage, gutta-percha is",
+      "options": [
+        "a ship that laid cables",
+        "a type of copper wire",
+        "a natural latex used for insulation",
+        "a city in Southeast Asia"
+      ],
+      "answer": "C",
+      "pembahasan": "Aposisi 'gutta-percha, a natural latex from trees …' menjelaskan artinya; dipakai sebagai bahan isolasi.",
+      "passageId": "atlantic-cable"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Reference",
+      "difficulty": 2,
+      "text": "The word \"it\" in line 19 refers to",
+      "options": [
+        "the Great Eastern",
+        "the cable",
+        "the voyage",
+        "the ocean"
+      ],
+      "answer": "A",
+      "pembahasan": "Kalimat sebelumnya membicarakan kapal Great Eastern, yang pada 1866 menyelesaikan jalur kabel.",
+      "passageId": "atlantic-cable"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Inference",
+      "difficulty": 3,
+      "text": "It can be inferred from the passage that the Great Eastern was important because",
+      "options": [
+        "it was built in Southeast Asia",
+        "it was faster than any other ship",
+        "earlier ships could not carry an entire cable at once",
+        "it was owned by the British government"
+      ],
+      "answer": "C",
+      "pembahasan": "Keunggulannya: dapat membawa seluruh panjang kabel dalam satu pelayaran, yang tersirat tidak bisa dilakukan kapal lain.",
+      "passageId": "atlantic-cable"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Organization",
+      "difficulty": 2,
+      "text": "How does the author organize the discussion of the Atlantic cable?",
+      "options": [
+        "By comparing the careers of two inventors",
+        "From the most recent event back to the earliest",
+        "By listing advantages and disadvantages of the telegraph",
+        "In chronological order, from early failures to final success"
+      ],
+      "answer": "D",
+      "pembahasan": "Urutannya kronologis: 1857 gagal, 1858 sebentar berfungsi, lalu 1866 berhasil, kemudian jaringan global.",
+      "passageId": "atlantic-cable"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"decisive\" in line 17 is closest in meaning to",
+      "options": [
+        "most expensive",
+        "earliest",
+        "least certain",
+        "most important"
+      ],
+      "answer": "D",
+      "pembahasan": "'The decisive advance' = kemajuan yang paling menentukan.",
+      "passageId": "atlantic-cable"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Transition (Paragraph Following)",
+      "difficulty": 3,
+      "text": "The paragraph following the passage most likely discusses",
+      "options": [
+        "the construction of the Great Eastern",
+        "the chemistry of gutta-percha",
+        "how faster news affected politics and trade",
+        "the failure of the 1857 cable"
+      ],
+      "answer": "C",
+      "pembahasan": "Kalimat terakhir menyatakan kecepatan berita mulai memengaruhi keputusan politik dan perdagangan, sehingga paragraf berikutnya kemungkinan membahas hal itu.",
+      "passageId": "atlantic-cable"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Main Idea (Title)",
+      "difficulty": 1,
+      "text": "Which of the following would be the best title for the passage?",
+      "options": [
+        "How to Start a Textile Factory",
+        "The Chemistry of Natural Dyes",
+        "The Royal Courts of Java",
+        "Batik: Technique, Meaning, and Recognition"
+      ],
+      "answer": "D",
+      "pembahasan": "Bacaan membahas teknik membatik, makna motif, dan pengakuan UNESCO.",
+      "passageId": "batik"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to paragraph 1, what is the purpose of the wax?",
+      "options": [
+        "To help the dye dry faster",
+        "To make the colors brighter",
+        "To keep dye from reaching parts of the cloth",
+        "To strengthen the fabric"
+      ],
+      "answer": "C",
+      "pembahasan": "Bagian yang ditutup lilin 'resist dye' (menolak pewarna).",
+      "passageId": "batik"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Definition (Structural Clue)",
+      "difficulty": 1,
+      "text": "According to the passage, a canting is",
+      "options": [
+        "a small tool used to apply wax",
+        "a pattern reserved for royalty",
+        "a copper stamp",
+        "a type of dye bath"
+      ],
+      "answer": "A",
+      "pembahasan": "Aposisi 'a canting, a small copper cup with a thin spout …' menjelaskan bahwa canting alat kecil untuk menorehkan lilin. Stempel tembaga adalah 'cap'.",
+      "passageId": "batik"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"refinement\" in line 7 is closest in meaning to",
+      "options": [
+        "popularity",
+        "difficulty",
+        "sophistication",
+        "speed"
+      ],
+      "answer": "C",
+      "pembahasan": "'A high level of refinement' = tingkat kehalusan/kecanggihan yang tinggi.",
+      "passageId": "batik"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Reference",
+      "difficulty": 2,
+      "text": "The word \"it\" in line 10 refers to",
+      "options": [
+        "the wax",
+        "the cup",
+        "the handle",
+        "the cloth"
+      ],
+      "answer": "B",
+      "pembahasan": "Seniman mengisi cawan (canting) dengan lilin lalu menggerakkan cawan itu di atas kain seperti pena.",
+      "passageId": "batik"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Inference",
+      "difficulty": 2,
+      "text": "It can be inferred from the passage that before the cap was introduced, batik clothing was",
+      "options": [
+        "made only outside Java",
+        "decorated without wax",
+        "worn only by traders",
+        "more expensive"
+      ],
+      "answer": "D",
+      "pembahasan": "Cap membuat batik 'far more quickly and cheaply' dan terjangkau lebih banyak orang, jadi sebelumnya batik lebih mahal.",
+      "passageId": "batik"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to the passage, the styles of Pekalongan were influenced by",
+      "options": [
+        "factory-printed fabrics",
+        "foreign traders",
+        "the royal courts",
+        "UNESCO"
+      ],
+      "answer": "B",
+      "pembahasan": "Gaya pesisir dipengaruhi pedagang Tionghoa, Arab, dan Eropa.",
+      "passageId": "batik"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Negative Fact (EXCEPT)",
+      "difficulty": 2,
+      "text": "A batik pattern could indicate all of the following EXCEPT",
+      "options": [
+        "the wearer's social position",
+        "the region where the cloth was made",
+        "the age of the wearer",
+        "a connection to the royal courts"
+      ],
+      "answer": "C",
+      "pembahasan": "Paragraf 3 menyebut kedudukan sosial, daerah asal, dan motif khusus keraton. Usia pemakai tidak disebut.",
+      "passageId": "batik"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Location of Information",
+      "difficulty": 2,
+      "text": "Where in the passage does the author describe a faster way of producing batik?",
+      "options": [
+        "Lines 1–3",
+        "Lines 6–8",
+        "Lines 12–14",
+        "Lines 18–20"
+      ],
+      "answer": "C",
+      "pembahasan": "Kalimat tentang cap (stempel tembaga) menjelaskan bahwa batik cap dibuat jauh lebih cepat dan murah.",
+      "noShuffle": true,
+      "passageId": "batik"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Author's Attitude",
+      "difficulty": 3,
+      "text": "The author's attitude toward batik can best be described as",
+      "options": [
+        "amused",
+        "critical",
+        "appreciative",
+        "indifferent"
+      ],
+      "answer": "C",
+      "pembahasan": "Ungkapan seperti 'remarkable complexity', 'especially high level of refinement', dan 'carry meanings as well as beauty' menunjukkan sikap menghargai.",
+      "passageId": "batik"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Main Idea",
+      "difficulty": 1,
+      "text": "What is the passage mainly about?",
+      "options": [
+        "Why cities are warmer than the countryside and how this can be reduced",
+        "Why rural areas receive more rainfall",
+        "The history of air conditioning",
+        "The life and work of Luke Howard"
+      ],
+      "answer": "A",
+      "pembahasan": "Bacaan menjelaskan efek pulau panas perkotaan: sejarah, penyebab, akibat, dan cara menguranginya.",
+      "passageId": "heat-island"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to the passage, Luke Howard found that London was warmer than nearby villages",
+      "options": [
+        "only in winter",
+        "only during storms",
+        "especially in the morning",
+        "especially at night"
+      ],
+      "answer": "D",
+      "pembahasan": "'…the city was consistently warmer, especially at night.'",
+      "passageId": "heat-island"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"consistently\" in line 5 is closest in meaning to",
+      "options": [
+        "regularly",
+        "occasionally",
+        "surprisingly",
+        "slightly"
+      ],
+      "answer": "A",
+      "pembahasan": "'Consistently warmer' = selalu/secara teratur lebih hangat.",
+      "passageId": "heat-island"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Definition (Structural Clue)",
+      "difficulty": 2,
+      "text": "According to the passage, evapotranspiration is",
+      "options": [
+        "the movement of wind between buildings",
+        "the heating of asphalt by sunlight",
+        "the production of heat by factories",
+        "the release of water vapor by plants"
+      ],
+      "answer": "D",
+      "pembahasan": "Didefinisikan lewat aposisi: proses tumbuhan menyerap air dari tanah dan melepaskannya ke udara sebagai uap.",
+      "passageId": "heat-island"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Reference",
+      "difficulty": 2,
+      "text": "The word \"they\" in line 12 refers to",
+      "options": [
+        "dark surfaces",
+        "cities",
+        "tall buildings",
+        "trees and other plants"
+      ],
+      "answer": "D",
+      "pembahasan": "Proses itu dilakukan oleh pohon dan tumbuhan lain yang disebut di kalimat yang sama.",
+      "passageId": "heat-island"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Negative Fact (NOT)",
+      "difficulty": 2,
+      "text": "Which of the following is NOT mentioned as a cause of the urban heat island effect?",
+      "options": [
+        "Large bodies of water",
+        "Heat from vehicles",
+        "Dark surfaces",
+        "Tall buildings"
+      ],
+      "answer": "A",
+      "pembahasan": "Permukaan gelap, gedung tinggi, kurangnya tumbuhan, dan panas kendaraan disebut. Badan air tidak disebut.",
+      "passageId": "heat-island"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Inference",
+      "difficulty": 3,
+      "text": "It can be inferred from paragraph 3 that the use of air conditioners",
+      "options": [
+        "reduces air pollution in cities",
+        "has no effect on outdoor temperatures",
+        "is uncommon in large cities",
+        "can make the heat island effect stronger"
+      ],
+      "answer": "D",
+      "pembahasan": "AC melepaskan lebih banyak panas ke jalan ('still more heat'), sehingga memperkuat efeknya.",
+      "passageId": "heat-island"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Author's Purpose",
+      "difficulty": 2,
+      "text": "What is the main purpose of paragraph 3?",
+      "options": [
+        "To explain how the effect was discovered",
+        "To compare cities in different countries",
+        "To describe problems caused by the effect",
+        "To propose solutions to the effect"
+      ],
+      "answer": "C",
+      "pembahasan": "Paragraf 3 membahas akibat: kebutuhan listrik, polusi udara, dan risiko kesehatan.",
+      "passageId": "heat-island"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Location of Information",
+      "difficulty": 2,
+      "text": "Where in the passage does the author report a research finding about the cooling effect of trees?",
+      "options": [
+        "Lines 1–3",
+        "Lines 7–9",
+        "Lines 13–15",
+        "Lines 23–25"
+      ],
+      "answer": "D",
+      "pembahasan": "Kalimat 'Researchers have found that even a small increase in the number of trees …' memuat temuan itu.",
+      "noShuffle": true,
+      "passageId": "heat-island"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"merely\" in line 15 is closest in meaning to",
+      "options": [
+        "only",
+        "never",
+        "partly",
+        "mainly"
+      ],
+      "answer": "A",
+      "pembahasan": "'Not merely a matter of comfort' = bukan sekadar soal kenyamanan.",
+      "passageId": "heat-island"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Main Idea",
+      "difficulty": 1,
+      "text": "What does the passage mainly discuss?",
+      "options": [
+        "How companies calculate salaries",
+        "Why governments should ban subscriptions",
+        "The history of retirement plans",
+        "The influence of default options on people's decisions"
+      ],
+      "answer": "D",
+      "pembahasan": "Bacaan membahas pilihan bawaan (default): contoh, penjelasan, dan persoalan etisnya.",
+      "passageId": "defaults"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Definition (Structural Clue)",
+      "difficulty": 1,
+      "text": "According to the passage, a default is",
+      "options": [
+        "a form employees must fill out",
+        "a mistake in an economic model",
+        "an option that applies when a person makes no choice",
+        "a type of retirement plan"
+      ],
+      "answer": "C",
+      "pembahasan": "Aposisi: 'the default, the option that takes effect automatically if a person does nothing'.",
+      "passageId": "defaults"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 2,
+      "text": "According to paragraph 2, what changed when firms enrolled employees automatically?",
+      "options": [
+        "The salaries of new workers",
+        "The number of employees in the plan",
+        "The benefits offered by the plan",
+        "The options available to employees"
+      ],
+      "answer": "B",
+      "pembahasan": "Partisipasi melonjak, padahal pilihan yang tersedia sama sekali tidak berubah.",
+      "passageId": "defaults"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"postpone\" in line 14 is closest in meaning to",
+      "options": [
+        "delay",
+        "explain",
+        "complete",
+        "avoid"
+      ],
+      "answer": "A",
+      "pembahasan": "'Postpone tasks' = menunda tugas.",
+      "passageId": "defaults"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Reference",
+      "difficulty": 2,
+      "text": "The word \"they\" in line 18 refers to",
+      "options": [
+        "researchers",
+        "people",
+        "options",
+        "governments"
+      ],
+      "answer": "B",
+      "pembahasan": "Kalimatnya: orang sering menilai apa yang sudah mereka miliki lebih tinggi daripada barang setara yang tidak mereka miliki.",
+      "passageId": "defaults"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Negative Fact (EXCEPT)",
+      "difficulty": 2,
+      "text": "The passage gives all of the following as reasons people accept defaults EXCEPT that",
+      "options": [
+        "switching can feel like a loss",
+        "active decisions require effort",
+        "defaults are always the cheapest option",
+        "people see the default as a recommendation"
+      ],
+      "answer": "C",
+      "pembahasan": "Paragraf 3 menyebut usaha, anggapan sebagai rekomendasi, dan rasa kehilangan. Harga termurah tidak disebut.",
+      "passageId": "defaults"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Inference",
+      "difficulty": 3,
+      "text": "The author would most likely agree that defaults",
+      "options": [
+        "always benefit the people who use them",
+        "should be eliminated entirely",
+        "have little effect on behavior",
+        "can be used both helpfully and harmfully"
+      ],
+      "answer": "D",
+      "pembahasan": "Paragraf terakhir menyebut default dapat mendorong pilihan yang menguntungkan individu, tetapi juga dapat menguntungkan perancangnya saja.",
+      "passageId": "defaults"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Author's Purpose",
+      "difficulty": 2,
+      "text": "Why does the author mention subscriptions that renew automatically?",
+      "options": [
+        "To explain how organ donation works",
+        "To give an example of a default that may mainly benefit businesses",
+        "To show how people save for retirement",
+        "To argue that subscriptions are illegal"
+      ],
+      "answer": "B",
+      "pembahasan": "Langganan otomatis dicontohkan sebagai default yang terutama menguntungkan perancangnya.",
+      "passageId": "defaults"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Organization",
+      "difficulty": 3,
+      "text": "Which of the following best describes the organization of the passage?",
+      "options": [
+        "Two theories are compared and one is rejected",
+        "A concept is introduced, illustrated, explained, and then evaluated",
+        "Events are described in chronological order",
+        "A problem is stated and a single solution is tested"
+      ],
+      "answer": "B",
+      "pembahasan": "Paragraf 1 memperkenalkan konsep, paragraf 2 contoh, paragraf 3 penjelasan, paragraf 4 menilai persoalannya.",
+      "passageId": "defaults"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary (Word Parts)",
+      "difficulty": 2,
+      "text": "The word \"equivalent\" in line 18 is closest in meaning to",
+      "options": [
+        "better",
+        "equal",
+        "smaller",
+        "unfamiliar"
+      ],
+      "answer": "B",
+      "pembahasan": "Awalan 'equi-' berarti sama: 'an equivalent thing' = benda yang setara/bernilai sama.",
+      "passageId": "defaults"
+    }
+  ]
+}

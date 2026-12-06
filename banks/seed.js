@@ -60,7 +60,7 @@ export async function seedBanks(pool, { dir = BANKS_DIR, log = console } = {}) {
   const banks = loadBanks(dir);
   banks.forEach(b => b.issues.forEach(m => log.warn(`⚠️  Bank ${b.file}: ${m} — dilewati`)));
   const client = await pool.connect();
-  const added = [];
+  const added = [], updated = [];
   try {
     await client.query("BEGIN");
     await client.query("INSERT INTO content (id, data, updated_at) VALUES (1, $1, 0) ON CONFLICT DO NOTHING", [{ packages: [], questions: [] }]);
@@ -71,6 +71,17 @@ export async function seedBanks(pool, { dir = BANKS_DIR, log = console } = {}) {
     const seeded = new Map((await client.query("SELECT package_id, rev FROM content_seeds")).rows.map(r => [r.package_id, Number(r.rev) || 1]));
     const have = new Set(data.packages.map(p => p.id)), haveQ = new Set(data.questions.map(q => q.id));
     const mark = [];
+    // Pembaruan isi: paket bank yang sudah ada di konten dengan bankRev lebih rendah diganti versi file
+    // (id soal tetap → statistik user aman). Edit admin pada paket bank itu ikut tertimpa — sengaja,
+    // hanya terjadi saat bankRev di file dinaikkan.
+    for (const b of banks) for (const pkg of b.packages) {
+      const cur = data.packages.find(p => p.id === pkg.id);
+      if (!cur || (Number(cur.bankRev) || 1) >= (Number(pkg.bankRev) || 1)) continue;
+      const qs = b.questions.filter(q => q.packageId === pkg.id);
+      data.packages[data.packages.indexOf(cur)] = { ...pkg, createdAt: cur.createdAt || pkg.createdAt };
+      data.questions = data.questions.filter(q => q.packageId !== pkg.id).concat(qs);
+      updated.push({ id: pkg.id, name: pkg.name, rev: pkg.bankRev, questions: qs.length });
+    }
     for (const b of banks) for (const pkg of b.packages) {
       if (seeded.has(pkg.id) && seeded.get(pkg.id) >= SEED_REV) continue;
       mark.push(pkg.id);
@@ -80,7 +91,7 @@ export async function seedBanks(pool, { dir = BANKS_DIR, log = console } = {}) {
       data.questions.push(...qs);
       added.push({ id: pkg.id, name: pkg.name, program: pkg.program, questions: qs.length });
     }
-    if (added.length) await client.query("UPDATE content SET data=$1::jsonb, updated_at=$2 WHERE id=1", [JSON.stringify(data), Date.now()]);
+    if (added.length || updated.length) await client.query("UPDATE content SET data=$1::jsonb, updated_at=$2 WHERE id=1", [JSON.stringify(data), Date.now()]);
     for (const id of mark) await client.query(
       `INSERT INTO content_seeds (package_id, seeded_at, rev) VALUES ($1,$2,$3)
        ON CONFLICT (package_id) DO UPDATE SET rev=EXCLUDED.rev, seeded_at=EXCLUDED.seeded_at`, [id, Date.now(), SEED_REV]);
@@ -90,5 +101,6 @@ export async function seedBanks(pool, { dir = BANKS_DIR, log = console } = {}) {
     throw e;
   } finally { client.release(); }
   added.forEach(a => log.log(`🌱 Bank soal ditanam: ${a.name} (${a.program}, ${a.questions} soal)`));
+  updated.forEach(u => log.log(`🔄 Bank soal diperbarui: ${u.name} (rev ${u.rev}, ${u.questions} soal)`));
   return added;
 }
