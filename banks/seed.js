@@ -50,6 +50,11 @@ export function loadBanks(dir = BANKS_DIR) {
     .map(f => ({ file: f, ...prepareBank(JSON.parse(readFileSync(path.join(dir, f), "utf8"))) }));
 }
 
+// Revisi penanaman. Paket yang tercatat dengan revisi lebih rendah dan TIDAK ada di konten pusat ditanam
+// ulang sekali. Naikkan hanya untuk memulihkan paket yang hilang tanpa sengaja — paket yang memang dihapus
+// admin juga akan kembali. Rev 2: memulihkan paket yang tertimpa tab admin lama (sebelum ada cek konflik).
+export const SEED_REV = 2;
+
 // Gabungkan paket bank yang belum pernah ditanam. Mengembalikan daftar paket yang ditambahkan.
 export async function seedBanks(pool, { dir = BANKS_DIR, log = console } = {}) {
   const banks = loadBanks(dir);
@@ -63,11 +68,11 @@ export async function seedBanks(pool, { dir = BANKS_DIR, log = console } = {}) {
     const data = (rows[0] && rows[0].data) || {};
     data.packages = Array.isArray(data.packages) ? data.packages : [];
     data.questions = Array.isArray(data.questions) ? data.questions : [];
-    const seeded = new Set((await client.query("SELECT package_id FROM content_seeds")).rows.map(r => r.package_id));
+    const seeded = new Map((await client.query("SELECT package_id, rev FROM content_seeds")).rows.map(r => [r.package_id, Number(r.rev) || 1]));
     const have = new Set(data.packages.map(p => p.id)), haveQ = new Set(data.questions.map(q => q.id));
     const mark = [];
     for (const b of banks) for (const pkg of b.packages) {
-      if (seeded.has(pkg.id)) continue;
+      if (seeded.has(pkg.id) && seeded.get(pkg.id) >= SEED_REV) continue;
       mark.push(pkg.id);
       if (have.has(pkg.id)) continue; // sudah ada (mis. diimpor manual) → cukup dicatat
       const qs = b.questions.filter(q => q.packageId === pkg.id && !haveQ.has(q.id));
@@ -76,7 +81,9 @@ export async function seedBanks(pool, { dir = BANKS_DIR, log = console } = {}) {
       added.push({ id: pkg.id, name: pkg.name, program: pkg.program, questions: qs.length });
     }
     if (added.length) await client.query("UPDATE content SET data=$1::jsonb, updated_at=$2 WHERE id=1", [JSON.stringify(data), Date.now()]);
-    for (const id of mark) await client.query("INSERT INTO content_seeds (package_id, seeded_at) VALUES ($1,$2) ON CONFLICT DO NOTHING", [id, Date.now()]);
+    for (const id of mark) await client.query(
+      `INSERT INTO content_seeds (package_id, seeded_at, rev) VALUES ($1,$2,$3)
+       ON CONFLICT (package_id) DO UPDATE SET rev=EXCLUDED.rev, seeded_at=EXCLUDED.seeded_at`, [id, Date.now(), SEED_REV]);
     await client.query("COMMIT");
   } catch (e) {
     await client.query("ROLLBACK").catch(() => {});

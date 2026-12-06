@@ -40,8 +40,14 @@ export function tryoutListView(L, { active = null, now = Date.now() } = {}) {
   const list = L.examPackages();
   const lines = [`📝 <b>Tryout berwaktu</b> · ${roomLabel(L.program)}`];
   if (active) lines.push("", `▶️ Sedang berjalan: <b>${esc(active.pkgName)}</b> — sisa ${fmtClock(examRemainMs(active, now))} di sesi ini.`);
+  // Paket di ruangan lain (daftar di atas hanya untuk ruangan aktif).
+  const counts = {}, n = {};
+  L.content.questions.forEach(q => { n[q.packageId] = (n[q.packageId] || 0) + 1; });
+  L.content.packages.forEach(p => { const pr = programOf(p); if (L.program && pr !== L.program && n[p.id]) counts[pr] = (counts[pr] || 0) + 1; });
+  const elsewhere = Object.entries(counts).map(([pr, c]) => `${esc(pr)} (${c})`).join(", ");
   if (!list.length) {
     lines.push("", "Belum ada paket tryout di ruangan ini. Pilih ruangan lain, atau minta admin mengimpor paket.");
+    if (elsewhere) lines.push("", `Paket tersedia di ruangan: ${elsewhere}. Ketuk 🏠 Ganti ruangan.`);
     return { text: lines.join("\n"), reply_markup: kb([[btn("🏠 Ganti ruangan", "go:room"), btn("« Menu", "go:menu")]]) };
   }
   lines.push("", "Simulasi seperti ujian sungguhan: waktu berjalan per sesi, pembahasan baru dibuka setelah selesai.", "");
@@ -51,6 +57,7 @@ export function tryoutListView(L, { active = null, now = Date.now() } = {}) {
     const best = rec && rec.best ? ` · terbaik ${rec.best.pct}%` : "";
     lines.push(`${i + 1}. <b>${esc(pkg.name || "Paket")}</b>\n    ${count} soal · ${mins} menit${best}`);
   });
+  if (elsewhere) lines.push("", `Ada juga paket di ruangan lain: ${elsewhere} — ketuk 🏠 Ruangan.`);
   return {
     text: lines.join("\n"),
     reply_markup: kb([

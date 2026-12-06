@@ -72,6 +72,7 @@ const SCHEMA_SQL = `
     package_id TEXT PRIMARY KEY,
     seeded_at BIGINT NOT NULL
   );
+  ALTER TABLE content_seeds ADD COLUMN IF NOT EXISTS rev INTEGER NOT NULL DEFAULT 1;
 `;
 async function initDb(retries = 15) {
   if (!pool) return;
@@ -163,16 +164,24 @@ app.get("/api/content", requireDb, auth, async (_req, res) => {
   } catch (e) { console.error(e); res.status(500).json({ error: "Gagal memuat konten" }); }
 });
 
+// Simpan konten pusat hanya bila klien menyimpan di atas versi terbaru (baseUpdatedAt = updatedAt yang
+// terakhir ia tarik). Tanpa ini, tab admin lama (atau penanaman bank saat deploy) bisa tertimpa diam-diam.
 app.put("/api/content", requireDb, auth, adminOnly, async (req, res) => {
   try {
     const data = req.body.data;
-    const updatedAt = Number(req.body.updatedAt) || Date.now();
+    const base = Number(req.body.baseUpdatedAt);
     if (data == null || typeof data !== "object") return res.status(400).json({ error: "Konten tidak valid" });
-    await pool.query(
-      `INSERT INTO content (id, data, updated_at) VALUES (1,$1,$2)
-       ON CONFLICT (id) DO UPDATE SET data=EXCLUDED.data, updated_at=EXCLUDED.updated_at`,
-      [data, updatedAt]
-    );
+    if (!Number.isFinite(base) || base < 0)
+      return res.status(409).json({ error: "Aplikasi web versi lama — muat ulang halaman sebelum menyimpan konten.", conflict: true });
+    const updatedAt = Math.max(Date.now(), base + 1);
+    const upd = await pool.query("UPDATE content SET data=$1, updated_at=$2 WHERE id=1 AND updated_at <= $3 RETURNING updated_at", [data, updatedAt, base]);
+    if (!upd.rowCount) {
+      const ins = await pool.query("INSERT INTO content (id, data, updated_at) VALUES (1,$1,$2) ON CONFLICT (id) DO NOTHING RETURNING updated_at", [data, updatedAt]);
+      if (!ins.rowCount) {
+        const { rows } = await pool.query("SELECT updated_at FROM content WHERE id=1");
+        return res.status(409).json({ error: "Konten pusat sudah berubah sejak halaman ini dimuat.", conflict: true, updatedAt: Number(rows[0].updated_at) || 0 });
+      }
+    }
     res.json({ ok: true, updatedAt });
   } catch (e) { console.error(e); res.status(500).json({ error: "Gagal menyimpan konten" }); }
 });
