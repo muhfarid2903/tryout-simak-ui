@@ -1,0 +1,4166 @@
+{
+  "packages": [
+    {
+      "id": "bank-tpa-bappenas-03",
+      "name": "TPA Bappenas — Simulasi OTO 1 (lengkap, 250 soal)",
+      "program": "TPA Bappenas",
+      "mode": "sections",
+      "durationMin": 180,
+      "sectionMinutes": {
+        "Kemampuan Verbal": 40,
+        "Kemampuan Kuantitatif": 90,
+        "Kemampuan Penalaran": 50
+      },
+      "sectionOrder": [
+        "Kemampuan Verbal",
+        "Kemampuan Kuantitatif",
+        "Kemampuan Penalaran"
+      ],
+      "shuffleQuestions": false,
+      "shuffleOptions": true,
+      "bankRev": 1,
+      "passages": [
+        {
+          "id": "tpa-oto1-w1",
+          "title": "Bonus Demografi",
+          "text": "(1) Indonesia sedang berada dalam periode bonus demografi, yaitu masa ketika jumlah penduduk usia produktif (15–64 tahun) jauh melampaui jumlah penduduk usia nonproduktif. (2) Secara teori, kondisi ini memberi peluang besar bagi pertumbuhan ekonomi karena beban tanggungan setiap pekerja menjadi lebih ringan dan tabungan masyarakat dapat meningkat.\n\n(3) Namun, bonus demografi tidak otomatis berubah menjadi kesejahteraan. (4) Peluang itu hanya dapat dipetik apabila penduduk usia produktif benar-benar bekerja secara produktif. (5) Jika lapangan kerja terbatas dan keterampilan angkatan kerja tidak sesuai dengan kebutuhan industri, jumlah pengangguran justru dapat membengkak dan bonus berubah menjadi beban.\n\n(6) Pengalaman sejumlah negara di Asia Timur menunjukkan bahwa keberhasilan memanfaatkan bonus demografi ditopang oleh investasi besar pada pendidikan dan kesehatan jauh sebelum puncak bonus tiba. (7) Selain itu, keterlibatan perempuan dalam angkatan kerja turut menentukan, sebab separuh penduduk usia produktif adalah perempuan. (8) Jendela kesempatan ini juga bersifat sementara: ketika angka kelahiran terus menurun dan harapan hidup meningkat, proporsi penduduk lansia akan bertambah dan rasio ketergantungan kembali naik."
+        },
+        {
+          "id": "tpa-oto1-w2",
+          "title": "Transportasi Publik Perkotaan",
+          "text": "(1) Kemacetan di kota-kota besar sering dijawab dengan pelebaran jalan. (2) Kebijakan ini tampak masuk akal, tetapi berbagai kajian menunjukkan gejala yang disebut permintaan terinduksi: jalan yang lebih lebar justru mendorong lebih banyak orang memakai kendaraan pribadi sehingga dalam beberapa tahun kemacetan kembali seperti semula.\n\n(3) Kota yang berhasil mengurangi kemacetan umumnya menempuh pendekatan sebaliknya. (4) Mereka membangun transportasi publik yang cepat, terjangkau, dan terhubung satu sama lain, lalu menata kawasan di sekitar stasiun dan halte agar warga dapat tinggal, bekerja, dan berbelanja tanpa bergantung pada mobil. (5) Langkah itu biasanya disertai kebijakan yang membuat penggunaan kendaraan pribadi lebih mahal, seperti tarif parkir progresif dan jalan berbayar.\n\n(6) Meski demikian, transportasi publik tidak akan dipilih warga apabila perjalanan dari rumah ke halte terasa sulit. (7) Trotoar yang sempit, penyeberangan yang berbahaya, dan minimnya peneduh membuat jarak lima ratus meter terasa jauh. (8) Karena itu, perbaikan fasilitas pejalan kaki sering disebut sebagai bagian yang paling murah sekaligus paling menentukan dari sistem transportasi kota."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 1,
+      "text": "KONKLUSI = ...",
+      "options": [
+        "Hipotesis",
+        "Kesimpulan",
+        "Pembahasan",
+        "Pertanyaan",
+        "Pendahuluan"
+      ],
+      "answer": "B",
+      "pembahasan": "Konklusi berarti kesimpulan, yaitu pendapat akhir dari suatu uraian. Hipotesis justru dugaan awal yang belum dibuktikan."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 2,
+      "text": "EKSODUS = ...",
+      "options": [
+        "Kedatangan rombongan",
+        "Kepergian beramai-ramai",
+        "Kepulangan perantau",
+        "Pertemuan akbar",
+        "Penyambutan tamu"
+      ],
+      "answer": "B",
+      "pembahasan": "Eksodus adalah kepergian atau keluarnya penduduk secara besar-besaran dari suatu tempat."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 1,
+      "text": "FIKTIF = ...",
+      "options": [
+        "Lazim",
+        "Nyata",
+        "Faktual",
+        "Ilmiah",
+        "Rekaan"
+      ],
+      "answer": "E",
+      "pembahasan": "Fiktif berarti bersifat fiksi, yaitu rekaan atau khayalan, bukan kenyataan."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 2,
+      "text": "KREDIBEL = ...",
+      "options": [
+        "Terkenal",
+        "Banyak berutang",
+        "Berwenang",
+        "Mampu membayar",
+        "Dapat dipercaya"
+      ],
+      "answer": "E",
+      "pembahasan": "Kredibel berarti dapat dipercaya. Jangan terkecoh oleh kata kredit — 'mampu membayar' adalah makna solven."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 2,
+      "text": "LATEN = ...",
+      "options": [
+        "Nyata",
+        "Mendadak",
+        "Tersembunyi",
+        "Aktif",
+        "Terlambat"
+      ],
+      "answer": "C",
+      "pembahasan": "Laten berarti tersembunyi atau terpendam, tidak kelihatan tetapi berpotensi muncul. Lawannya manifes (nyata)."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 2,
+      "text": "PARAFRASE = ...",
+      "options": [
+        "Terjemahan kata demi kata",
+        "Kata pengantar",
+        "Catatan kaki",
+        "Uraian dengan kata-kata lain",
+        "Kutipan langsung"
+      ],
+      "answer": "D",
+      "pembahasan": "Parafrasa (parafrase) adalah pengungkapan kembali isi suatu teks dengan kata-kata lain tanpa mengubah maknanya."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 3,
+      "text": "DEDUKSI = ...",
+      "options": [
+        "Penyusunan dugaan sementara",
+        "Pembuktian melalui percobaan",
+        "Penyimpulan dari yang umum ke yang khusus",
+        "Penyimpulan dari yang khusus ke yang umum",
+        "Pengumpulan data lapangan"
+      ],
+      "answer": "C",
+      "pembahasan": "Deduksi menarik kesimpulan khusus dari pernyataan umum. Penyimpulan dari khusus ke umum disebut induksi."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 1,
+      "text": "MUTAKHIR = ...",
+      "options": [
+        "Termahal",
+        "Teratas",
+        "Tertua",
+        "Terbaru",
+        "Terpopuler"
+      ],
+      "answer": "D",
+      "pembahasan": "Mutakhir berarti terbaru atau modern, misalnya 'data mutakhir' = data terbaru."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 1,
+      "text": "SAHIH = ...",
+      "options": [
+        "Lazim",
+        "Meragukan",
+        "Lemah",
+        "Palsu",
+        "Valid"
+      ],
+      "answer": "E",
+      "pembahasan": "Sahih berarti sah, benar, atau valid. Palsu dan meragukan justru berlawanan maknanya."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 2,
+      "text": "DISPARITAS = ...",
+      "options": [
+        "Pemerataan",
+        "Kesetaraan",
+        "Kesenjangan",
+        "Keterpaduan",
+        "Keragaman"
+      ],
+      "answer": "C",
+      "pembahasan": "Disparitas berarti perbedaan atau kesenjangan, misalnya disparitas pendapatan antardaerah. Keragaman berarti variasi, belum tentu timpang."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 2,
+      "text": "INTUISI = ...",
+      "options": [
+        "Pertimbangan matang",
+        "Pengalaman",
+        "Gerak hati",
+        "Daya ingat",
+        "Kecerdasan"
+      ],
+      "answer": "C",
+      "pembahasan": "Intuisi adalah daya atau kemampuan mengetahui sesuatu tanpa dipikirkan atau dipelajari — bisikan atau gerak hati."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 2,
+      "text": "IMBAS = ...",
+      "options": [
+        "Dampak",
+        "Sebab",
+        "Rencana",
+        "Upaya",
+        "Tujuan"
+      ],
+      "answer": "A",
+      "pembahasan": "Imbas berarti pengaruh atau akibat yang ditimbulkan suatu peristiwa, yaitu dampak. Sebab justru asal mulanya."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 3,
+      "text": "KOHESI = ...",
+      "options": [
+        "Perpecahan",
+        "Perbedaan",
+        "Keterpaduan",
+        "Pengulangan",
+        "Pergantian"
+      ],
+      "answer": "C",
+      "pembahasan": "Kohesi adalah hubungan yang erat atau perpaduan yang kokoh. Dalam bahasa, kohesi berarti keterpaduan antarbagian kalimat atau paragraf."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 2,
+      "text": "NIRLABA = ...",
+      "options": [
+        "Milik negara",
+        "Selalu merugi",
+        "Bebas pajak",
+        "Tanpa modal",
+        "Tidak mencari keuntungan"
+      ],
+      "answer": "E",
+      "pembahasan": "Nir- berarti tidak/tanpa; nirlaba berarti tidak bertujuan mencari laba, misalnya organisasi nirlaba."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 2,
+      "text": "PRESISI = ...",
+      "options": [
+        "Keindahan",
+        "Kemiringan",
+        "Ketepatan",
+        "Kekuatan",
+        "Kecepatan"
+      ],
+      "answer": "C",
+      "pembahasan": "Presisi berarti ketepatan atau ketelitian, misalnya alat ukur yang presisi."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 3,
+      "text": "ARBITRER = ...",
+      "options": [
+        "Sewenang-wenang",
+        "Terencana",
+        "Teratur",
+        "Adil",
+        "Wajib"
+      ],
+      "answer": "A",
+      "pembahasan": "Arbitrer berarti sewenang-wenang atau mana suka, tidak berdasarkan aturan tertentu."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 1,
+      "text": "RELEVAN = ...",
+      "options": [
+        "Kebetulan",
+        "Bertentangan",
+        "Berulang",
+        "Menyimpang",
+        "Bersangkut paut"
+      ],
+      "answer": "E",
+      "pembahasan": "Relevan berarti bersangkut paut atau berkaitan langsung dengan hal yang dibicarakan."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 2,
+      "text": "VAKUM = ...",
+      "options": [
+        "Kosong",
+        "Lembap",
+        "Bertekanan",
+        "Sibuk",
+        "Padat"
+      ],
+      "answer": "A",
+      "pembahasan": "Vakum berarti hampa atau kosong (juga: tidak ada kegiatan). Padat dan sibuk berlawanan maknanya."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 1,
+      "text": "ESTIMASI = ...",
+      "options": [
+        "Perkiraan",
+        "Kepastian",
+        "Penjumlahan",
+        "Ketetapan",
+        "Pembulatan"
+      ],
+      "answer": "A",
+      "pembahasan": "Estimasi berarti perkiraan atau taksiran, belum pasti."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Sinonim (Padanan Kata)",
+      "difficulty": 2,
+      "text": "FLUKTUASI = ...",
+      "options": [
+        "Penurunan terus-menerus",
+        "Pembekuan",
+        "Kenaikan tajam",
+        "Naik turun",
+        "Kestabilan"
+      ],
+      "answer": "D",
+      "pembahasan": "Fluktuasi adalah gejala naik turun (harga, nilai tukar, dan sebagainya). Kenaikan tajam atau penurunan terus-menerus hanya satu arah."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 1,
+      "text": "KONKRET >< ...",
+      "options": [
+        "Berwujud",
+        "Jelas",
+        "Abstrak",
+        "Padat",
+        "Nyata"
+      ],
+      "answer": "C",
+      "pembahasan": "Konkret berarti nyata atau berwujud. Lawannya abstrak, yaitu tidak berwujud dan hanya ada dalam pikiran."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 2,
+      "text": "EKSPLISIT >< ...",
+      "options": [
+        "Jelas",
+        "Rinci",
+        "Tersirat",
+        "Tersurat",
+        "Terbuka"
+      ],
+      "answer": "C",
+      "pembahasan": "Eksplisit berarti tersurat atau dinyatakan terang-terangan. Lawannya implisit, yaitu tersirat. 'Tersurat' justru sinonimnya."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 1,
+      "text": "HETEROGEN >< ...",
+      "options": [
+        "Majemuk",
+        "Berbeda-beda",
+        "Beragam",
+        "Campuran",
+        "Homogen"
+      ],
+      "answer": "E",
+      "pembahasan": "Heterogen berarti terdiri atas berbagai unsur yang berbeda. Lawannya homogen (sejenis). Beragam dan majemuk adalah sinonimnya."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 1,
+      "text": "MAKSIMAL >< ...",
+      "options": [
+        "Minimal",
+        "Terbesar",
+        "Penuh",
+        "Optimal",
+        "Puncak"
+      ],
+      "answer": "A",
+      "pembahasan": "Maksimal berarti sebanyak-banyaknya. Lawannya minimal. Optimal berarti terbaik, bukan lawan kata."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 2,
+      "text": "OTONOM >< ...",
+      "options": [
+        "Mandiri",
+        "Swatantra",
+        "Berdaulat",
+        "Bebas",
+        "Bergantung pada pihak lain"
+      ],
+      "answer": "E",
+      "pembahasan": "Otonom berarti berdiri sendiri atau berpemerintahan sendiri (swatantra). Lawannya bergantung pada pihak lain."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 2,
+      "text": "AKUT >< ...",
+      "options": [
+        "Parah",
+        "Kronis",
+        "Gawat",
+        "Mendadak",
+        "Berat"
+      ],
+      "answer": "B",
+      "pembahasan": "Akut berarti timbul mendadak dan cepat memburuk (penyakit). Lawannya kronis, yaitu berlangsung lama."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 2,
+      "text": "INFLASI >< ...",
+      "options": [
+        "Depresiasi",
+        "Stagflasi",
+        "Resesi",
+        "Devaluasi",
+        "Deflasi"
+      ],
+      "answer": "E",
+      "pembahasan": "Inflasi adalah kenaikan harga secara umum dan terus-menerus. Lawannya deflasi, yaitu penurunan harga secara umum."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 2,
+      "text": "EKSPANSI >< ...",
+      "options": [
+        "Penambahan",
+        "Penyebaran",
+        "Perluasan",
+        "Penyusutan",
+        "Pengembangan"
+      ],
+      "answer": "D",
+      "pembahasan": "Ekspansi berarti perluasan (wilayah, usaha). Lawannya penyusutan atau kontraksi."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 2,
+      "text": "SENTRALISASI >< ...",
+      "options": [
+        "Konsolidasi",
+        "Pemusatan",
+        "Penyatuan",
+        "Integrasi",
+        "Desentralisasi"
+      ],
+      "answer": "E",
+      "pembahasan": "Sentralisasi adalah pemusatan wewenang. Lawannya desentralisasi, yaitu penyerahan wewenang ke daerah atau unit bawah."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 2,
+      "text": "RIGID >< ...",
+      "options": [
+        "Kaku",
+        "Luwes",
+        "Tegas",
+        "Ketat",
+        "Keras"
+      ],
+      "answer": "B",
+      "pembahasan": "Rigid berarti kaku atau tidak fleksibel. Lawannya luwes."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 1,
+      "text": "SUBJEKTIF >< ...",
+      "options": [
+        "Personal",
+        "Memihak",
+        "Emosional",
+        "Pribadi",
+        "Objektif"
+      ],
+      "answer": "E",
+      "pembahasan": "Subjektif berarti menurut pandangan pribadi. Lawannya objektif, yaitu sesuai keadaan sebenarnya tanpa dipengaruhi pendapat pribadi."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 2,
+      "text": "LAZIM >< ...",
+      "options": [
+        "Biasa",
+        "Galib",
+        "Wajar",
+        "Janggal",
+        "Umum"
+      ],
+      "answer": "D",
+      "pembahasan": "Lazim berarti biasa atau umum. Lawannya janggal (tidak biasa). Galib justru sinonim lazim."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 1,
+      "text": "KIKIR >< ...",
+      "options": [
+        "Lokek",
+        "Kedekut",
+        "Hemat",
+        "Dermawan",
+        "Pelit"
+      ],
+      "answer": "D",
+      "pembahasan": "Kikir berarti pelit. Lawannya dermawan, yaitu suka memberi. Kedekut dan lokek adalah sinonim kikir."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 1,
+      "text": "TEMPORER >< ...",
+      "options": [
+        "Sesaat",
+        "Permanen",
+        "Berkala",
+        "Darurat",
+        "Sementara"
+      ],
+      "answer": "B",
+      "pembahasan": "Temporer berarti sementara. Lawannya permanen (tetap)."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 1,
+      "text": "MAYOR >< ...",
+      "options": [
+        "Utama",
+        "Pokok",
+        "Minor",
+        "Mayoritas",
+        "Besar"
+      ],
+      "answer": "C",
+      "pembahasan": "Mayor berarti besar atau utama. Lawannya minor (kecil, kurang penting)."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 2,
+      "text": "EFISIEN >< ...",
+      "options": [
+        "Efektif",
+        "Boros",
+        "Tepat guna",
+        "Cermat",
+        "Hemat"
+      ],
+      "answer": "B",
+      "pembahasan": "Efisien berarti tepat guna, tidak membuang waktu, tenaga, atau biaya. Lawannya boros. Efektif berarti berhasil guna — bukan lawan kata."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 1,
+      "text": "KOLEKTIF >< ...",
+      "options": [
+        "Kelompok",
+        "Bersama",
+        "Individual",
+        "Gotong royong",
+        "Massal"
+      ],
+      "answer": "C",
+      "pembahasan": "Kolektif berarti secara bersama-sama. Lawannya individual (perseorangan)."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 1,
+      "text": "VERTIKAL >< ...",
+      "options": [
+        "Tegak lurus",
+        "Tegak",
+        "Lurus",
+        "Horizontal",
+        "Diagonal"
+      ],
+      "answer": "D",
+      "pembahasan": "Vertikal berarti tegak lurus dari bawah ke atas. Lawannya horizontal (mendatar). Diagonal adalah arah miring, bukan lawannya."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 2,
+      "text": "GRADUAL >< ...",
+      "options": [
+        "Teratur",
+        "Berangsur",
+        "Mendadak",
+        "Perlahan",
+        "Bertahap"
+      ],
+      "answer": "C",
+      "pembahasan": "Gradual berarti bertahap atau berangsur-angsur. Lawannya mendadak atau sekaligus."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Antonim (Lawan Kata)",
+      "difficulty": 2,
+      "text": "EGOIS >< ...",
+      "options": [
+        "Individualis",
+        "Sombong",
+        "Altruis",
+        "Mementingkan diri",
+        "Angkuh"
+      ],
+      "answer": "C",
+      "pembahasan": "Egois berarti mementingkan diri sendiri. Lawannya altruis, yaitu mengutamakan kepentingan orang lain."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 1,
+      "text": "PENA : MENULIS = GUNTING : ...",
+      "options": [
+        "Kain",
+        "Memotong",
+        "Tajam",
+        "Menjahit",
+        "Kertas"
+      ],
+      "answer": "B",
+      "pembahasan": "Hubungannya alat dengan fungsinya. Pena untuk menulis, gunting untuk memotong."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 1,
+      "text": "SUTRA : ULAT = MADU : ...",
+      "options": [
+        "Sarang",
+        "Bunga",
+        "Lebah",
+        "Nektar",
+        "Manis"
+      ],
+      "answer": "C",
+      "pembahasan": "Hubungannya hasil dengan hewan penghasilnya. Sutra dihasilkan ulat sutra, madu dihasilkan lebah. Nektar adalah bahan bakunya."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 1,
+      "text": "TERMOMETER : SUHU = ...",
+      "options": [
+        "Kompas : Peta",
+        "Timbangan : Pasar",
+        "Mikroskop : Bakteri",
+        "Barometer : Tekanan udara",
+        "Penggaris : Buku"
+      ],
+      "answer": "D",
+      "pembahasan": "Hubungannya alat ukur dengan besaran yang diukur. Barometer mengukur tekanan udara. Mikroskop alat untuk melihat, bukan mengukur."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 2,
+      "text": "DOKTER : DIAGNOSIS = HAKIM : ...",
+      "options": [
+        "Pengadilan",
+        "Vonis",
+        "Penjara",
+        "Terdakwa",
+        "Jaksa"
+      ],
+      "answer": "B",
+      "pembahasan": "Hubungannya profesi dengan keputusan profesional yang dikeluarkannya. Dokter menetapkan diagnosis, hakim menjatuhkan vonis."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 3,
+      "text": "UNGGAS : AYAM = ...",
+      "options": [
+        "Ikan : Paus",
+        "Serangga : Laba-laba",
+        "Mamalia : Penyu",
+        "Burung : Kelelawar",
+        "Reptil : Kadal"
+      ],
+      "answer": "E",
+      "pembahasan": "Hubungannya golongan dengan anggotanya. Kadal termasuk reptil. Paus dan kelelawar adalah mamalia, laba-laba bukan serangga (berkaki delapan), penyu adalah reptil."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 2,
+      "text": "SEMEN : TEMBOK = BENANG : ...",
+      "options": [
+        "Mesin",
+        "Gulungan",
+        "Warna",
+        "Jarum",
+        "Kain"
+      ],
+      "answer": "E",
+      "pembahasan": "Hubungannya bahan dengan barang yang dibuat darinya. Tembok dibuat dengan semen, kain ditenun dari benang."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 3,
+      "text": "KATAK : BERUDU = KUPU-KUPU : ...",
+      "options": [
+        "Telur",
+        "Ulat",
+        "Sayap",
+        "Bunga",
+        "Kepompong"
+      ],
+      "answer": "B",
+      "pembahasan": "Hubungannya hewan dewasa dengan bentuk larvanya. Larva katak adalah berudu, larva kupu-kupu adalah ulat. Kepompong adalah tahap pupa, bukan larva."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 1,
+      "text": "KIKIR : BOROS = ...",
+      "options": [
+        "Rajin : Malas",
+        "Cerdas : Pandai",
+        "Hemat : Irit",
+        "Kaya : Sukses",
+        "Tinggi : Jangkung"
+      ],
+      "answer": "A",
+      "pembahasan": "Hubungannya berlawanan makna. Rajin berlawanan dengan malas. Pasangan lain bersinonim atau tidak berlawanan."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 2,
+      "text": "MOBIL : BENSIN = ...",
+      "options": [
+        "Manusia : Makanan",
+        "Pesawat : Pilot",
+        "Kapal : Pelabuhan",
+        "Sepeda : Roda",
+        "Kereta : Rel"
+      ],
+      "answer": "A",
+      "pembahasan": "Hubungannya sesuatu dengan sumber energinya. Mobil bergerak dengan bensin, manusia beraktivitas dengan energi dari makanan."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 1,
+      "text": "BUKU : PERPUSTAKAAN = LUKISAN : ...",
+      "options": [
+        "Kanvas",
+        "Kuas",
+        "Pelukis",
+        "Galeri",
+        "Bingkai"
+      ],
+      "answer": "D",
+      "pembahasan": "Hubungannya benda dengan tempat koleksi atau pajangannya. Buku dikoleksi di perpustakaan, lukisan dipajang di galeri."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 2,
+      "text": "HUJAN : BANJIR = ...",
+      "options": [
+        "Awan : Langit",
+        "Kemarau : Kekeringan",
+        "Gempa : Lempeng bumi",
+        "Pohon : Hutan",
+        "Sungai : Muara"
+      ],
+      "answer": "B",
+      "pembahasan": "Hubungannya sebab dengan akibat. Hujan (berlebihan) menyebabkan banjir; kemarau (panjang) menyebabkan kekeringan. Gempa : lempeng bumi terbalik — gempa adalah akibat pergeseran lempeng."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 2,
+      "text": "KILOGRAM : MASSA = DESIBEL : ...",
+      "options": [
+        "Panjang gelombang",
+        "Tekanan",
+        "Frekuensi",
+        "Suhu",
+        "Intensitas bunyi"
+      ],
+      "answer": "E",
+      "pembahasan": "Hubungannya satuan dengan besaran yang diukur. Desibel adalah satuan intensitas (taraf) bunyi. Frekuensi bersatuan hertz."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 1,
+      "text": "PILOT : PESAWAT = NAKHODA : ...",
+      "options": [
+        "Awak",
+        "Pelabuhan",
+        "Laut",
+        "Kapal",
+        "Jangkar"
+      ],
+      "answer": "D",
+      "pembahasan": "Hubungannya pengemudi dengan kendaraan yang dikemudikannya. Nakhoda memimpin dan mengemudikan kapal."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 2,
+      "text": "KAMUS : KATA = ATLAS : ...",
+      "options": [
+        "Geografi",
+        "Bola dunia",
+        "Benua",
+        "Negara",
+        "Peta"
+      ],
+      "answer": "E",
+      "pembahasan": "Hubungannya buku dengan isi yang dihimpunnya. Kamus menghimpun kata, atlas menghimpun peta."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 2,
+      "text": "BELAJAR : PANDAI = ...",
+      "options": [
+        "Tidur : Malam",
+        "Berlatih : Terampil",
+        "Makan : Lapar",
+        "Membaca : Buku",
+        "Berlari : Sepatu"
+      ],
+      "answer": "B",
+      "pembahasan": "Hubungannya usaha dengan hasil yang dituju. Belajar membuat pandai, berlatih membuat terampil. Makan : lapar terbalik (makan menghilangkan lapar)."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 1,
+      "text": "REKTOR : UNIVERSITAS = ...",
+      "options": [
+        "Pasien : Rumah sakit",
+        "Direktur : Perusahaan",
+        "Penonton : Stadion",
+        "Pelanggan : Toko",
+        "Penulis : Buku"
+      ],
+      "answer": "B",
+      "pembahasan": "Hubungannya pemimpin dengan lembaga yang dipimpinnya. Direktur memimpin perusahaan."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 2,
+      "text": "CERUTU : TEMBAKAU = ...",
+      "options": [
+        "Sate : Arang",
+        "Roti : Gandum",
+        "Kue : Oven",
+        "Teh : Gula",
+        "Kopi : Cangkir"
+      ],
+      "answer": "B",
+      "pembahasan": "Hubungannya produk dengan bahan bakunya. Cerutu dibuat dari tembakau, roti dibuat dari (tepung) gandum. Arang dan oven hanya alat/sarana memasak."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 2,
+      "text": "LENSA : KAMERA = ...",
+      "options": [
+        "Senar : Gitar",
+        "Sopir : Bus",
+        "Air : Gelas",
+        "Buku : Rak",
+        "Tinta : Kertas"
+      ],
+      "answer": "A",
+      "pembahasan": "Hubungannya bagian dengan keseluruhan. Lensa adalah bagian kamera, senar adalah bagian gitar. Air : gelas adalah isi dengan wadah."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 1,
+      "text": "SEDIH : MENANGIS = GELI : ...",
+      "options": [
+        "Bercanda",
+        "Tertawa",
+        "Lucu",
+        "Senang",
+        "Gatal"
+      ],
+      "answer": "B",
+      "pembahasan": "Hubungannya perasaan dengan reaksi yang ditimbulkannya. Sedih membuat menangis, geli membuat tertawa."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Analogi (Padanan Hubungan)",
+      "difficulty": 2,
+      "text": "HANGAT : PANAS = ...",
+      "options": [
+        "Tinggi : Rendah",
+        "Basah : Air",
+        "Terang : Lampu",
+        "Cepat : Lari",
+        "Sejuk : Dingin"
+      ],
+      "answer": "E",
+      "pembahasan": "Hubungannya tingkatan: hangat adalah tingkat yang lebih lemah dari panas, sejuk lebih lemah dari dingin. Tinggi : rendah adalah lawan kata."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 2,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Yen",
+        "Dong",
+        "Baht",
+        "Ringgit",
+        "Rupiah"
+      ],
+      "answer": "A",
+      "pembahasan": "Rupiah, ringgit, baht, dan dong adalah mata uang negara ASEAN (Indonesia, Malaysia, Thailand, Vietnam). Yen adalah mata uang Jepang."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 2,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Soneta",
+        "Sonata",
+        "Etude",
+        "Konserto",
+        "Simfoni"
+      ],
+      "answer": "A",
+      "pembahasan": "Sonata, simfoni, konserto, dan etude adalah bentuk komposisi musik. Soneta adalah bentuk puisi 14 baris."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 2,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Tibia",
+        "Aorta",
+        "Radius",
+        "Femur",
+        "Ulna"
+      ],
+      "answer": "B",
+      "pembahasan": "Femur, tibia, radius, dan ulna adalah tulang. Aorta adalah pembuluh nadi besar."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 1,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Jaksa",
+        "Akuntan",
+        "Notaris",
+        "Hakim",
+        "Advokat"
+      ],
+      "answer": "B",
+      "pembahasan": "Notaris, advokat, jaksa, dan hakim adalah profesi di bidang hukum. Akuntan bekerja di bidang keuangan."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 2,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Mawar",
+        "Pakis",
+        "Melati",
+        "Anggrek",
+        "Kenanga"
+      ],
+      "answer": "B",
+      "pembahasan": "Anggrek, melati, mawar, dan kenanga adalah tumbuhan berbunga. Pakis adalah tumbuhan paku yang tidak berbunga (berkembang biak dengan spora)."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 1,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Hasta",
+        "Mil",
+        "Kuintal",
+        "Kilometer",
+        "Depa"
+      ],
+      "answer": "C",
+      "pembahasan": "Kilometer, mil, depa, dan hasta adalah satuan panjang. Kuintal adalah satuan berat."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 1,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Girang",
+        "Riang",
+        "Ceria",
+        "Murung",
+        "Gembira"
+      ],
+      "answer": "D",
+      "pembahasan": "Gembira, riang, ceria, dan girang menyatakan perasaan senang. Murung menyatakan perasaan sedih."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 2,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Soneta",
+        "Syair",
+        "Gurindam",
+        "Cerpen",
+        "Pantun"
+      ],
+      "answer": "D",
+      "pembahasan": "Pantun, syair, gurindam, dan soneta adalah bentuk puisi. Cerpen adalah prosa."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 2,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Emu",
+        "Burung unta",
+        "Kasuari",
+        "Merpati",
+        "Penguin"
+      ],
+      "answer": "D",
+      "pembahasan": "Penguin, kasuari, burung unta, dan emu adalah burung yang tidak dapat terbang. Merpati dapat terbang."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 2,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Helium",
+        "Air",
+        "Hidrogen",
+        "Nitrogen",
+        "Oksigen"
+      ],
+      "answer": "B",
+      "pembahasan": "Oksigen, nitrogen, hidrogen, dan helium adalah unsur kimia. Air (H₂O) adalah senyawa."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 1,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Bogor",
+        "Bandung",
+        "Denpasar",
+        "Surabaya",
+        "Semarang"
+      ],
+      "answer": "A",
+      "pembahasan": "Bandung, Semarang, Surabaya, dan Denpasar adalah ibu kota provinsi. Bogor bukan ibu kota provinsi."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 3,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Adrenalin",
+        "Insulin",
+        "Estrogen",
+        "Tiroksin",
+        "Amilase"
+      ],
+      "answer": "E",
+      "pembahasan": "Insulin, adrenalin, tiroksin, dan estrogen adalah hormon. Amilase adalah enzim pencernaan."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 2,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Homonim",
+        "Sinonim",
+        "Hiponim",
+        "Antonim",
+        "Anonim"
+      ],
+      "answer": "E",
+      "pembahasan": "Sinonim, antonim, homonim, dan hiponim adalah jenis relasi makna kata. Anonim berarti tanpa nama."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 1,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Pascal",
+        "Kelvin",
+        "Celsius",
+        "Fahrenheit",
+        "Reamur"
+      ],
+      "answer": "A",
+      "pembahasan": "Celsius, Fahrenheit, Kelvin, dan Reamur adalah skala suhu. Pascal adalah satuan tekanan."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 2,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Viola",
+        "Biola",
+        "Selo",
+        "Harpa",
+        "Kontrabas"
+      ],
+      "answer": "D",
+      "pembahasan": "Biola, selo, kontrabas, dan viola dimainkan dengan cara digesek. Harpa dimainkan dengan cara dipetik."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 1,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Kapak",
+        "Gergaji",
+        "Ketam",
+        "Cangkul",
+        "Pahat"
+      ],
+      "answer": "D",
+      "pembahasan": "Kapak, gergaji, pahat, dan ketam adalah perkakas pertukangan kayu. Cangkul adalah alat pertanian."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 2,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Proyektor",
+        "Monitor",
+        "Printer",
+        "Pengeras suara",
+        "Pemindai"
+      ],
+      "answer": "E",
+      "pembahasan": "Monitor, printer, pengeras suara, dan proyektor adalah perangkat keluaran (output). Pemindai (scanner) adalah perangkat masukan (input)."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 1,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Lalapan",
+        "Rendang",
+        "Opor",
+        "Gulai",
+        "Semur"
+      ],
+      "answer": "A",
+      "pembahasan": "Rendang, gulai, opor, dan semur adalah masakan berkuah/berbumbu yang dimasak lama. Lalapan adalah sayuran yang umumnya disajikan mentah."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 1,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Dua",
+        "Sembilan",
+        "Lima",
+        "Tiga",
+        "Tujuh"
+      ],
+      "answer": "B",
+      "pembahasan": "Dua, tiga, lima, dan tujuh adalah bilangan prima. Sembilan bukan bilangan prima (9 = 3 × 3)."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pengelompokan Kata",
+      "difficulty": 1,
+      "text": "Kata yang TIDAK termasuk kelompoknya adalah ...",
+      "options": [
+        "Singkarak",
+        "Maninjau",
+        "Toba",
+        "Merapi",
+        "Kelimutu"
+      ],
+      "answer": "D",
+      "pembahasan": "Toba, Kelimutu, Singkarak, dan Maninjau adalah danau. Merapi adalah gunung."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pemahaman Bacaan",
+      "difficulty": 2,
+      "text": "Gagasan utama bacaan tersebut adalah ...",
+      "options": [
+        "Jumlah penduduk usia produktif Indonesia terus menurun.",
+        "Bonus demografi hanya menjadi keuntungan bila disertai kesiapan tenaga kerja dan lapangan kerja.",
+        "Bonus demografi pasti meningkatkan kesejahteraan.",
+        "Negara Asia Timur gagal memanfaatkan bonus demografi.",
+        "Angka kelahiran yang tinggi menyebabkan bonus demografi."
+      ],
+      "answer": "B",
+      "pembahasan": "Bacaan menegaskan bahwa bonus demografi adalah peluang yang tidak otomatis menjadi kesejahteraan (kalimat 3–5) dan membutuhkan investasi manusia. Opsi lain bertentangan dengan teks.",
+      "passageId": "tpa-oto1-w1"
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pemahaman Bacaan",
+      "difficulty": 2,
+      "text": "Berdasarkan bacaan, bonus demografi dapat berubah menjadi beban apabila ...",
+      "options": [
+        "lapangan kerja terbatas dan keterampilan angkatan kerja tidak sesuai kebutuhan industri",
+        "jumlah penduduk usia produktif lebih besar daripada usia nonproduktif",
+        "tabungan masyarakat meningkat",
+        "perempuan banyak terlibat dalam angkatan kerja",
+        "angka harapan hidup menurun"
+      ],
+      "answer": "A",
+      "pembahasan": "Kalimat (5) menyebutkan syaratnya secara langsung: lapangan kerja terbatas dan keterampilan tidak sesuai kebutuhan industri.",
+      "passageId": "tpa-oto1-w1"
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pemahaman Bacaan",
+      "difficulty": 2,
+      "text": "Frasa 'jendela kesempatan' pada kalimat (8) bermakna ...",
+      "options": [
+        "hambatan pertumbuhan ekonomi",
+        "kesempatan yang selalu tersedia",
+        "peluang yang hanya terbuka dalam kurun waktu tertentu",
+        "ruang kerja bagi penduduk lansia",
+        "kebijakan pemerintah tentang kependudukan"
+      ],
+      "answer": "C",
+      "pembahasan": "Kalimat (8) menyebut jendela kesempatan 'bersifat sementara', lalu menjelaskan bahwa peluang itu tertutup ketika proporsi lansia bertambah.",
+      "passageId": "tpa-oto1-w1"
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pemahaman Bacaan",
+      "difficulty": 3,
+      "text": "Simpulan yang PALING sesuai dengan bacaan adalah ...",
+      "options": [
+        "Perempuan tidak berpengaruh terhadap pemanfaatan bonus demografi.",
+        "Investasi pendidikan dan kesehatan perlu dilakukan sebelum puncak bonus demografi.",
+        "Pelebaran lapangan kerja tidak diperlukan selama tabungan meningkat.",
+        "Rasio ketergantungan akan terus menurun di masa depan.",
+        "Bonus demografi akan berlangsung selamanya jika angka kelahiran turun."
+      ],
+      "answer": "B",
+      "pembahasan": "Kalimat (6) menyatakan keberhasilan ditopang investasi pendidikan dan kesehatan 'jauh sebelum puncak bonus tiba'. Opsi lain bertentangan dengan kalimat (7) dan (8).",
+      "passageId": "tpa-oto1-w1"
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pemahaman Bacaan",
+      "difficulty": 2,
+      "text": "Pernyataan berikut sesuai dengan isi bacaan, KECUALI ...",
+      "options": [
+        "Beban tanggungan pekerja menjadi lebih ringan pada masa bonus demografi.",
+        "Proporsi lansia akan bertambah ketika harapan hidup meningkat.",
+        "Usia produktif yang dimaksud adalah 15–64 tahun.",
+        "Bonus demografi otomatis meningkatkan kesejahteraan seluruh penduduk.",
+        "Separuh penduduk usia produktif adalah perempuan."
+      ],
+      "answer": "D",
+      "pembahasan": "Kalimat (3) justru menyatakan bonus demografi 'tidak otomatis' berubah menjadi kesejahteraan. Keempat pernyataan lain tercantum di teks.",
+      "passageId": "tpa-oto1-w1"
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pemahaman Bacaan",
+      "difficulty": 2,
+      "text": "Masalah utama yang dibahas dalam bacaan adalah ...",
+      "options": [
+        "keselamatan pengendara sepeda motor",
+        "dampak kendaraan pribadi terhadap polusi udara",
+        "cara yang efektif untuk mengatasi kemacetan kota",
+        "biaya pembangunan jalan tol",
+        "sejarah transportasi publik di kota besar"
+      ],
+      "answer": "C",
+      "pembahasan": "Bacaan membandingkan pelebaran jalan dengan transportasi publik dan fasilitas pejalan kaki sebagai cara mengatasi kemacetan.",
+      "passageId": "tpa-oto1-w2"
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pemahaman Bacaan",
+      "difficulty": 3,
+      "text": "Istilah 'permintaan terinduksi' dalam bacaan merujuk pada ...",
+      "options": [
+        "permintaan pemerintah agar warga memakai bus",
+        "kebutuhan warga akan trotoar yang lebar",
+        "bertambahnya penggunaan kendaraan pribadi karena kapasitas jalan bertambah",
+        "kenaikan tarif parkir di pusat kota",
+        "meningkatnya permintaan tiket transportasi publik"
+      ],
+      "answer": "C",
+      "pembahasan": "Kalimat (2) menjelaskannya: jalan yang lebih lebar mendorong lebih banyak orang memakai kendaraan pribadi sehingga kemacetan kembali.",
+      "passageId": "tpa-oto1-w2"
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pemahaman Bacaan",
+      "difficulty": 2,
+      "text": "Menurut bacaan, kebijakan yang menyertai pembangunan transportasi publik di kota yang berhasil adalah ...",
+      "options": [
+        "membuat penggunaan kendaraan pribadi lebih mahal",
+        "menggratiskan parkir di dekat stasiun",
+        "membatasi jumlah halte",
+        "melebarkan jalan utama",
+        "memindahkan kawasan belanja ke pinggir kota"
+      ],
+      "answer": "A",
+      "pembahasan": "Kalimat (5): tarif parkir progresif dan jalan berbayar membuat penggunaan kendaraan pribadi lebih mahal.",
+      "passageId": "tpa-oto1-w2"
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pemahaman Bacaan",
+      "difficulty": 2,
+      "text": "Paragraf ketiga bacaan menekankan bahwa ...",
+      "options": [
+        "jarak lima ratus meter terlalu jauh untuk halte",
+        "transportasi publik tidak dibutuhkan di kota besar",
+        "fasilitas pejalan kaki adalah bagian termahal sistem transportasi",
+        "akses pejalan kaki menentukan apakah warga mau memakai transportasi publik",
+        "trotoar lebar menyebabkan kemacetan"
+      ],
+      "answer": "D",
+      "pembahasan": "Kalimat (6)–(8): transportasi publik tidak dipilih bila perjalanan ke halte sulit; perbaikan fasilitas pejalan kaki murah sekaligus menentukan.",
+      "passageId": "tpa-oto1-w2"
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Verbal",
+      "subtopic": "Pemahaman Bacaan",
+      "difficulty": 3,
+      "text": "Sikap penulis terhadap kebijakan pelebaran jalan sebagai solusi kemacetan adalah ...",
+      "options": [
+        "menganggapnya satu-satunya solusi",
+        "menolak semua pembangunan jalan",
+        "meragukan efektivitasnya dalam jangka panjang",
+        "sangat mendukung",
+        "tidak peduli"
+      ],
+      "answer": "C",
+      "pembahasan": "Penulis menyebut kebijakan itu 'tampak masuk akal, tetapi' kemacetan kembali dalam beberapa tahun — ia meragukan efektivitasnya, bukan menolak semua pembangunan jalan.",
+      "passageId": "tpa-oto1-w2"
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 1,
+      "text": "3, 7, 15, 31, 63, ...",
+      "options": [
+        "125",
+        "126",
+        "129",
+        "131",
+        "127"
+      ],
+      "answer": "E",
+      "pembahasan": "Setiap suku = suku sebelumnya × 2 + 1. 63 × 2 + 1 = 127."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 1,
+      "text": "2, 6, 12, 20, 30, ...",
+      "options": [
+        "40",
+        "44",
+        "42",
+        "36",
+        "38"
+      ],
+      "answer": "C",
+      "pembahasan": "Polanya n × (n + 1): 1×2, 2×3, 3×4, 4×5, 5×6, lalu 6×7 = 42. Selisihnya juga naik 2: +4, +6, +8, +10, +12."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 1,
+      "text": "100, 96, 88, 76, 60, ...",
+      "options": [
+        "40",
+        "42",
+        "44",
+        "48",
+        "36"
+      ],
+      "answer": "A",
+      "pembahasan": "Selisihnya −4, −8, −12, −16, lalu −20. 60 − 20 = 40."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 2,
+      "text": "6, 11, 21, 36, 56, ...",
+      "options": [
+        "81",
+        "86",
+        "79",
+        "76",
+        "80"
+      ],
+      "answer": "A",
+      "pembahasan": "Selisihnya +5, +10, +15, +20, lalu +25. 56 + 25 = 81."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 1,
+      "text": "5, 6, 8, 11, 15, 20, ...",
+      "options": [
+        "27",
+        "26",
+        "25",
+        "28",
+        "24"
+      ],
+      "answer": "B",
+      "pembahasan": "Selisihnya +1, +2, +3, +4, +5, lalu +6. 20 + 6 = 26."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 2,
+      "text": "2, 3, 5, 8, 13, 21, ...",
+      "options": [
+        "29",
+        "42",
+        "34",
+        "33",
+        "32"
+      ],
+      "answer": "C",
+      "pembahasan": "Setiap suku = jumlah dua suku sebelumnya (pola Fibonacci): 13 + 21 = 34."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 2,
+      "text": "4, 12, 6, 18, 9, ...",
+      "options": [
+        "36",
+        "4,5",
+        "13,5",
+        "27",
+        "18"
+      ],
+      "answer": "D",
+      "pembahasan": "Bergantian × 3 lalu ÷ 2: 4 ×3 12 ÷2 6 ×3 18 ÷2 9 ×3 27."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 2,
+      "text": "1, 2, 6, 24, 120, ...",
+      "options": [
+        "600",
+        "720",
+        "240",
+        "840",
+        "480"
+      ],
+      "answer": "B",
+      "pembahasan": "Pengalinya naik: ×2, ×3, ×4, ×5, lalu ×6. 120 × 6 = 720."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 1,
+      "text": "7, 10, 9, 12, 11, 14, ...",
+      "options": [
+        "12",
+        "17",
+        "13",
+        "15",
+        "16"
+      ],
+      "answer": "C",
+      "pembahasan": "Bergantian +3 lalu −1. 14 − 1 = 13."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 2,
+      "text": "3, 5, 9, 17, 33, ...",
+      "options": [
+        "65",
+        "66",
+        "64",
+        "63",
+        "49"
+      ],
+      "answer": "A",
+      "pembahasan": "Setiap suku = suku sebelumnya × 2 − 1. 33 × 2 − 1 = 65. (Selisihnya juga berlipat: 2, 4, 8, 16, 32.)"
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 2,
+      "text": "2, 5, 10, 17, 26, ...",
+      "options": [
+        "37",
+        "36",
+        "38",
+        "34",
+        "35"
+      ],
+      "answer": "A",
+      "pembahasan": "Polanya n² + 1: 1+1, 4+1, 9+1, 16+1, 25+1, lalu 36 + 1 = 37."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 1,
+      "text": "81, 27, 9, 3, ...",
+      "options": [
+        "2",
+        "1/3",
+        "0",
+        "6",
+        "1"
+      ],
+      "answer": "E",
+      "pembahasan": "Setiap suku dibagi 3. 3 ÷ 3 = 1."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 2,
+      "text": "2, 20, 4, 18, 6, 16, ..., ...",
+      "options": [
+        "10 dan 14",
+        "7 dan 15",
+        "8 dan 14",
+        "14 dan 8",
+        "8 dan 12"
+      ],
+      "answer": "C",
+      "pembahasan": "Dua deret berselang-seling: suku ganjil 2, 4, 6, 8 (+2) dan suku genap 20, 18, 16, 14 (−2). Hasilnya 8 dan 14."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 3,
+      "text": "10, 3, 12, 6, 14, 12, ..., ...",
+      "options": [
+        "18 dan 24",
+        "15 dan 24",
+        "16 dan 18",
+        "16 dan 20",
+        "16 dan 24"
+      ],
+      "answer": "E",
+      "pembahasan": "Suku ganjil 10, 12, 14, 16 (+2); suku genap 3, 6, 12, 24 (×2). Hasilnya 16 dan 24."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 3,
+      "text": "19, 15, 22, 18, 25, 21, ..., ...",
+      "options": [
+        "24 dan 28",
+        "29 dan 25",
+        "27 dan 23",
+        "28 dan 24",
+        "28 dan 25"
+      ],
+      "answer": "D",
+      "pembahasan": "Bergantian −4 lalu +7: 19 −4 15 +7 22 −4 18 +7 25 −4 21 +7 28 −4 24. Hasilnya 28 dan 24."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 2,
+      "text": "1/2, 2/3, 3/4, 4/5, ...",
+      "options": [
+        "6/7",
+        "4/6",
+        "5/6",
+        "6/5",
+        "5/7"
+      ],
+      "answer": "C",
+      "pembahasan": "Pembilang dan penyebut masing-masing naik 1. Suku berikutnya 5/6."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 2,
+      "text": "0,5; 1,5; 4,5; 13,5; ...",
+      "options": [
+        "39,5",
+        "22,5",
+        "41,5",
+        "27",
+        "40,5"
+      ],
+      "answer": "E",
+      "pembahasan": "Setiap suku dikali 3. 13,5 × 3 = 40,5."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Angka & Pola",
+      "difficulty": 3,
+      "text": "64, 32, 48, 24, 36, ...",
+      "options": [
+        "24",
+        "12",
+        "18",
+        "54",
+        "27"
+      ],
+      "answer": "C",
+      "pembahasan": "Bergantian ÷ 2 lalu × 1,5: 64 ÷2 32 ×1,5 48 ÷2 24 ×1,5 36 ÷2 18."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Huruf",
+      "difficulty": 2,
+      "text": "A, C, F, J, O, ...",
+      "options": [
+        "S",
+        "U",
+        "T",
+        "W",
+        "V"
+      ],
+      "answer": "B",
+      "pembahasan": "Urutan huruf: A(1), C(3), F(6), J(10), O(15) — selisihnya +2, +3, +4, +5, lalu +6 → 21 = U."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Deret Huruf",
+      "difficulty": 2,
+      "text": "Z, X, U, Q, L, ...",
+      "options": [
+        "G",
+        "E",
+        "F",
+        "H",
+        "D"
+      ],
+      "answer": "C",
+      "pembahasan": "Urutan huruf: Z(26), X(24), U(21), Q(17), L(12) — mundur 2, 3, 4, 5, lalu 6 → 6 = F."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 1,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n2   3   7\n4   5   21\n6   2   x",
+      "options": [
+        "11",
+        "14",
+        "8",
+        "13",
+        "12"
+      ],
+      "answer": "D",
+      "pembahasan": "Kolom ketiga = kolom1 × kolom2 + 1: 2×3+1 = 7, 4×5+1 = 21, maka 6×2+1 = 13."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 1,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n3   5   16\n4   7   22\n6   9   x",
+      "options": [
+        "15",
+        "54",
+        "30",
+        "28",
+        "32"
+      ],
+      "answer": "C",
+      "pembahasan": "Kolom ketiga = (kolom1 + kolom2) × 2: (3+5)×2 = 16, (4+7)×2 = 22, maka (6+9)×2 = 30."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 2,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n4   3   13\n5   7   18\n6   10   x",
+      "options": [
+        "26",
+        "28",
+        "46",
+        "24",
+        "16"
+      ],
+      "answer": "A",
+      "pembahasan": "Kolom ketiga = kolom1² − kolom2: 16−3 = 13, 25−7 = 18, maka 36−10 = 26."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 2,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n3   4   9\n5   6   25\n7   3   x",
+      "options": [
+        "18",
+        "10",
+        "21",
+        "15",
+        "14"
+      ],
+      "answer": "E",
+      "pembahasan": "Kolom ketiga = kolom1 × kolom2 − kolom1: 12−3 = 9, 30−5 = 25, maka 21−7 = 14."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 2,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n7   4   9\n9   3   36\n12   7   x",
+      "options": [
+        "24",
+        "5",
+        "25",
+        "19",
+        "10"
+      ],
+      "answer": "C",
+      "pembahasan": "Kolom ketiga = (kolom1 − kolom2)²: 3² = 9, 6² = 36, maka 5² = 25."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 3,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n2   3   5\n3   7   20\n4   14   x",
+      "options": [
+        "50",
+        "48",
+        "18",
+        "2",
+        "52"
+      ],
+      "answer": "A",
+      "pembahasan": "Kolom ketiga = kolom1³ − kolom2: 8−3 = 5, 27−7 = 20, maka 64−14 = 50."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 2,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n1   2   5\n2   3   13\n3   4   x",
+      "options": [
+        "24",
+        "7",
+        "49",
+        "25",
+        "12"
+      ],
+      "answer": "D",
+      "pembahasan": "Kolom ketiga = kolom1² + kolom2²: 1+4 = 5, 4+9 = 13, maka 9+16 = 25."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 3,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n3   4   5\n5   6   19\n7   8   x",
+      "options": [
+        "15",
+        "43",
+        "39",
+        "56",
+        "41"
+      ],
+      "answer": "E",
+      "pembahasan": "Kolom ketiga = kolom1 × kolom2 − (kolom1 + kolom2): 12−7 = 5, 30−11 = 19, maka 56−15 = 41."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 2,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n2   3   11\n5   2   17\n3   x   27",
+      "options": [
+        "8",
+        "24",
+        "6",
+        "7",
+        "5"
+      ],
+      "answer": "C",
+      "pembahasan": "Kolom ketiga = kolom1 × kolom2 + kolom1 + kolom2: 6+2+3 = 11, 10+5+2 = 17, maka 3x + 3 + x = 27 → 4x = 24 → x = 6."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 2,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n2   5   3   13\n4   3   6   18\n5   6   x   37",
+      "options": [
+        "5",
+        "6",
+        "11",
+        "8",
+        "7"
+      ],
+      "answer": "E",
+      "pembahasan": "Kolom keempat = kolom1 × kolom2 + kolom3: 2×5+3 = 13, 4×3+6 = 18, maka 5×6 + x = 37 → x = 7."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 1,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n2   6   18\n3   9   27\n5   15   x",
+      "options": [
+        "45",
+        "40",
+        "75",
+        "25",
+        "30"
+      ],
+      "answer": "A",
+      "pembahasan": "Setiap baris dikali 3 dari kiri ke kanan: 5 × 3 = 15, 15 × 3 = 45."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 1,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n4   7   10\n9   12   15\n6   x   14",
+      "options": [
+        "12",
+        "8",
+        "9",
+        "11",
+        "10"
+      ],
+      "answer": "E",
+      "pembahasan": "Setiap baris adalah deret aritmetika: 4, 7, 10 (+3); 9, 12, 15 (+3); 6, x, 14 → x adalah nilai tengah = (6 + 14) ÷ 2 = 10."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 2,
+      "text": "Jumlah bilangan pada setiap baris sama. Tentukan nilai x!\n\n5   8   7\n9   x   4\n6   6   8",
+      "options": [
+        "9",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer": "D",
+      "pembahasan": "Jumlah baris 1 = 5 + 8 + 7 = 20 dan baris 3 = 6 + 6 + 8 = 20. Maka 9 + x + 4 = 20 → x = 7."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 2,
+      "text": "Hasil kali bilangan pada setiap baris sama. Tentukan nilai x!\n\n2   6   4\n3   x   2\n1   8   6",
+      "options": [
+        "8",
+        "7",
+        "6",
+        "9",
+        "12"
+      ],
+      "answer": "A",
+      "pembahasan": "Hasil kali baris 1 = 2 × 6 × 4 = 48 dan baris 3 = 1 × 8 × 6 = 48. Maka 3 × x × 2 = 48 → x = 8."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 2,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n1   2   8\n3   4   18\n5   x   31",
+      "options": [
+        "7",
+        "9",
+        "6",
+        "8",
+        "21"
+      ],
+      "answer": "A",
+      "pembahasan": "Kolom ketiga = 2 × kolom1 + 3 × kolom2: 2+6 = 8, 6+12 = 18, maka 10 + 3x = 31 → x = 7."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 2,
+      "text": "Setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n2   3   4   14\n3   5   1   18\n4   2   x   32",
+      "options": [
+        "5",
+        "7",
+        "4",
+        "8",
+        "6"
+      ],
+      "answer": "E",
+      "pembahasan": "Kolom keempat = kolom1 × (kolom2 + kolom3): 2×(3+4) = 14, 3×(5+1) = 18, maka 4 × (2 + x) = 32 → x = 6."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 1,
+      "text": "Bilangan di kanan diperoleh dari bilangan di kiri dengan aturan yang sama. Tentukan nilai x!\n\n34   →   7\n57   →   12\n86   →   x",
+      "options": [
+        "14",
+        "2",
+        "48",
+        "13",
+        "15"
+      ],
+      "answer": "A",
+      "pembahasan": "Bilangan di kanan = jumlah angka penyusunnya: 3+4 = 7, 5+7 = 12, maka 8+6 = 14."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 2,
+      "text": "Bilangan di kanan diperoleh dari bilangan di kiri dengan aturan yang sama. Tentukan nilai x!\n\n23   →   6\n45   →   20\n67   →   x",
+      "options": [
+        "13",
+        "40",
+        "48",
+        "36",
+        "42"
+      ],
+      "answer": "E",
+      "pembahasan": "Bilangan di kanan = hasil kali angka penyusunnya: 2×3 = 6, 4×5 = 20, maka 6×7 = 42."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 3,
+      "text": "Pada setiap baris, bilangan dalam kurung dihitung dari bilangan di kiri dan kanannya dengan aturan yang sama. Tentukan nilai x!\n\n7   (40)   3\n9   (80)   1\n6   (x)   4",
+      "options": [
+        "40",
+        "24",
+        "32",
+        "20",
+        "10"
+      ],
+      "answer": "D",
+      "pembahasan": "Bilangan dalam kurung = (kiri + kanan) × (kiri − kanan): (10)(4) = 40, (10)(8) = 80, maka (6+4)(6−4) = 20. Ini sama dengan kiri² − kanan²."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Bilangan Berpola",
+      "difficulty": 3,
+      "text": "Bilangan pada setiap baris mengikuti pola yang sama. Tentukan nilai x!\n\n3   9   6\n8   32   24\n5   x   10",
+      "options": [
+        "50",
+        "2",
+        "20",
+        "25",
+        "15"
+      ],
+      "answer": "E",
+      "pembahasan": "Kolom tengah = kolom kiri + kolom kanan: 3+6 = 9, 8+24 = 32, maka x = 5 + 10 = 15."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 1,
+      "text": "0,25 × 480 = ...",
+      "options": [
+        "120",
+        "140",
+        "1.200",
+        "12",
+        "160"
+      ],
+      "answer": "A",
+      "pembahasan": "0,25 = 1/4, jadi 480 ÷ 4 = 120."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 2,
+      "text": "√1,69 = ...",
+      "options": [
+        "0,13",
+        "1,3",
+        "13",
+        "0,3",
+        "1,03"
+      ],
+      "answer": "B",
+      "pembahasan": "13² = 169, sehingga 1,3² = 1,69. Jadi √1,69 = 1,3."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 1,
+      "text": "15% dari 240 = ...",
+      "options": [
+        "48",
+        "36",
+        "32",
+        "30",
+        "24"
+      ],
+      "answer": "B",
+      "pembahasan": "10% dari 240 = 24 dan 5% = 12; jumlahnya 36."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 1,
+      "text": "3/4 : 3/8 = ...",
+      "options": [
+        "3/2",
+        "2",
+        "9/32",
+        "1/2",
+        "3"
+      ],
+      "answer": "B",
+      "pembahasan": "Membagi = mengali dengan kebalikan: 3/4 × 8/3 = 2."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 1,
+      "text": "2³ × 5² = ...",
+      "options": [
+        "100",
+        "400",
+        "250",
+        "1.000",
+        "200"
+      ],
+      "answer": "E",
+      "pembahasan": "2³ = 8 dan 5² = 25; 8 × 25 = 200."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 2,
+      "text": "1,2 × 10² : 0,3 = ...",
+      "options": [
+        "36",
+        "40",
+        "400",
+        "360",
+        "4.000"
+      ],
+      "answer": "C",
+      "pembahasan": "1,2 × 100 = 120, lalu 120 : 0,3 = 1.200 : 3 = 400."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 2,
+      "text": "37 × 99 = ...",
+      "options": [
+        "3.763",
+        "3.633",
+        "3.673",
+        "3.663",
+        "3.563"
+      ],
+      "answer": "D",
+      "pembahasan": "Trik: 37 × 99 = 37 × 100 − 37 = 3.700 − 37 = 3.663."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 1,
+      "text": "48 × 25 = ...",
+      "options": [
+        "1.100",
+        "1.000",
+        "960",
+        "1.250",
+        "1.200"
+      ],
+      "answer": "E",
+      "pembahasan": "Trik: × 25 = × 100 : 4. 4.800 : 4 = 1.200."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 2,
+      "text": "25² − 15² = ...",
+      "options": [
+        "100",
+        "450",
+        "625",
+        "300",
+        "400"
+      ],
+      "answer": "E",
+      "pembahasan": "a² − b² = (a + b)(a − b) = 40 × 10 = 400."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 2,
+      "text": "2/5 + 0,35 + 1/4 = ...",
+      "options": [
+        "3/4",
+        "1",
+        "0,9",
+        "0,95",
+        "1,1"
+      ],
+      "answer": "B",
+      "pembahasan": "Ubah ke desimal: 0,4 + 0,35 + 0,25 = 1."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 1,
+      "text": "999 + 99 + 9 = ...",
+      "options": [
+        "1.007",
+        "1.107",
+        "1.117",
+        "1.097",
+        "1.108"
+      ],
+      "answer": "B",
+      "pembahasan": "(1.000 − 1) + (100 − 1) + (10 − 1) = 1.110 − 3 = 1.107."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 2,
+      "text": "7,2 : 0,08 = ...",
+      "options": [
+        "900",
+        "9",
+        "90",
+        "0,9",
+        "80"
+      ],
+      "answer": "C",
+      "pembahasan": "Kalikan keduanya dengan 100: 720 : 8 = 90."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 1,
+      "text": "125% × 64 = ...",
+      "options": [
+        "96",
+        "76",
+        "72",
+        "84",
+        "80"
+      ],
+      "answer": "E",
+      "pembahasan": "125% = 5/4. 64 : 4 × 5 = 80."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aritmetika Cepat",
+      "difficulty": 2,
+      "text": "0,5 × 10² × 10³ = ...",
+      "options": [
+        "500.000",
+        "50.000",
+        "5.000",
+        "100.000",
+        "10.000"
+      ],
+      "answer": "B",
+      "pembahasan": "10² × 10³ = 10⁵ = 100.000; separuhnya 50.000."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Perbandingan Kuantitatif",
+      "difficulty": 1,
+      "text": "P = 20% dari 75\nQ = 75% dari 20\n\nHubungan P dan Q adalah ...",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "P = 2Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "answer": "C",
+      "pembahasan": "P = 0,2 × 75 = 15 dan Q = 0,75 × 20 = 15. Jadi P = Q (a% dari b = b% dari a).",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Perbandingan Kuantitatif",
+      "difficulty": 2,
+      "text": "x² = 49\nP = x\nQ = 7\n\nHubungan P dan Q adalah ...",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "P = 2Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "answer": "E",
+      "pembahasan": "x² = 49 berarti x = 7 atau x = −7. Jadi P bisa sama dengan Q atau lebih kecil — tidak dapat ditentukan.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Perbandingan Kuantitatif",
+      "difficulty": 2,
+      "text": "P = √0,09\nQ = 0,3²\n\nHubungan P dan Q adalah ...",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "P = 2Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "answer": "A",
+      "pembahasan": "P = 0,3 dan Q = 0,09. Jadi P > Q.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Perbandingan Kuantitatif",
+      "difficulty": 2,
+      "text": "P = jumlah sudut dalam segi lima\nQ = 3 × 180°\n\nHubungan P dan Q adalah ...",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "P = 2Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "answer": "C",
+      "pembahasan": "Jumlah sudut dalam segi-n = (n − 2) × 180°. Segi lima: 3 × 180° = 540°. Jadi P = Q.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Perbandingan Kuantitatif",
+      "difficulty": 2,
+      "text": "a dan b bilangan positif dengan a > b\nP = a/b\nQ = b/a\n\nHubungan P dan Q adalah ...",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "P = 2Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "answer": "A",
+      "pembahasan": "Karena a > b > 0, a/b > 1 sedangkan b/a < 1. Jadi P > Q.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Perbandingan Kuantitatif",
+      "difficulty": 3,
+      "text": "x adalah bilangan bulat dengan 3 < x < 6\nP = x\nQ = 5\n\nHubungan P dan Q adalah ...",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "P = 2Q",
+        "Hubungan P dan Q tidak dapat ditentukan"
+      ],
+      "answer": "E",
+      "pembahasan": "x bisa 4 atau 5. Jika x = 4 maka P < Q; jika x = 5 maka P = Q. Tidak dapat ditentukan.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Persen & Perubahan",
+      "difficulty": 1,
+      "text": "Harga satu liter minyak goreng naik dari Rp12.500 menjadi Rp15.000. Persentase kenaikannya adalah ...",
+      "options": [
+        "20%",
+        "25%",
+        "2,5%",
+        "16,7%",
+        "15%"
+      ],
+      "answer": "A",
+      "pembahasan": "Kenaikan = 2.500. Persentase = 2.500 / 12.500 × 100% = 20% (dibandingkan dengan harga AWAL).",
+      "steps": [
+        "Kenaikan = 15.000 − 12.500 = 2.500",
+        "2.500 / 12.500 = 1/5 = 20%"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Untung, Rugi & Diskon",
+      "difficulty": 2,
+      "text": "Sebuah jaket berharga Rp400.000 mendapat diskon 25%, lalu diskon tambahan 10% dari harga setelah diskon pertama. Harga yang dibayar adalah ...",
+      "options": [
+        "Rp260.000",
+        "Rp270.000",
+        "Rp280.000",
+        "Rp300.000",
+        "Rp240.000"
+      ],
+      "answer": "B",
+      "pembahasan": "Diskon bertingkat tidak dijumlahkan menjadi 35%. 400.000 × 0,75 = 300.000; lalu 300.000 × 0,9 = 270.000.",
+      "steps": [
+        "Setelah diskon 25%: 400.000 × 0,75 = 300.000",
+        "Setelah diskon 10%: 300.000 × 0,9 = 270.000"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Untung, Rugi & Diskon",
+      "difficulty": 1,
+      "text": "Seorang pedagang membeli sepeda seharga Rp2.400.000 dan menjualnya Rp2.760.000. Persentase keuntungannya adalah ...",
+      "options": [
+        "13%",
+        "36%",
+        "18%",
+        "15%",
+        "12%"
+      ],
+      "answer": "D",
+      "pembahasan": "Untung = 360.000. Persentase untung = 360.000 / 2.400.000 × 100% = 15% (terhadap harga beli).",
+      "steps": [
+        "Untung = 2.760.000 − 2.400.000 = 360.000",
+        "360.000 / 2.400.000 = 0,15"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Persen & Perubahan",
+      "difficulty": 2,
+      "text": "Uang Rp5.000.000 ditabung dengan bunga tunggal 6% per tahun. Besar bunga setelah 18 bulan adalah ...",
+      "options": [
+        "Rp400.000",
+        "Rp450.000",
+        "Rp300.000",
+        "Rp540.000",
+        "Rp900.000"
+      ],
+      "answer": "B",
+      "pembahasan": "Bunga tunggal = modal × suku bunga × waktu (tahun) = 5.000.000 × 6% × 1,5 = 450.000.",
+      "steps": [
+        "18 bulan = 1,5 tahun",
+        "5.000.000 × 0,06 × 1,5 = 450.000"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Untung, Rugi & Diskon",
+      "difficulty": 3,
+      "text": "Sebuah ponsel dijual Rp1.350.000 dan pedagang menderita rugi 10%. Harga beli ponsel tersebut adalah ...",
+      "options": [
+        "Rp1.215.000",
+        "Rp1.600.000",
+        "Rp1.450.000",
+        "Rp1.500.000",
+        "Rp1.485.000"
+      ],
+      "answer": "D",
+      "pembahasan": "Rugi 10% berarti harga jual = 90% harga beli. Harga beli = 1.350.000 / 0,9 = 1.500.000. (Bukan 1.350.000 + 10% dari 1.350.000.)",
+      "steps": [
+        "Jual = 0,9 × beli",
+        "Beli = 1.350.000 / 0,9 = 1.500.000"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Persen & Perubahan",
+      "difficulty": 1,
+      "text": "Jumlah pendaftar program beasiswa tahun lalu 800 orang dan tahun ini 920 orang. Kenaikan jumlah pendaftar adalah ...",
+      "options": [
+        "20%",
+        "120%",
+        "12%",
+        "13%",
+        "15%"
+      ],
+      "answer": "E",
+      "pembahasan": "Kenaikan = 120 orang; 120 / 800 = 15%."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Persen & Perubahan",
+      "difficulty": 2,
+      "text": "Pak Arif menerima gaji Rp6.000.000. Sebanyak 35% digunakan untuk sewa rumah, lalu 40% dari sisanya untuk kebutuhan dapur. Sisa gajinya adalah ...",
+      "options": [
+        "Rp2.100.000",
+        "Rp2.340.000",
+        "Rp2.400.000",
+        "Rp3.900.000",
+        "Rp1.500.000"
+      ],
+      "answer": "B",
+      "pembahasan": "Setelah sewa: 65% × 6.000.000 = 3.900.000. Untuk dapur 40% dari 3.900.000 = 1.560.000. Sisa = 2.340.000.",
+      "steps": [
+        "6.000.000 × 0,65 = 3.900.000",
+        "3.900.000 × 0,6 = 2.340.000"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aljabar",
+      "difficulty": 2,
+      "text": "Harga 1 kue dan 1 cokelat Rp14.500. Harga 6 kue dan 2 cokelat Rp56.000. Harga 1 cokelat adalah ...",
+      "options": [
+        "Rp7.750",
+        "Rp9.000",
+        "Rp6.750",
+        "Rp8.250",
+        "Rp7.250"
+      ],
+      "answer": "A",
+      "pembahasan": "Misal kue = k, cokelat = c. k + c = 14.500 → 6k + 6c = 87.000. Kurangi 6k + 2c = 56.000 → 4c = 31.000 → c = 7.750.",
+      "steps": [
+        "6k + 6c = 87.000",
+        "6k + 2c = 56.000",
+        "4c = 31.000 → c = 7.750"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Rasio & Perbandingan",
+      "difficulty": 1,
+      "text": "Perbandingan uang Rina dan Sari 3 : 5. Jika selisih uang mereka Rp60.000, jumlah uang mereka adalah ...",
+      "options": [
+        "Rp180.000",
+        "Rp240.000",
+        "Rp120.000",
+        "Rp150.000",
+        "Rp300.000"
+      ],
+      "answer": "B",
+      "pembahasan": "Selisih 2 bagian = 60.000 → 1 bagian = 30.000. Jumlah = 8 bagian = 240.000.",
+      "steps": [
+        "5 − 3 = 2 bagian = 60.000",
+        "8 bagian = 240.000"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Rasio & Perbandingan",
+      "difficulty": 2,
+      "text": "Sebuah proyek dapat diselesaikan 12 pekerja dalam 15 hari. Agar selesai dalam 9 hari, dibutuhkan pekerja sebanyak ...",
+      "options": [
+        "15 orang",
+        "21 orang",
+        "20 orang",
+        "24 orang",
+        "18 orang"
+      ],
+      "answer": "C",
+      "pembahasan": "Perbandingan berbalik nilai: 12 × 15 = 180 hari-orang. 180 / 9 = 20 pekerja."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Rasio & Perbandingan",
+      "difficulty": 2,
+      "text": "Pajak sebuah mobil seharga Rp210.000.000 adalah Rp3.500.000. Dengan tarif yang sama, pajak mobil seharga Rp120.000.000 adalah ...",
+      "options": [
+        "Rp1.800.000",
+        "Rp2.500.000",
+        "Rp1.750.000",
+        "Rp2.000.000",
+        "Rp2.100.000"
+      ],
+      "answer": "D",
+      "pembahasan": "Perbandingan senilai: 3.500.000 × 120/210 = 2.000.000."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Rasio & Perbandingan",
+      "difficulty": 2,
+      "text": "Seorang juru ketik dapat mengetik 45 halaman dalam 3 jam. Dengan kecepatan yang sama, waktu untuk mengetik 60 halaman adalah ...",
+      "options": [
+        "3 jam 30 menit",
+        "3 jam 45 menit",
+        "4 jam 30 menit",
+        "4 jam",
+        "5 jam"
+      ],
+      "answer": "D",
+      "pembahasan": "Kecepatan 15 halaman/jam. 60 / 15 = 4 jam."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Rasio & Perbandingan",
+      "difficulty": 2,
+      "text": "Uang Rp1.200.000 dibagikan kepada Ani, Banu, dan Caca dengan perbandingan 2 : 3 : 5. Selisih bagian Caca dan Ani adalah ...",
+      "options": [
+        "Rp480.000",
+        "Rp120.000",
+        "Rp360.000",
+        "Rp600.000",
+        "Rp240.000"
+      ],
+      "answer": "C",
+      "pembahasan": "1 bagian = 1.200.000 / 10 = 120.000. Selisih Caca − Ani = 3 bagian = 360.000."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Soal Cerita: Kecepatan",
+      "difficulty": 2,
+      "text": "Kota A dan B berjarak 300 km. Mobil dari A berkecepatan 60 km/jam dan mobil dari B berkecepatan 40 km/jam berangkat bersamaan saling menuju. Mereka berpapasan setelah ...",
+      "options": [
+        "2,5 jam",
+        "5 jam",
+        "7,5 jam",
+        "2 jam",
+        "3 jam"
+      ],
+      "answer": "E",
+      "pembahasan": "Saat saling mendekat, kecepatan dijumlahkan: 60 + 40 = 100 km/jam. Waktu = 300 / 100 = 3 jam."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Soal Cerita: Kecepatan",
+      "difficulty": 3,
+      "text": "Bus berangkat pukul 07.00 dengan kecepatan 60 km/jam. Pukul 08.00 sebuah mobil menyusul dari tempat yang sama dengan kecepatan 90 km/jam. Mobil menyusul bus pada pukul ...",
+      "options": [
+        "10.00",
+        "09.00",
+        "11.00",
+        "10.30",
+        "09.30"
+      ],
+      "answer": "A",
+      "pembahasan": "Pukul 08.00 bus sudah 60 km di depan. Selisih kecepatan 30 km/jam → menyusul dalam 60/30 = 2 jam, yaitu pukul 10.00.",
+      "steps": [
+        "Jarak awal = 60 × 1 = 60 km",
+        "Waktu menyusul = 60 / (90 − 60) = 2 jam",
+        "08.00 + 2 jam = 10.00"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Soal Cerita: Kecepatan",
+      "difficulty": 3,
+      "text": "Andi bersepeda motor dari rumah ke kantor dengan kecepatan 60 km/jam dan pulang melalui jalan yang sama dengan kecepatan 40 km/jam. Kecepatan rata-rata pergi-pulang adalah ...",
+      "options": [
+        "50 km/jam",
+        "52 km/jam",
+        "45 km/jam",
+        "48 km/jam",
+        "100 km/jam"
+      ],
+      "answer": "D",
+      "pembahasan": "Untuk jarak yang sama, kecepatan rata-rata = 2 × v₁ × v₂ / (v₁ + v₂) = 2 × 60 × 40 / 100 = 48 km/jam, bukan (60 + 40)/2.",
+      "steps": [
+        "Misal jarak 120 km: pergi 2 jam, pulang 3 jam",
+        "Rata-rata = 240 / 5 = 48 km/jam"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Soal Cerita: Kecepatan",
+      "difficulty": 1,
+      "text": "Kecepatan 72 km/jam sama dengan ...",
+      "options": [
+        "72 m/s",
+        "25 m/s",
+        "7,2 m/s",
+        "20 m/s",
+        "12 m/s"
+      ],
+      "answer": "D",
+      "pembahasan": "72 km/jam = 72.000 m / 3.600 s = 20 m/s."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Soal Cerita: Kecepatan",
+      "difficulty": 1,
+      "text": "Sebuah kereta melaju dengan kecepatan rata-rata 45 km/jam selama 1 jam 20 menit. Jarak yang ditempuh adalah ...",
+      "options": [
+        "60 km",
+        "55 km",
+        "65 km",
+        "50 km",
+        "54 km"
+      ],
+      "answer": "A",
+      "pembahasan": "1 jam 20 menit = 4/3 jam. Jarak = 45 × 4/3 = 60 km."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Soal Cerita: Pekerjaan",
+      "difficulty": 2,
+      "text": "Keran A dapat mengisi bak dalam 6 jam, keran B dalam 12 jam. Jika kedua keran dibuka bersamaan, bak penuh dalam ...",
+      "options": [
+        "5 jam",
+        "8 jam",
+        "4 jam",
+        "9 jam",
+        "3 jam"
+      ],
+      "answer": "C",
+      "pembahasan": "Dalam 1 jam: 1/6 + 1/12 = 3/12 = 1/4 bak. Jadi penuh dalam 4 jam.",
+      "steps": [
+        "1/6 + 1/12 = 1/4",
+        "Waktu = 4 jam"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Soal Cerita: Pekerjaan",
+      "difficulty": 3,
+      "text": "Sebuah keran mengisi kolam dalam 4 jam, sedangkan lubang di dasarnya dapat mengosongkan kolam penuh dalam 6 jam. Jika keran dibuka saat kolam kosong dan lubang tidak ditutup, kolam penuh dalam ...",
+      "options": [
+        "5 jam",
+        "10 jam",
+        "24 jam",
+        "12 jam",
+        "2 jam"
+      ],
+      "answer": "D",
+      "pembahasan": "Laju bersih = 1/4 − 1/6 = 1/12 kolam per jam. Kolam penuh dalam 12 jam."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Soal Cerita: Pekerjaan",
+      "difficulty": 3,
+      "text": "Ali dapat menyelesaikan pekerjaan dalam 10 hari dan Budi dalam 5 hari. Mereka bekerja bersama selama 2 hari, lalu Budi berhenti. Sisa pekerjaan diselesaikan Ali dalam ...",
+      "options": [
+        "3 hari",
+        "5 hari",
+        "6 hari",
+        "4 hari",
+        "2 hari"
+      ],
+      "answer": "D",
+      "pembahasan": "Bersama per hari: 1/10 + 1/5 = 3/10. Dua hari = 6/10. Sisa 4/10 dikerjakan Ali (1/10 per hari) = 4 hari.",
+      "steps": [
+        "2 × 3/10 = 6/10",
+        "Sisa 4/10 ÷ 1/10 = 4 hari"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Soal Cerita: Campuran",
+      "difficulty": 2,
+      "text": "10 liter larutan gula berkadar 20% dicampur dengan 15 liter larutan gula berkadar 40%. Kadar gula campuran adalah ...",
+      "options": [
+        "60%",
+        "30%",
+        "28%",
+        "32%",
+        "35%"
+      ],
+      "answer": "D",
+      "pembahasan": "Gula total = 10 × 0,2 + 15 × 0,4 = 2 + 6 = 8 liter. Kadar = 8 / 25 = 32%.",
+      "steps": [
+        "Gula = 2 + 6 = 8 liter",
+        "8 / 25 = 32%"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Soal Cerita: Campuran",
+      "difficulty": 3,
+      "text": "30 liter larutan berkadar garam 30% diencerkan dengan menambah air sehingga kadarnya menjadi 20%. Air yang harus ditambahkan adalah ...",
+      "options": [
+        "20 liter",
+        "6 liter",
+        "45 liter",
+        "10 liter",
+        "15 liter"
+      ],
+      "answer": "E",
+      "pembahasan": "Garam tetap 30 × 0,3 = 9 liter. Agar 20%, volume total = 9 / 0,2 = 45 liter. Air tambahan = 45 − 30 = 15 liter."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Soal Cerita: Umur",
+      "difficulty": 2,
+      "text": "Umur ayah sekarang tiga kali umur anaknya. Sepuluh tahun lagi, umur ayah dua kali umur anaknya. Umur ayah sekarang adalah ...",
+      "options": [
+        "45 tahun",
+        "20 tahun",
+        "30 tahun",
+        "36 tahun",
+        "40 tahun"
+      ],
+      "answer": "C",
+      "pembahasan": "Misal umur anak a: 3a + 10 = 2(a + 10) → a = 10. Umur ayah = 30 tahun.",
+      "steps": [
+        "3a + 10 = 2a + 20",
+        "a = 10 → ayah = 30"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Soal Cerita: Umur",
+      "difficulty": 2,
+      "text": "Jumlah umur kakak dan adik 38 tahun, dan kakak 6 tahun lebih tua. Umur kakak 5 tahun yang lalu adalah ...",
+      "options": [
+        "11 tahun",
+        "22 tahun",
+        "16 tahun",
+        "27 tahun",
+        "17 tahun"
+      ],
+      "answer": "E",
+      "pembahasan": "Kakak = (38 + 6) / 2 = 22 tahun. Lima tahun lalu: 17 tahun."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aljabar",
+      "difficulty": 1,
+      "text": "Jumlah tiga bilangan genap berurutan adalah 78. Bilangan terbesar adalah ...",
+      "options": [
+        "24",
+        "32",
+        "26",
+        "28",
+        "30"
+      ],
+      "answer": "D",
+      "pembahasan": "Bilangan tengah = 78 / 3 = 26. Tiga bilangan: 24, 26, 28. Terbesar 28."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aljabar",
+      "difficulty": 2,
+      "text": "Harga tiket museum Rp25.000 untuk dewasa dan Rp15.000 untuk anak. Terjual 40 tiket dengan pendapatan Rp820.000. Banyak tiket dewasa yang terjual adalah ...",
+      "options": [
+        "26 tiket",
+        "18 tiket",
+        "24 tiket",
+        "22 tiket",
+        "20 tiket"
+      ],
+      "answer": "D",
+      "pembahasan": "Jika semua anak: 40 × 15.000 = 600.000. Kelebihan 220.000 berasal dari tiket dewasa (selisih 10.000 per tiket) → 22 tiket.",
+      "steps": [
+        "40 × 15.000 = 600.000",
+        "(820.000 − 600.000) / 10.000 = 22"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aljabar",
+      "difficulty": 2,
+      "text": "Jika 3x − 7 = 2x + 5, nilai 2x + 1 adalah ...",
+      "options": [
+        "25",
+        "24",
+        "23",
+        "12",
+        "13"
+      ],
+      "answer": "A",
+      "pembahasan": "3x − 2x = 5 + 7 → x = 12. Maka 2x + 1 = 25."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aljabar",
+      "difficulty": 3,
+      "text": "Jika a + b = 10 dan ab = 21, nilai a² + b² adalah ...",
+      "options": [
+        "100",
+        "42",
+        "79",
+        "121",
+        "58"
+      ],
+      "answer": "E",
+      "pembahasan": "a² + b² = (a + b)² − 2ab = 100 − 42 = 58."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Aljabar",
+      "difficulty": 2,
+      "text": "Sebuah bilangan jika dikalikan 4 lalu dikurangi 9 hasilnya sama dengan bilangan itu ditambah 18. Bilangan itu adalah ...",
+      "options": [
+        "3",
+        "12",
+        "27",
+        "9",
+        "6"
+      ],
+      "answer": "D",
+      "pembahasan": "4n − 9 = n + 18 → 3n = 27 → n = 9."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Statistika Dasar",
+      "difficulty": 2,
+      "text": "Rata-rata nilai 30 siswa adalah 72. Setelah 2 siswa baru bergabung, rata-ratanya menjadi 73. Rata-rata nilai kedua siswa baru adalah ...",
+      "options": [
+        "73",
+        "88",
+        "90",
+        "80",
+        "86"
+      ],
+      "answer": "B",
+      "pembahasan": "Total awal 30 × 72 = 2.160. Total baru 32 × 73 = 2.336. Dua siswa baru = 176 → rata-rata 88.",
+      "steps": [
+        "30 × 72 = 2.160",
+        "32 × 73 = 2.336",
+        "176 / 2 = 88"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Statistika Dasar",
+      "difficulty": 1,
+      "text": "Median dari data 8, 6, 10, 7, 8, 9, 7, 8 adalah ...",
+      "options": [
+        "9",
+        "7",
+        "8",
+        "7,5",
+        "8,5"
+      ],
+      "answer": "C",
+      "pembahasan": "Urutkan: 6, 7, 7, 8, 8, 8, 9, 10. Median = rata-rata data ke-4 dan ke-5 = (8 + 8)/2 = 8."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Statistika Dasar",
+      "difficulty": 2,
+      "text": "Rata-rata 5 bilangan adalah 16. Jika satu bilangan dikeluarkan, rata-ratanya menjadi 15. Bilangan yang dikeluarkan adalah ...",
+      "options": [
+        "21",
+        "15",
+        "16",
+        "1",
+        "20"
+      ],
+      "answer": "E",
+      "pembahasan": "Total 5 × 16 = 80; total 4 bilangan = 60. Bilangan yang dikeluarkan = 20."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Geometri Dasar",
+      "difficulty": 1,
+      "text": "Keliling sebuah persegi panjang 46 cm dan panjangnya 15 cm. Luasnya adalah ...",
+      "options": [
+        "105 cm²",
+        "130 cm²",
+        "120 cm²",
+        "690 cm²",
+        "225 cm²"
+      ],
+      "answer": "C",
+      "pembahasan": "Panjang + lebar = 23 → lebar = 8 cm. Luas = 15 × 8 = 120 cm²."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Geometri Dasar",
+      "difficulty": 3,
+      "text": "Sebuah tangki berbentuk tabung dengan jari-jari alas 50 cm diisi 785 liter air. Tinggi air dalam tangki adalah ... (π = 3,14)",
+      "options": [
+        "100 cm",
+        "157 cm",
+        "78,5 cm",
+        "125 cm",
+        "50 cm"
+      ],
+      "answer": "A",
+      "pembahasan": "785 liter = 785.000 cm³. Luas alas = 3,14 × 50² = 7.850 cm². Tinggi = 785.000 / 7.850 = 100 cm.",
+      "steps": [
+        "785 liter = 785.000 cm³",
+        "Luas alas = 3,14 × 2.500 = 7.850 cm²",
+        "Tinggi = 100 cm"
+      ]
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Geometri Dasar",
+      "difficulty": 2,
+      "text": "Sebuah taman berbentuk segitiga siku-siku dengan sisi tegak 9 m dan 12 m. Keliling taman tersebut adalah ...",
+      "options": [
+        "36 m",
+        "30 m",
+        "54 m",
+        "42 m",
+        "21 m"
+      ],
+      "answer": "A",
+      "pembahasan": "Sisi miring = √(81 + 144) = √225 = 15 m. Keliling = 9 + 12 + 15 = 36 m."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Geometri Dasar",
+      "difficulty": 2,
+      "text": "Jika panjang sisi sebuah kubus diperbesar 2 kali, volumenya menjadi ...",
+      "options": [
+        "4 kali semula",
+        "2 kali semula",
+        "16 kali semula",
+        "6 kali semula",
+        "8 kali semula"
+      ],
+      "answer": "E",
+      "pembahasan": "Volume sebanding dengan pangkat tiga sisi: 2³ = 8 kali semula."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Peluang",
+      "difficulty": 2,
+      "text": "Dalam sebuah rapat ada 8 orang. Jika setiap orang berjabat tangan tepat satu kali dengan setiap orang lainnya, banyak jabat tangan adalah ...",
+      "options": [
+        "56",
+        "28",
+        "36",
+        "64",
+        "16"
+      ],
+      "answer": "B",
+      "pembahasan": "Banyak pasangan = C(8, 2) = 8 × 7 / 2 = 28."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Peluang",
+      "difficulty": 2,
+      "text": "Dalam kotak terdapat 4 bola merah dan 6 bola putih. Diambil 2 bola sekaligus secara acak. Peluang terambil keduanya merah adalah ...",
+      "options": [
+        "2/5",
+        "1/5",
+        "4/25",
+        "1/6",
+        "2/15"
+      ],
+      "answer": "E",
+      "pembahasan": "Peluang = C(4,2) / C(10,2) = 6 / 45 = 2/15."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Kuantitatif",
+      "subtopic": "Satuan & Skala",
+      "difficulty": 1,
+      "text": "Jarak dua kota pada peta berskala 1 : 400.000 adalah 7,5 cm. Jarak sebenarnya adalah ...",
+      "options": [
+        "30 km",
+        "3 km",
+        "40 km",
+        "75 km",
+        "300 km"
+      ],
+      "answer": "A",
+      "pembahasan": "7,5 cm × 400.000 = 3.000.000 cm = 30 km."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Silogisme Kategoris",
+      "difficulty": 1,
+      "text": "Semua aparatur sipil negara wajib melaporkan harta kekayaannya.\nRudi tidak melaporkan harta kekayaannya.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Rudi bukan aparatur sipil negara.",
+        "Rudi aparatur sipil negara.",
+        "Tidak dapat ditarik kesimpulan.",
+        "Sebagian aparatur sipil negara tidak melapor.",
+        "Rudi akan dikenai sanksi."
+      ],
+      "answer": "A",
+      "pembahasan": "Semua ASN melapor. Rudi tidak melapor, maka Rudi tidak mungkin ASN (modus tollens)."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Logika Proposisi (Jika–Maka)",
+      "difficulty": 1,
+      "text": "Jika hujan turun deras, jalan di depan kantor tergenang.\nJalan di depan kantor tidak tergenang.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Tidak dapat ditarik kesimpulan.",
+        "Jalan di depan kantor kering karena panas.",
+        "Hujan turun deras.",
+        "Hujan tidak turun deras.",
+        "Jika jalan tergenang, hujan turun deras."
+      ],
+      "answer": "D",
+      "pembahasan": "p → q dan ¬q, maka ¬p (modus tollens): hujan tidak turun deras."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Logika Proposisi (Jika–Maka)",
+      "difficulty": 1,
+      "text": "Jika harga BBM naik, ongkos angkut naik.\nJika ongkos angkut naik, harga sayur naik.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Ongkos angkut tidak memengaruhi harga sayur.",
+        "Jika harga sayur naik, harga BBM naik.",
+        "Jika harga BBM tidak naik, harga sayur tidak naik.",
+        "Jika harga BBM naik, harga sayur naik.",
+        "Harga sayur selalu naik."
+      ],
+      "answer": "D",
+      "pembahasan": "p → q dan q → r menghasilkan p → r (silogisme hipotetis). Kebalikan dan inversnya tidak sah."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Logika Proposisi (Jika–Maka)",
+      "difficulty": 2,
+      "text": "Pernyataan \"Jika rajin berlatih, peserta lolos seleksi\" setara dengan ...",
+      "options": [
+        "Jika peserta tidak lolos seleksi, ia tidak rajin berlatih.",
+        "Peserta rajin berlatih dan lolos seleksi.",
+        "Peserta tidak rajin berlatih atau tidak lolos seleksi.",
+        "Jika peserta lolos seleksi, ia rajin berlatih.",
+        "Jika tidak rajin berlatih, peserta tidak lolos seleksi."
+      ],
+      "answer": "A",
+      "pembahasan": "p → q setara dengan kontraposisinya ¬q → ¬p, juga dengan ¬p ∨ q. Konvers (q → p) dan invers (¬p → ¬q) tidak setara."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Kuantifikasi & Negasi",
+      "difficulty": 1,
+      "text": "Negasi dari \"Semua peserta hadir tepat waktu\" adalah ...",
+      "options": [
+        "Semua peserta tidak hadir tepat waktu.",
+        "Ada peserta yang hadir tepat waktu.",
+        "Sebagian besar peserta terlambat.",
+        "Tidak ada peserta yang hadir tepat waktu.",
+        "Ada peserta yang tidak hadir tepat waktu."
+      ],
+      "answer": "E",
+      "pembahasan": "Negasi 'semua p adalah q' adalah 'ada p yang bukan q'."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Kuantifikasi & Negasi",
+      "difficulty": 2,
+      "text": "Negasi dari \"Pegawai itu rajin dan disiplin\" adalah ...",
+      "options": [
+        "Pegawai itu tidak rajin dan tidak disiplin.",
+        "Pegawai itu tidak rajin atau tidak disiplin.",
+        "Pegawai itu tidak rajin, tetapi disiplin.",
+        "Pegawai itu rajin atau disiplin.",
+        "Pegawai itu malas dan disiplin."
+      ],
+      "answer": "B",
+      "pembahasan": "¬(p ∧ q) ≡ ¬p ∨ ¬q (hukum De Morgan)."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Logika Proposisi (Jika–Maka)",
+      "difficulty": 1,
+      "text": "Andi dinas ke Bandung atau ke Bogor minggu ini.\nAndi tidak dinas ke Bogor minggu ini.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Tidak dapat ditarik kesimpulan.",
+        "Andi dinas ke Bogor minggu depan.",
+        "Andi dinas ke Bandung minggu ini.",
+        "Andi tidak dinas ke mana pun.",
+        "Andi dinas ke Bandung dan Bogor."
+      ],
+      "answer": "C",
+      "pembahasan": "p ∨ q dan ¬q, maka p (silogisme disjungtif)."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Silogisme Kategoris",
+      "difficulty": 2,
+      "text": "Semua dosen di fakultas itu bergelar magister.\nSebagian dosen di fakultas itu adalah peneliti.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Sebagian dosen tidak bergelar magister.",
+        "Sebagian peneliti bergelar magister.",
+        "Tidak ada peneliti yang bergelar magister.",
+        "Semua peneliti bergelar magister.",
+        "Semua yang bergelar magister adalah dosen."
+      ],
+      "answer": "B",
+      "pembahasan": "Dosen yang juga peneliti pasti bergelar magister, jadi sebagian peneliti bergelar magister. Tentang peneliti lain tidak ada informasi."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Silogisme Kategoris",
+      "difficulty": 1,
+      "text": "Tidak ada ikan yang bernapas dengan paru-paru.\nLumba-lumba bernapas dengan paru-paru.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Lumba-lumba adalah ikan.",
+        "Sebagian ikan bernapas dengan paru-paru.",
+        "Tidak dapat ditarik kesimpulan.",
+        "Lumba-lumba hidup di darat.",
+        "Lumba-lumba bukan ikan."
+      ],
+      "answer": "E",
+      "pembahasan": "Semua ikan tidak berparu-paru; lumba-lumba berparu-paru, maka lumba-lumba bukan ikan."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Logika Proposisi (Jika–Maka)",
+      "difficulty": 3,
+      "text": "Jika lampu ruang server menyala, pasokan listrik tersedia.\nPasokan listrik tersedia.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Tidak dapat dipastikan apakah lampu ruang server menyala.",
+        "Ruang server sedang dipakai.",
+        "Lampu ruang server tidak menyala.",
+        "Jika lampu tidak menyala, listrik tidak tersedia.",
+        "Lampu ruang server menyala."
+      ],
+      "answer": "A",
+      "pembahasan": "p → q dan q tidak menghasilkan p (kesesatan 'menegaskan konsekuen'). Listrik bisa tersedia walau lampu mati."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Silogisme Kategoris",
+      "difficulty": 2,
+      "text": "Semua pelamar yang lolos tahap administrasi mengikuti wawancara.\nSebagian peserta wawancara diterima bekerja.\nDina lolos tahap administrasi.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Dina diterima bekerja.",
+        "Dina tidak mengikuti wawancara.",
+        "Dina tidak diterima bekerja.",
+        "Semua peserta wawancara lolos administrasi.",
+        "Dina mengikuti wawancara."
+      ],
+      "answer": "E",
+      "pembahasan": "Yang pasti hanya: Dina mengikuti wawancara. Karena hanya sebagian peserta wawancara diterima, belum pasti Dina diterima."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Kuantifikasi & Negasi",
+      "difficulty": 2,
+      "text": "Negasi dari \"Jika nilai TPA pelamar minimal 500, ia lolos seleksi berkas\" adalah ...",
+      "options": [
+        "Nilai TPA pelamar kurang dari 500 atau ia lolos seleksi berkas.",
+        "Jika pelamar tidak lolos seleksi berkas, nilai TPA-nya kurang dari 500.",
+        "Jika nilai TPA pelamar kurang dari 500, ia tidak lolos seleksi berkas.",
+        "Nilai TPA pelamar minimal 500, tetapi ia tidak lolos seleksi berkas.",
+        "Nilai TPA pelamar kurang dari 500 dan ia lolos seleksi berkas."
+      ],
+      "answer": "D",
+      "pembahasan": "¬(p → q) ≡ p ∧ ¬q."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Logika Proposisi (Jika–Maka)",
+      "difficulty": 3,
+      "text": "Pernyataan \"Pelamar dapat mendaftar hanya jika memiliki ijazah S1\" berarti ...",
+      "options": [
+        "Pelamar tanpa ijazah S1 dapat mendaftar.",
+        "Jika pelamar dapat mendaftar, ia memiliki ijazah S1.",
+        "Ijazah S1 tidak diperlukan untuk mendaftar.",
+        "Semua pemilik ijazah S1 pasti mendaftar.",
+        "Jika pelamar memiliki ijazah S1, ia dapat mendaftar."
+      ],
+      "answer": "B",
+      "pembahasan": "'p hanya jika q' berarti p → q: memiliki ijazah S1 adalah syarat perlu, belum tentu cukup."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Silogisme Kategoris",
+      "difficulty": 2,
+      "text": "Semua karyawan tetap mendapat asuransi kesehatan.\nTidak ada pemegang asuransi kesehatan yang membayar biaya rawat inap sendiri.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Karyawan tidak tetap membayar biaya rawat inap sendiri.",
+        "Sebagian karyawan tetap membayar biaya rawat inap sendiri.",
+        "Tidak dapat ditarik kesimpulan.",
+        "Tidak ada karyawan tetap yang membayar biaya rawat inap sendiri.",
+        "Semua yang tidak membayar biaya rawat inap adalah karyawan tetap."
+      ],
+      "answer": "D",
+      "pembahasan": "Semua A adalah B dan tidak ada B yang C, maka tidak ada A yang C. Tentang karyawan tidak tetap tidak ada informasi."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Silogisme Kategoris",
+      "difficulty": 2,
+      "text": "Sebagian mahasiswa gemar membaca.\nSemua yang gemar membaca berwawasan luas.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Sebagian mahasiswa berwawasan luas.",
+        "Semua mahasiswa berwawasan luas.",
+        "Mahasiswa yang tidak gemar membaca tidak berwawasan luas.",
+        "Semua yang berwawasan luas adalah mahasiswa.",
+        "Tidak ada mahasiswa yang berwawasan luas."
+      ],
+      "answer": "A",
+      "pembahasan": "Mahasiswa yang gemar membaca pasti berwawasan luas, jadi sebagian mahasiswa berwawasan luas. Mahasiswa lain belum tentu tidak berwawasan luas."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Logika Proposisi (Jika–Maka)",
+      "difficulty": 2,
+      "text": "Setiap kali listrik padam, rapat pimpinan ditunda.\nHari ini rapat pimpinan tidak ditunda.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Hari ini listrik tidak padam.",
+        "Rapat ditunda karena alasan lain.",
+        "Rapat pimpinan selalu ditunda.",
+        "Tidak dapat ditarik kesimpulan.",
+        "Hari ini listrik padam."
+      ],
+      "answer": "A",
+      "pembahasan": "'Setiap kali p, q' berarti p → q. ¬q, maka ¬p: listrik tidak padam."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Silogisme Kategoris",
+      "difficulty": 2,
+      "text": "Semua pegawai mengikuti apel pagi, kecuali yang sedang dinas luar.\nPak Hadi, seorang pegawai, tidak mengikuti apel pagi.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Pak Hadi sedang cuti.",
+        "Pak Hadi sedang dinas luar.",
+        "Pak Hadi terlambat.",
+        "Pak Hadi bukan pegawai.",
+        "Semua pegawai tidak mengikuti apel."
+      ],
+      "answer": "B",
+      "pembahasan": "Satu-satunya pengecualian adalah pegawai yang dinas luar. Pak Hadi pegawai yang tidak apel, maka ia sedang dinas luar."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Logika Proposisi (Jika–Maka)",
+      "difficulty": 3,
+      "text": "Jika anggaran disetujui, proyek dimulai.\nJika proyek dimulai, tenaga ahli direkrut.\nTenaga ahli tidak direkrut.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Anggaran tidak disetujui.",
+        "Tidak dapat ditarik kesimpulan.",
+        "Anggaran disetujui.",
+        "Proyek dimulai tanpa tenaga ahli.",
+        "Proyek dimulai, tetapi anggaran tidak disetujui."
+      ],
+      "answer": "A",
+      "pembahasan": "p → q → r dan ¬r, maka ¬q, lalu ¬p: anggaran tidak disetujui."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Kuantifikasi & Negasi",
+      "difficulty": 2,
+      "text": "Pernyataan \"Tidak benar bahwa semua kabupaten memiliki bandara\" setara dengan ...",
+      "options": [
+        "Sebagian besar kabupaten memiliki bandara.",
+        "Semua kabupaten tidak memiliki bandara.",
+        "Tidak ada kabupaten yang memiliki bandara.",
+        "Ada kabupaten yang tidak memiliki bandara.",
+        "Ada kabupaten yang memiliki bandara."
+      ],
+      "answer": "D",
+      "pembahasan": "¬(semua p adalah q) ≡ ada p yang bukan q."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Silogisme Kategoris",
+      "difficulty": 3,
+      "text": "Semua pelari maraton memiliki daya tahan tinggi.\nSebagian atlet bukan pelari maraton.\n\nKesimpulan yang tepat adalah ...",
+      "options": [
+        "Semua atlet memiliki daya tahan tinggi.",
+        "Tidak ada atlet yang memiliki daya tahan tinggi.",
+        "Sebagian atlet memiliki daya tahan tinggi.",
+        "Tidak dapat ditarik kesimpulan yang pasti tentang daya tahan atlet.",
+        "Sebagian atlet tidak memiliki daya tahan tinggi."
+      ],
+      "answer": "D",
+      "pembahasan": "Atlet yang bukan pelari maraton bisa saja tetap berdaya tahan tinggi, dan atlet lainnya belum tentu pelari maraton. Tidak ada kesimpulan yang pasti."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 2,
+      "text": "Enam delegasi — F, G, H, J, K, dan L — mempresentasikan proposal secara berurutan pada urutan 1 sampai 6, satu delegasi per urutan, dengan ketentuan:\n(1) G tampil lebih awal daripada H.\n(2) J tampil tepat setelah F.\n(3) K tidak tampil pertama maupun terakhir.\n(4) L tampil di urutan 4.\n\nDelegasi yang mungkin tampil terakhir adalah ...",
+      "options": [
+        "H",
+        "G",
+        "L",
+        "F",
+        "K"
+      ],
+      "answer": "A",
+      "pembahasan": "L di urutan 4 dan K tidak boleh terakhir; F tidak bisa terakhir karena J harus tepat setelahnya; G tidak bisa terakhir karena H harus setelah G. Susunan yang memenuhi semua syarat: F–J–G–L–K–H; F–J–K–L–G–H; G–F–J–L–K–H; G–H–K–L–F–J; G–K–H–L–F–J."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 3,
+      "text": "Enam delegasi — F, G, H, J, K, dan L — mempresentasikan proposal secara berurutan pada urutan 1 sampai 6, satu delegasi per urutan, dengan ketentuan:\n(1) G tampil lebih awal daripada H.\n(2) J tampil tepat setelah F.\n(3) K tidak tampil pertama maupun terakhir.\n(4) L tampil di urutan 4.\n\nJika K tampil di urutan 5, delegasi yang tampil terakhir adalah ...",
+      "options": [
+        "L",
+        "G",
+        "J",
+        "F",
+        "H"
+      ],
+      "answer": "E",
+      "pembahasan": "Dengan L di 4 dan K di 5, pasangan F–J harus di urutan 1–2 atau 2–3, sehingga urutan 6 diisi H (G harus sebelum H). Susunan yang memenuhi syarat soal ini: F–J–G–L–K–H; G–F–J–L–K–H."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 3,
+      "text": "Enam delegasi — F, G, H, J, K, dan L — mempresentasikan proposal secara berurutan pada urutan 1 sampai 6, satu delegasi per urutan, dengan ketentuan:\n(1) G tampil lebih awal daripada H.\n(2) J tampil tepat setelah F.\n(3) K tidak tampil pertama maupun terakhir.\n(4) L tampil di urutan 4.\n\nPernyataan yang PASTI benar adalah ...",
+      "options": [
+        "G tampil pertama.",
+        "J tampil sebelum L.",
+        "K tampil di urutan 3.",
+        "F tampil di urutan 1, 2, atau 5.",
+        "H tampil terakhir."
+      ],
+      "answer": "D",
+      "pembahasan": "Pasangan F–J butuh dua urutan berdampingan selain urutan 4, yaitu 1–2, 2–3, atau 5–6, sehingga F selalu di urutan 1, 2, atau 5. Susunan yang memenuhi semua syarat: F–J–G–L–K–H; F–J–K–L–G–H; G–F–J–L–K–H; G–H–K–L–F–J; G–K–H–L–F–J."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 3,
+      "text": "Enam delegasi — F, G, H, J, K, dan L — mempresentasikan proposal secara berurutan pada urutan 1 sampai 6, satu delegasi per urutan, dengan ketentuan:\n(1) G tampil lebih awal daripada H.\n(2) J tampil tepat setelah F.\n(3) K tidak tampil pertama maupun terakhir.\n(4) L tampil di urutan 4.\n\nPernyataan berikut mungkin benar, KECUALI ...",
+      "options": [
+        "G tampil di urutan 5.",
+        "J tampil di urutan 3.",
+        "H tampil di urutan 2.",
+        "K tampil di urutan 2.",
+        "G tampil di urutan 2."
+      ],
+      "answer": "E",
+      "pembahasan": "Bila G di urutan 2, urutan 1 hanya bisa diisi F (K tidak boleh pertama, H harus setelah G), padahal J harus tepat setelah F — bertabrakan dengan G. Susunan yang memenuhi semua syarat: F–J–G–L–K–H; F–J–K–L–G–H; G–F–J–L–K–H; G–H–K–L–F–J; G–K–H–L–F–J."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 2,
+      "text": "Enam delegasi — F, G, H, J, K, dan L — mempresentasikan proposal secara berurutan pada urutan 1 sampai 6, satu delegasi per urutan, dengan ketentuan:\n(1) G tampil lebih awal daripada H.\n(2) J tampil tepat setelah F.\n(3) K tidak tampil pertama maupun terakhir.\n(4) L tampil di urutan 4.\n\nJika G tampil di urutan 3, delegasi yang tampil pertama adalah ...",
+      "options": [
+        "K",
+        "L",
+        "F",
+        "H",
+        "J"
+      ],
+      "answer": "C",
+      "pembahasan": "G di 3 dan L di 4: pasangan F–J hanya muat di urutan 1–2. Susunan yang memenuhi syarat soal ini: F–J–G–L–K–H."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 2,
+      "text": "Enam pegawai — Ani, Bayu, Cici, Dodi, Eka, dan Fajar — duduk mengelilingi meja bundar dengan enam kursi bernomor 1 sampai 6 searah jarum jam (kursi 6 bersebelahan dengan kursi 1). Kursi yang berhadapan: 1–4, 2–5, dan 3–6. Ketentuannya:\n(1) Ani duduk di kursi 1.\n(2) Bayu duduk berhadapan dengan Ani.\n(3) Cici duduk bersebelahan dengan Bayu.\n(4) Dodi tidak duduk bersebelahan dengan Ani.\n(5) Eka duduk di kursi bernomor genap.\n\nPegawai yang PASTI duduk di kursi 2 atau kursi 6 adalah ...",
+      "options": [
+        "Eka",
+        "Cici",
+        "Bayu",
+        "Ani",
+        "Dodi"
+      ],
+      "answer": "A",
+      "pembahasan": "Eka harus di kursi genap, sedangkan kursi 4 milik Bayu; jadi Eka di kursi 2 atau 6. Susunan yang memenuhi semua syarat: kursi 1 Ani, kursi 2 Eka, kursi 3 Cici, kursi 4 Bayu, kursi 5 Dodi, kursi 6 Fajar; kursi 1 Ani, kursi 2 Eka, kursi 3 Dodi, kursi 4 Bayu, kursi 5 Cici, kursi 6 Fajar; kursi 1 Ani, kursi 2 Fajar, kursi 3 Cici, kursi 4 Bayu, kursi 5 Dodi, kursi 6 Eka; kursi 1 Ani, kursi 2 Fajar, kursi 3 Dodi, kursi 4 Bayu, kursi 5 Cici, kursi 6 Eka."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 2,
+      "text": "Enam pegawai — Ani, Bayu, Cici, Dodi, Eka, dan Fajar — duduk mengelilingi meja bundar dengan enam kursi bernomor 1 sampai 6 searah jarum jam (kursi 6 bersebelahan dengan kursi 1). Kursi yang berhadapan: 1–4, 2–5, dan 3–6. Ketentuannya:\n(1) Ani duduk di kursi 1.\n(2) Bayu duduk berhadapan dengan Ani.\n(3) Cici duduk bersebelahan dengan Bayu.\n(4) Dodi tidak duduk bersebelahan dengan Ani.\n(5) Eka duduk di kursi bernomor genap.\n\nPegawai yang duduk berhadapan dengan Cici adalah ...",
+      "options": [
+        "Ani atau Bayu",
+        "Eka atau Fajar",
+        "Bayu",
+        "Ani",
+        "Dodi"
+      ],
+      "answer": "B",
+      "pembahasan": "Cici di kursi 3 atau 5 (di samping Bayu). Di hadapannya kursi 6 atau 2, yang selalu diisi Eka atau Fajar. Susunan yang memenuhi semua syarat: kursi 1 Ani, kursi 2 Eka, kursi 3 Cici, kursi 4 Bayu, kursi 5 Dodi, kursi 6 Fajar; kursi 1 Ani, kursi 2 Eka, kursi 3 Dodi, kursi 4 Bayu, kursi 5 Cici, kursi 6 Fajar; kursi 1 Ani, kursi 2 Fajar, kursi 3 Cici, kursi 4 Bayu, kursi 5 Dodi, kursi 6 Eka; kursi 1 Ani, kursi 2 Fajar, kursi 3 Dodi, kursi 4 Bayu, kursi 5 Cici, kursi 6 Eka."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 3,
+      "text": "Enam pegawai — Ani, Bayu, Cici, Dodi, Eka, dan Fajar — duduk mengelilingi meja bundar dengan enam kursi bernomor 1 sampai 6 searah jarum jam (kursi 6 bersebelahan dengan kursi 1). Kursi yang berhadapan: 1–4, 2–5, dan 3–6. Ketentuannya:\n(1) Ani duduk di kursi 1.\n(2) Bayu duduk berhadapan dengan Ani.\n(3) Cici duduk bersebelahan dengan Bayu.\n(4) Dodi tidak duduk bersebelahan dengan Ani.\n(5) Eka duduk di kursi bernomor genap.\n\nJika Eka duduk di kursi 2, pernyataan yang PASTI benar adalah ...",
+      "options": [
+        "Dodi duduk bersebelahan dengan Eka.",
+        "Fajar duduk di kursi 6.",
+        "Cici duduk di kursi 3.",
+        "Dodi duduk di kursi 5.",
+        "Cici duduk berhadapan dengan Eka."
+      ],
+      "answer": "B",
+      "pembahasan": "Sisa kursi 3, 5, 6 untuk Cici, Dodi, Fajar. Dodi tidak boleh di kursi 6 (bersebelahan dengan Ani) dan Cici harus di samping Bayu, sehingga Fajar pasti di kursi 6. Susunan yang memenuhi syarat soal ini: kursi 1 Ani, kursi 2 Eka, kursi 3 Cici, kursi 4 Bayu, kursi 5 Dodi, kursi 6 Fajar; kursi 1 Ani, kursi 2 Eka, kursi 3 Dodi, kursi 4 Bayu, kursi 5 Cici, kursi 6 Fajar."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 3,
+      "text": "Enam pegawai — Ani, Bayu, Cici, Dodi, Eka, dan Fajar — duduk mengelilingi meja bundar dengan enam kursi bernomor 1 sampai 6 searah jarum jam (kursi 6 bersebelahan dengan kursi 1). Kursi yang berhadapan: 1–4, 2–5, dan 3–6. Ketentuannya:\n(1) Ani duduk di kursi 1.\n(2) Bayu duduk berhadapan dengan Ani.\n(3) Cici duduk bersebelahan dengan Bayu.\n(4) Dodi tidak duduk bersebelahan dengan Ani.\n(5) Eka duduk di kursi bernomor genap.\n\nJika Dodi duduk di kursi 3, pernyataan yang PASTI benar adalah ...",
+      "options": [
+        "Fajar duduk di kursi 6.",
+        "Fajar duduk berhadapan dengan Cici.",
+        "Cici duduk di kursi 5.",
+        "Eka duduk di kursi 2.",
+        "Eka duduk bersebelahan dengan Dodi."
+      ],
+      "answer": "C",
+      "pembahasan": "Cici harus di samping Bayu; kursi 3 sudah diisi Dodi, jadi Cici di kursi 5. Eka dan Fajar bisa bertukar di kursi 2 dan 6. Susunan yang memenuhi syarat soal ini: kursi 1 Ani, kursi 2 Eka, kursi 3 Dodi, kursi 4 Bayu, kursi 5 Cici, kursi 6 Fajar; kursi 1 Ani, kursi 2 Fajar, kursi 3 Dodi, kursi 4 Bayu, kursi 5 Cici, kursi 6 Eka."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 3,
+      "text": "Enam pegawai — Ani, Bayu, Cici, Dodi, Eka, dan Fajar — duduk mengelilingi meja bundar dengan enam kursi bernomor 1 sampai 6 searah jarum jam (kursi 6 bersebelahan dengan kursi 1). Kursi yang berhadapan: 1–4, 2–5, dan 3–6. Ketentuannya:\n(1) Ani duduk di kursi 1.\n(2) Bayu duduk berhadapan dengan Ani.\n(3) Cici duduk bersebelahan dengan Bayu.\n(4) Dodi tidak duduk bersebelahan dengan Ani.\n(5) Eka duduk di kursi bernomor genap.\n\nBanyak susunan tempat duduk yang memenuhi semua ketentuan adalah ...",
+      "options": [
+        "2",
+        "8",
+        "3",
+        "6",
+        "4"
+      ],
+      "answer": "E",
+      "pembahasan": "Cici dan Dodi selalu menempati kursi 3 dan 5 (2 cara), Eka dan Fajar menempati kursi 2 dan 6 (2 cara): 2 × 2 = 4. Susunan yang memenuhi semua syarat: kursi 1 Ani, kursi 2 Eka, kursi 3 Cici, kursi 4 Bayu, kursi 5 Dodi, kursi 6 Fajar; kursi 1 Ani, kursi 2 Eka, kursi 3 Dodi, kursi 4 Bayu, kursi 5 Cici, kursi 6 Fajar; kursi 1 Ani, kursi 2 Fajar, kursi 3 Cici, kursi 4 Bayu, kursi 5 Dodi, kursi 6 Eka; kursi 1 Ani, kursi 2 Fajar, kursi 3 Dodi, kursi 4 Bayu, kursi 5 Cici, kursi 6 Eka."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 2,
+      "text": "Tujuh pegawai — P, Q, R, S, T, U, dan V — ditugaskan ke tiga kota: Medan (3 orang), Makassar (2 orang), dan Manado (2 orang). Setiap pegawai ditugaskan ke tepat satu kota dengan ketentuan:\n(1) P dan Q tidak ditugaskan ke kota yang sama.\n(2) R ditugaskan ke Medan.\n(3) S dan T ditugaskan ke kota yang sama.\n(4) U tidak ditugaskan ke Manado.\n(5) Jika P ditugaskan ke Medan, V ditugaskan ke Makassar.\n\nJika S dan T ditugaskan ke Medan, pernyataan yang PASTI benar adalah ...",
+      "options": [
+        "P ditugaskan ke Makassar.",
+        "P ditugaskan ke Medan.",
+        "V ditugaskan ke Makassar.",
+        "U ditugaskan ke Makassar.",
+        "Q ditugaskan ke Manado."
+      ],
+      "answer": "D",
+      "pembahasan": "Medan penuh oleh R, S, T. U tidak boleh di Manado, maka U pasti di Makassar. Susunan yang memenuhi syarat soal ini: Medan RST, Makassar PU, Manado QV; Medan RST, Makassar QU, Manado PV."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 2,
+      "text": "Tujuh pegawai — P, Q, R, S, T, U, dan V — ditugaskan ke tiga kota: Medan (3 orang), Makassar (2 orang), dan Manado (2 orang). Setiap pegawai ditugaskan ke tepat satu kota dengan ketentuan:\n(1) P dan Q tidak ditugaskan ke kota yang sama.\n(2) R ditugaskan ke Medan.\n(3) S dan T ditugaskan ke kota yang sama.\n(4) U tidak ditugaskan ke Manado.\n(5) Jika P ditugaskan ke Medan, V ditugaskan ke Makassar.\n\nJika V ditugaskan ke Medan, pegawai yang ditugaskan ke Makassar adalah ...",
+      "options": [
+        "S dan T",
+        "Q dan V",
+        "P dan U",
+        "Q dan U",
+        "P dan V"
+      ],
+      "answer": "C",
+      "pembahasan": "V di Medan berarti P tidak di Medan (ketentuan 5). Medan berisi R, V, dan satu orang lagi; S–T harus sekota sehingga mengisi Manado, dan U tidak boleh di Manado. Susunan yang memenuhi syarat soal ini: Medan QRV, Makassar PU, Manado ST."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 3,
+      "text": "Tujuh pegawai — P, Q, R, S, T, U, dan V — ditugaskan ke tiga kota: Medan (3 orang), Makassar (2 orang), dan Manado (2 orang). Setiap pegawai ditugaskan ke tepat satu kota dengan ketentuan:\n(1) P dan Q tidak ditugaskan ke kota yang sama.\n(2) R ditugaskan ke Medan.\n(3) S dan T ditugaskan ke kota yang sama.\n(4) U tidak ditugaskan ke Manado.\n(5) Jika P ditugaskan ke Medan, V ditugaskan ke Makassar.\n\nPernyataan berikut yang MUNGKIN benar adalah ...",
+      "options": [
+        "P dan Q ditugaskan ke Makassar.",
+        "R ditugaskan ke Manado.",
+        "Q dan U ditugaskan ke Makassar.",
+        "S dan U ditugaskan ke kota yang sama.",
+        "P dan V ditugaskan ke Medan."
+      ],
+      "answer": "C",
+      "pembahasan": "P dan V tidak bisa sama-sama di Medan (ketentuan 5), R pasti di Medan, P dan Q tidak boleh sekota, dan S–T (berdua) tidak pernah bisa sekota dengan U karena kapasitas kota. Susunan yang memenuhi semua syarat: Medan PRU, Makassar QV, Manado ST; Medan QRU, Makassar PV, Manado ST; Medan QRV, Makassar PU, Manado ST; Medan RST, Makassar PU, Manado QV; Medan QRU, Makassar ST, Manado PV; Medan RST, Makassar QU, Manado PV."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 3,
+      "text": "Tujuh pegawai — P, Q, R, S, T, U, dan V — ditugaskan ke tiga kota: Medan (3 orang), Makassar (2 orang), dan Manado (2 orang). Setiap pegawai ditugaskan ke tepat satu kota dengan ketentuan:\n(1) P dan Q tidak ditugaskan ke kota yang sama.\n(2) R ditugaskan ke Medan.\n(3) S dan T ditugaskan ke kota yang sama.\n(4) U tidak ditugaskan ke Manado.\n(5) Jika P ditugaskan ke Medan, V ditugaskan ke Makassar.\n\nJika P ditugaskan ke Manado, pernyataan yang PASTI benar adalah ...",
+      "options": [
+        "Q ditugaskan ke Medan.",
+        "U ditugaskan ke Medan.",
+        "S ditugaskan ke Makassar.",
+        "T ditugaskan ke Medan.",
+        "V ditugaskan ke Manado."
+      ],
+      "answer": "E",
+      "pembahasan": "Manado berisi P dan satu orang lagi. S–T harus berdua dan U tidak boleh di Manado; Q tidak boleh sekota dengan P; R di Medan. Yang tersisa untuk Manado hanya V. Susunan yang memenuhi syarat soal ini: Medan QRU, Makassar ST, Manado PV; Medan RST, Makassar QU, Manado PV."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 3,
+      "text": "Tujuh pegawai — P, Q, R, S, T, U, dan V — ditugaskan ke tiga kota: Medan (3 orang), Makassar (2 orang), dan Manado (2 orang). Setiap pegawai ditugaskan ke tepat satu kota dengan ketentuan:\n(1) P dan Q tidak ditugaskan ke kota yang sama.\n(2) R ditugaskan ke Medan.\n(3) S dan T ditugaskan ke kota yang sama.\n(4) U tidak ditugaskan ke Manado.\n(5) Jika P ditugaskan ke Medan, V ditugaskan ke Makassar.\n\nBanyak kemungkinan penugasan yang memenuhi semua ketentuan adalah ...",
+      "options": [
+        "4",
+        "3",
+        "8",
+        "5",
+        "6"
+      ],
+      "answer": "E",
+      "pembahasan": "Hitung dengan mendaftar semua kemungkinan. Susunan yang memenuhi semua syarat: Medan PRU, Makassar QV, Manado ST; Medan QRU, Makassar PV, Manado ST; Medan QRV, Makassar PU, Manado ST; Medan RST, Makassar PU, Manado QV; Medan QRU, Makassar ST, Manado PV; Medan RST, Makassar QU, Manado PV."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 2,
+      "text": "Sebuah kantor menjadwalkan lima kegiatan — rapat, pelatihan, audit, kunjungan, dan seminar — pada hari Senin sampai Jumat, satu kegiatan per hari, dengan ketentuan:\n(1) Audit dilaksanakan setelah rapat.\n(2) Seminar tidak dilaksanakan pada hari Senin maupun Jumat.\n(3) Kunjungan dilaksanakan tepat sehari sebelum pelatihan.\n\nKegiatan yang MUNGKIN dilaksanakan pada hari Senin adalah ...",
+      "options": [
+        "Audit atau pelatihan",
+        "Rapat",
+        "Audit",
+        "Seminar",
+        "Pelatihan"
+      ],
+      "answer": "B",
+      "pembahasan": "Audit harus setelah rapat, pelatihan harus setelah kunjungan, dan seminar tidak boleh hari Senin. Senin hanya bisa rapat atau kunjungan. Susunan yang memenuhi semua syarat: Senin rapat, Selasa audit, Rabu seminar, Kamis kunjungan, Jumat pelatihan; Senin rapat, Selasa kunjungan, Rabu pelatihan, Kamis seminar, Jumat audit; Senin rapat, Selasa seminar, Rabu audit, Kamis kunjungan, Jumat pelatihan; Senin rapat, Selasa seminar, Rabu kunjungan, Kamis pelatihan, Jumat audit; Senin kunjungan, Selasa pelatihan, Rabu rapat, Kamis seminar, Jumat audit; Senin kunjungan, Selasa pelatihan, Rabu seminar, Kamis rapat, Jumat audit."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 2,
+      "text": "Sebuah kantor menjadwalkan lima kegiatan — rapat, pelatihan, audit, kunjungan, dan seminar — pada hari Senin sampai Jumat, satu kegiatan per hari, dengan ketentuan:\n(1) Audit dilaksanakan setelah rapat.\n(2) Seminar tidak dilaksanakan pada hari Senin maupun Jumat.\n(3) Kunjungan dilaksanakan tepat sehari sebelum pelatihan.\n\nJika rapat dilaksanakan hari Rabu, seminar dilaksanakan hari ...",
+      "options": [
+        "Selasa",
+        "Rabu",
+        "Senin",
+        "Jumat",
+        "Kamis"
+      ],
+      "answer": "E",
+      "pembahasan": "Rapat Rabu → audit Kamis atau Jumat; pasangan kunjungan–pelatihan butuh dua hari berurutan, yaitu Senin–Selasa. Seminar tidak boleh Jumat, jadi seminar Kamis dan audit Jumat. Susunan yang memenuhi syarat soal ini: Senin kunjungan, Selasa pelatihan, Rabu rapat, Kamis seminar, Jumat audit."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 3,
+      "text": "Sebuah kantor menjadwalkan lima kegiatan — rapat, pelatihan, audit, kunjungan, dan seminar — pada hari Senin sampai Jumat, satu kegiatan per hari, dengan ketentuan:\n(1) Audit dilaksanakan setelah rapat.\n(2) Seminar tidak dilaksanakan pada hari Senin maupun Jumat.\n(3) Kunjungan dilaksanakan tepat sehari sebelum pelatihan.\n\nPernyataan yang PASTI benar adalah ...",
+      "options": [
+        "Rapat dilaksanakan hari Senin.",
+        "Kunjungan dilaksanakan hari Kamis.",
+        "Seminar dilaksanakan hari Rabu.",
+        "Audit dilaksanakan hari Selasa, Rabu, atau Jumat.",
+        "Audit dilaksanakan hari Jumat."
+      ],
+      "answer": "D",
+      "pembahasan": "Audit tidak bisa hari Senin (harus setelah rapat). Audit hari Kamis juga mustahil: Jumat harus diisi pelatihan, sehingga kunjungan Kamis — bertabrakan. Susunan yang memenuhi semua syarat: Senin rapat, Selasa audit, Rabu seminar, Kamis kunjungan, Jumat pelatihan; Senin rapat, Selasa kunjungan, Rabu pelatihan, Kamis seminar, Jumat audit; Senin rapat, Selasa seminar, Rabu audit, Kamis kunjungan, Jumat pelatihan; Senin rapat, Selasa seminar, Rabu kunjungan, Kamis pelatihan, Jumat audit; Senin kunjungan, Selasa pelatihan, Rabu rapat, Kamis seminar, Jumat audit; Senin kunjungan, Selasa pelatihan, Rabu seminar, Kamis rapat, Jumat audit."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 3,
+      "text": "Sebuah kantor menjadwalkan lima kegiatan — rapat, pelatihan, audit, kunjungan, dan seminar — pada hari Senin sampai Jumat, satu kegiatan per hari, dengan ketentuan:\n(1) Audit dilaksanakan setelah rapat.\n(2) Seminar tidak dilaksanakan pada hari Senin maupun Jumat.\n(3) Kunjungan dilaksanakan tepat sehari sebelum pelatihan.\n\nJika audit dilaksanakan hari Jumat, banyak kemungkinan jadwal adalah ...",
+      "options": [
+        "4",
+        "6",
+        "2",
+        "5",
+        "3"
+      ],
+      "answer": "A",
+      "pembahasan": "Senin–Kamis diisi rapat, seminar, dan pasangan kunjungan–pelatihan dengan seminar bukan Senin. Hitung semua susunannya. Susunan yang memenuhi syarat soal ini: Senin rapat, Selasa kunjungan, Rabu pelatihan, Kamis seminar, Jumat audit; Senin rapat, Selasa seminar, Rabu kunjungan, Kamis pelatihan, Jumat audit; Senin kunjungan, Selasa pelatihan, Rabu rapat, Kamis seminar, Jumat audit; Senin kunjungan, Selasa pelatihan, Rabu seminar, Kamis rapat, Jumat audit."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Analitis",
+      "difficulty": 2,
+      "text": "Sebuah kantor menjadwalkan lima kegiatan — rapat, pelatihan, audit, kunjungan, dan seminar — pada hari Senin sampai Jumat, satu kegiatan per hari, dengan ketentuan:\n(1) Audit dilaksanakan setelah rapat.\n(2) Seminar tidak dilaksanakan pada hari Senin maupun Jumat.\n(3) Kunjungan dilaksanakan tepat sehari sebelum pelatihan.\n\nJadwal berikut mungkin terjadi, KECUALI ...",
+      "options": [
+        "Kunjungan pada hari Rabu",
+        "Audit pada hari Senin",
+        "Pelatihan pada hari Selasa",
+        "Rapat pada hari Kamis",
+        "Seminar pada hari Selasa"
+      ],
+      "answer": "B",
+      "pembahasan": "Audit harus setelah rapat, sehingga tidak mungkin dilaksanakan pada hari pertama. Susunan yang memenuhi semua syarat: Senin rapat, Selasa audit, Rabu seminar, Kamis kunjungan, Jumat pelatihan; Senin rapat, Selasa kunjungan, Rabu pelatihan, Kamis seminar, Jumat audit; Senin rapat, Selasa seminar, Rabu audit, Kamis kunjungan, Jumat pelatihan; Senin rapat, Selasa seminar, Rabu kunjungan, Kamis pelatihan, Jumat audit; Senin kunjungan, Selasa pelatihan, Rabu rapat, Kamis seminar, Jumat audit; Senin kunjungan, Selasa pelatihan, Rabu seminar, Kamis rapat, Jumat audit."
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 1,
+      "text": "Gambar manakah yang merupakan lanjutan pola berikut?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "C",
+      "pembahasan": "Panah berputar 45° searah jarum jam setiap langkah: 0°, 45°, 90°, 135°, lalu 180°. Perhatikan bendera di ekor — gambar yang dicerminkan tidak sama.",
+      "image": "/img/tpa/oto1/g01.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 1,
+      "text": "Gambar manakah yang merupakan lanjutan pola berikut?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "A",
+      "pembahasan": "Banyak titik bertambah 2: 1, 3, 5, 7, lalu 9.",
+      "image": "/img/tpa/oto1/g02.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 2,
+      "text": "Gambar manakah yang merupakan lanjutan pola berikut?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "D",
+      "pembahasan": "Titik hitam berpindah ke sudut berikutnya searah jarum jam (atas → kanan bawah → kiri bawah → atas), lalu kanan bawah. Segitiga tetap tidak diarsir.",
+      "image": "/img/tpa/oto1/g03.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 1,
+      "text": "Gambar manakah yang merupakan lanjutan pola berikut?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "B",
+      "pembahasan": "Banyak sisi bertambah satu: segitiga, segi empat, segi lima, segi enam, lalu segi tujuh tanpa arsiran.",
+      "image": "/img/tpa/oto1/g04.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 1,
+      "text": "Gambar manakah yang merupakan lanjutan pola berikut?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "E",
+      "pembahasan": "Kuadran hitam berputar searah jarum jam: kiri atas → kanan atas → kanan bawah → kiri bawah, lalu kembali ke kiri atas.",
+      "image": "/img/tpa/oto1/g05.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 2,
+      "text": "Gambar manakah yang merupakan lanjutan pola berikut?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "B",
+      "pembahasan": "Setiap langkah ditambah satu jari-jari berjarak 45° searah jarum jam: 1, 2, 3, 4, lalu 5 jari-jari yang berdampingan.",
+      "image": "/img/tpa/oto1/g06.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 2,
+      "text": "Gambar manakah yang merupakan lanjutan pola berikut?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "D",
+      "pembahasan": "Dua pola berjalan bersamaan: panah berputar 90° searah jarum jam dan warnanya bergantian hitam–putih. Setelah 270° (putih) berikutnya 0° (hitam).",
+      "image": "/img/tpa/oto1/g07.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 2,
+      "text": "Gambar manakah yang merupakan lanjutan pola berikut?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "A",
+      "pembahasan": "Setiap langkah satu kuadran hitam hilang searah jarum jam (kiri atas, lalu kanan atas, lalu kanan bawah). Setelah hanya kiri bawah tersisa, berikutnya kosong.",
+      "image": "/img/tpa/oto1/g08.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 3,
+      "text": "Gambar manakah yang BERBEDA dari yang lain?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "C",
+      "pembahasan": "Empat gambar adalah panah yang sama diputar. Satu gambar adalah bayangan cerminnya — bendera ekornya berada di sisi berlawanan.",
+      "image": "/img/tpa/oto1/g09.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 1,
+      "text": "Gambar manakah yang BERBEDA dari yang lain?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "E",
+      "pembahasan": "Empat gambar adalah segi empat beraturan yang diputar, satu gambar adalah segi lima.",
+      "image": "/img/tpa/oto1/g10.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 1,
+      "text": "Gambar manakah yang BERBEDA dari yang lain?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "A",
+      "pembahasan": "Empat kotak berisi titik berjumlah genap (2, 4, 6, 8); satu kotak berisi 5 titik (ganjil).",
+      "image": "/img/tpa/oto1/g11.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 2,
+      "text": "Gambar manakah yang BERBEDA dari yang lain?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "C",
+      "pembahasan": "Empat gambar memiliki dua kuadran hitam yang saling berseberangan secara diagonal; satu gambar kuadran hitamnya bersebelahan.",
+      "image": "/img/tpa/oto1/g12.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 2,
+      "text": "Gambar manakah yang BERBEDA dari yang lain?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "E",
+      "pembahasan": "Empat segitiga tidak diarsir; satu segitiga diarsir abu-abu (posisi titik hanya akibat putaran).",
+      "image": "/img/tpa/oto1/g13.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 2,
+      "text": "Gambar manakah yang BERBEDA dari yang lain?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "B",
+      "pembahasan": "Empat lingkaran memiliki jari-jari berjumlah ganjil (3, 5, 7, 9) yang membagi lingkaran sama besar; satu lingkaran memiliki 4 jari-jari.",
+      "image": "/img/tpa/oto1/g14.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 1,
+      "text": "Gambar manakah yang tepat untuk mengisi kotak bertanda tanya?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "D",
+      "pembahasan": "Setiap kolom memiliki bentuk yang sama (lingkaran, persegi, segitiga) dan setiap baris memiliki arsiran yang sama (hitam, putih, abu). Kotak kanan bawah: segitiga abu-abu.",
+      "image": "/img/tpa/oto1/g15.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 2,
+      "text": "Gambar manakah yang tepat untuk mengisi kotak bertanda tanya?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "D",
+      "pembahasan": "Setiap baris dan setiap kolom berisi tepat satu lingkaran, satu persegi, dan satu segitiga (seperti sudoku). Baris ketiga sudah punya segitiga dan lingkaran, jadi yang kurang persegi.",
+      "image": "/img/tpa/oto1/g16.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 1,
+      "text": "Gambar manakah yang tepat untuk mengisi kotak bertanda tanya?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "A",
+      "pembahasan": "Ke kanan, jumlah bentuk bertambah (1, 2, 3); setiap baris memakai satu jenis bentuk. Baris ketiga: tiga segitiga hitam.",
+      "image": "/img/tpa/oto1/g17.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 2,
+      "text": "Gambar manakah yang tepat untuk mengisi kotak bertanda tanya?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "E",
+      "pembahasan": "Setiap baris memakai satu bentuk, dan arsiran bergeser satu langkah setiap kolom sehingga tiap baris berisi hitam, putih, dan abu tepat sekali. Baris ketiga sudah berisi segitiga abu dan segitiga hitam, jadi yang kurang segitiga putih.",
+      "image": "/img/tpa/oto1/g18.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 3,
+      "text": "Gambar manakah yang tepat untuk mengisi kotak bertanda tanya?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "C",
+      "pembahasan": "Setiap kolom memakai satu bentuk (lingkaran, persegi, segitiga). Jumlah bentuk 1, 2, 3 muncul tepat sekali di setiap baris dan kolom. Kolom ketiga sudah berisi 3 dan 1, jadi yang kurang dua segitiga.",
+      "image": "/img/tpa/oto1/g19.png",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-tpa-bappenas-03",
+      "subject": "Kemampuan Penalaran",
+      "subtopic": "Penalaran Gambar",
+      "difficulty": 3,
+      "text": "Gambar manakah yang tepat untuk mengisi kotak bertanda tanya?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "answer": "B",
+      "pembahasan": "Kuadran hitam bergeser satu langkah searah jarum jam setiap ke kanan dan setiap ke bawah. Kotak kanan bawah bergeser empat langkah dari kiri atas = kembali ke kiri atas.",
+      "image": "/img/tpa/oto1/g20.png",
+      "noShuffle": true
+    }
+  ]
+}

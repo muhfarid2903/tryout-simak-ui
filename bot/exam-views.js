@@ -222,7 +222,7 @@ export function examResultView(r, comp, exam, { timedOut = false, report = null 
   if (r.scale && r.scaled) {
     const [lo, hi] = TSRules.scaleRange(r.scale), name = esc(r.program || "ujian");
     if (r.scaled.total != null) lines.push(`📏 Skor ${name} tryout ini: <b>${r.scaled.total}</b> (skala ${lo}–${hi})`);
-    if (r.scale.type === "toefl-itp" && r.scaled.total == null && Object.keys(r.scaled.parts || {}).length)
+    if (TSRules.isSectioned(r.scale) && r.scaled.total == null && Object.keys(r.scaled.parts || {}).length)
       lines.push(`<i>Total ${lo}–${hi} butuh ketiga bagian; paket ini tanpa ${(r.scaled.missing || []).map(secName).join(", ")}.</i>`);
   }
   const partOf = (s) => (r.scaled && r.scaled.parts && r.scaled.parts[s] != null ? ` · skor ${r.scaled.parts[s]}` : "");
@@ -257,10 +257,10 @@ export function estimateLines(rep, { title, parts: showParts = true } = {}) {
   const e = rep.estimate, out = [];
   if (!e) return out;
   out.push(`${title || "🎯 Perkiraan tes"}: <b>${fmtVal(rep, e.value)}</b> (${fmtVal(rep, e.lo)}–${fmtVal(rep, e.hi)}) · ${CONF[e.confidence]}`);
-  if (rep.scaleType === "toefl-itp") {
+  if (rep.sectioned) {
     const parts = rep.sections.filter(x => SHORT_SEC[x.subject]).map(x => `${secName(x.subject)} ${x.value != null ? x.value : "?"}`);
     if (showParts) out.push(parts.join(" · "));
-    if (e.missing.length) out.push(`<i>${e.missing.map(secName).join(", ")} belum pernah diukur → diisi rata-rata bagian lain. Kerjakan Simulasi ITP agar perkiraan lengkap.</i>`);
+    if (e.missing.length) out.push(`<i>${e.missing.map(secName).join(", ")} belum pernah diukur → diisi rata-rata bagian lain. Kerjakan simulasi lengkap agar perkiraan lengkap.</i>`);
   } else {
     const parts = rep.sections.filter(x => x.acc != null).map(x => `${secName(x.subject)} ${x.acc}%`);
     if (showParts && parts.length > 1) out.push(`Akurasi: ${parts.join(" · ")}`);
@@ -283,7 +283,7 @@ export function raporView(reports, { activeProgram = "" } = {}) {
     const trend = rep.trend.filter(v => v != null);
     const last = rep.last && rep.last.value != null ? `Tryout terakhir: <b>${fmtVal(rep, rep.last.value)}</b>${trend.length > 1 ? ` · tren ${trend.map(v => fmtVal(rep, v)).join(" → ")}` : ""}` : null;
     if (last) lines.push(last);
-    else if (rep.attempts) lines.push(`${rep.attempts}× tryout${rep.scaleType === "toefl-itp" ? " (belum ada tryout ketiga bagian)" : ""}`);
+    else if (rep.attempts) lines.push(`${rep.attempts}× tryout${rep.sectioned ? " (belum ada tryout lengkap semua bagian)" : ""}`);
     else lines.push("Belum tryout — perkiraan dari latihan.");
     lines.push(...estimateLines(rep, { title: "🎯 Perkiraan tes" }));
   });

@@ -19,7 +19,7 @@ function programOf(p) { return (p && p.program) ? p.program : PROGRAM_OTHER; }
 // Opsional per ruangan (dibaca lewat roomScoring/roomScale/roomExamName, fallback ke perilaku SIMAK):
 //   examName  — nama ujian di teks UI ("Tanggal ujian TPA Bappenas")
 //   scoring   — aturan nilai { correct, wrong, empty } (bawaan SCORE = +4/−1/0)
-//   scale     — skala skor ujian asli: { type:"linear", min, max } | { type:"toefl-itp", sections:{ nama:[lo,hi] } }
+//   scale     — skala skor ujian asli: { type:"linear", min, max } | { type:"toefl-itp"|"sections", sections:{ nama:[lo,hi] } } (total = Σ × 10/3)
 //   blueprint — [{ subject, n, minutes }] format ujian asli (target tempo, ringkasan format)
 //   options   — jumlah opsi per soal (validator impor)
 //   defaultTarget — target skor bawaan pada skala ruangan
@@ -3425,7 +3425,7 @@ function renderResult(r) {
   if (scale && sc && sc.total != null) {
     // Skor tryout INI pada skala ruangan; rentang & perkiraan tes sungguhan ada di kartu di bawahnya.
     const tgt = T == null ? "" : sc.total >= T ? ` · target ${T} tercapai ✓` : ` · kurang ${T - sc.total} dari target ${T}`;
-    const parts = scale.type === "toefl-itp" ? Object.entries(sc.parts).map(([k, v]) => `${secShort(k)} ${v}`).join(" · ") + " · " : "";
+    const parts = TSRules.isSectioned(scale) ? Object.entries(sc.parts).map(([k, v]) => `${secShort(k)} ${v}`).join(" · ") + " · " : "";
     heroTop.push(el("div", {}, `Skor ${roomExamName(r.program)} tryout ini`), bigCount(sc.total),
       el("div", {}, `skala ${TSRules.scaleRange(scale).join("–")}${tgt}`),
       el("div", { class: "hero-note" }, `${parts}${r.correct} benar dari ${nTotal} soal · estimasi, bukan skor resmi`));
@@ -3724,15 +3724,15 @@ function estimateCard(rep, { title = "Perkiraan Skor Tes Sungguhan", detail = tr
     ]),
     el("div", { class: "meter my-10" }, [el("div", { class: "meter-fill " + band.tone, style: `width:${e.pct}%` })]),
   ]);
-  if (detail && rep.scaleType === "toefl-itp")
+  if (detail && rep.sectioned)
     card.appendChild(el("div", { class: "part-scores" }, rep.sections.filter(x => SEC_SHORT[x.subject]).map(x =>
       el("div", {}, [el("b", {}, x.value != null ? String(x.value) : "?"), secShort(x.subject)]))));
   else if (detail) {
     const parts = rep.sections.filter(x => x.acc != null);
     if (parts.length > 1) card.appendChild(el("p", { class: "q-meta m-0" }, "Akurasi per bagian: " + parts.map(x => `${secShort(x.subject)} ${x.acc}%`).join(" · ")));
   }
-  if (e.missing.length) card.appendChild(el("p", { class: "q-meta" }, rep.scaleType === "toefl-itp"
-    ? `${e.missing.map(secShort).join(", ")} belum pernah diukur → sementara diisi rata-rata bagian lain. Kerjakan Simulasi ITP agar perkiraan lengkap.`
+  if (e.missing.length) card.appendChild(el("p", { class: "q-meta" }, rep.sectioned
+    ? `${e.missing.map(secShort).join(", ")} belum pernah diukur → sementara diisi rata-rata bagian lain. Kerjakan simulasi lengkap agar perkiraan lengkap.`
     : `Belum ada data: ${e.missing.map(secShort).join(", ")}.`));
   const tail = [];
   if (rep.target) tail.push(rep.target.gap <= 0 ? `Target ${rep.target.value}${u} tercapai ✓` : `Kurang ${rep.target.gap}${u || " poin"} dari target ${rep.target.value}${u}`);
