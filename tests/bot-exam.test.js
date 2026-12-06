@@ -102,7 +102,9 @@ test("tampilan tryout: kartu, daftar soal, konfirmasi, pembahasan — aman untuk
   }
   exam.si = 0; exam.qi = 0;
   const intro = X.tryoutIntroView(L, L.examPackages()[1].pkg, 1);
-  assert.match(intro.text, /2 sesi/);
+  assert.match(intro.text, /^📝 <b>Paket Latihan 2<\/b> · /);
+  assert.match(intro.text, /2\) Reading Comprehension — 10 soal · 11 mnt/);
+  assert.equal((intro.text.match(/TOEFL Bappenas/g) || []).length, 1); // nama ruangan tidak berulang
   const items = L.examResult(exam).items;
   const rv = X.examReviewView(L, exam, items, { filter: "a", page: 0 });
   rv.messages.forEach(m => assert.ok(visibleLength(m) <= 3800));
@@ -139,6 +141,9 @@ test("daftar tryout: label tombol ringkas tanpa nama ruangan & jumlah soal ganda
   const labels = X.tryoutListView(L).reply_markup.inline_keyboard.flat().map(b => b.text).filter(t => /^\d+\./.test(t));
   assert.deepEqual(labels.slice(0, 2), ["1. Paket Latihan 1 · 30 soal · 24 mnt", "2. Paket Latihan 2 · 30 soal · 24 mnt"]);
   labels.forEach(t => assert.ok(t.length <= 40, t));
+  // teks daftar tidak mengulang isi tombol
+  const text = X.tryoutListView(L).text;
+  assert.ok(!/Paket Latihan/.test(text) && text.split("\n").length <= 2, text);
 });
 
 test("format jam & rentang skala tetap sejalan dengan web", () => {

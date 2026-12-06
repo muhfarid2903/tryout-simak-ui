@@ -55,7 +55,7 @@ export function shortPkgName(pkg, program) {
 export function tryoutListView(L, { active = null, now = Date.now() } = {}) {
   const list = L.examPackages();
   const lines = [`📝 <b>Tryout berwaktu</b> · ${roomLabel(L.program)}`];
-  if (active) lines.push("", `▶️ Sedang berjalan: <b>${esc(active.pkgName)}</b> — sisa ${fmtClock(examRemainMs(active, now))} di sesi ini.`);
+  if (active) lines.push("", `▶️ Sedang berjalan: <b>${esc(shortPkgName({ name: active.pkgName }, active.program).split(" · ")[0])}</b> — sisa ${fmtClock(examRemainMs(active, now))} di sesi ini.`);
   // Paket di ruangan lain (daftar di atas hanya untuk ruangan aktif).
   const counts = {}, n = {};
   L.content.questions.forEach(q => { n[q.packageId] = (n[q.packageId] || 0) + 1; });
@@ -66,19 +66,19 @@ export function tryoutListView(L, { active = null, now = Date.now() } = {}) {
     if (elsewhere) lines.push("", `Paket tersedia di ruangan: ${elsewhere}. Ketuk 🏠 Ganti ruangan.`);
     return { text: lines.join("\n"), reply_markup: kb([[btn("🏠 Ganti ruangan", "go:room"), btn("« Menu", "go:menu")]]) };
   }
-  lines.push("", "Simulasi seperti ujian sungguhan: waktu berjalan per sesi, pembahasan baru dibuka setelah selesai.", "");
-  list.forEach(({ pkg, count }, i) => {
+  // Daftar paket cukup di tombol; teks hanya judul + satu baris aturan.
+  lines.push("Pilih paket — waktu berjalan per sesi, pembahasan dibuka setelah selesai.");
+  const label = ({ pkg, count }, i) => {
     const mins = L.examSections(pkg).reduce((a, s) => a + s.minutes, 0);
     const rec = L.p.records[pkg.id];
-    const best = rec && rec.best ? ` · terbaik ${rec.best.pct}%` : "";
-    lines.push(`${i + 1}. <b>${esc(shortPkgName(pkg, L.program))}</b>\n    ${count} soal · ${mins} menit${best}`);
-  });
-  if (elsewhere) lines.push("", `Ada juga paket di ruangan lain: ${elsewhere} — ketuk 🏠 Ruangan.`);
+    const best = rec && rec.best ? ` · ⭐${rec.best.pct}%` : "";
+    return `${i + 1}. ${shortPkgName(pkg, L.program).split(" · ")[0]} · ${count} soal · ${mins} mnt${best}`;
+  };
   return {
     text: lines.join("\n"),
     reply_markup: kb([
       active ? [btn("▶️ Lanjutkan tryout", `x:${active.sid}:r`)] : null,
-      ...list.slice(0, 30).map(({ pkg, count }, i) => [btn(`${i + 1}. ${shortPkgName(pkg, L.program).split(" · ")[0]} · ${count} soal · ${L.examSections(pkg).reduce((a, s) => a + s.minutes, 0)} mnt`, `t:i:${i}`)]),
+      ...list.slice(0, 30).map((it, i) => [btn(label(it, i), `t:i:${i}`)]),
       [btn("🏠 Ruangan", "go:room"), btn("« Menu", "go:menu")],
     ]),
   };
@@ -89,17 +89,15 @@ export function tryoutIntroView(L, pkg, idx) {
   const secs = L.examSections(pkg), total = secs.reduce((a, s) => a + s.qs.length, 0);
   const mins = secs.reduce((a, s) => a + s.minutes, 0);
   const sectioned = pkg.mode === "sections" && secs.length > 1;
-  const lines = [`📝 <b>${esc(pkg.name || "Tryout")}</b>`, roomLabel(programOf(pkg)), "",
-    `<b>${total}</b> soal · <b>${mins}</b> menit${sectioned ? ` · ${secs.length} sesi` : ""}`];
-  if (sectioned) secs.forEach((s, i) => lines.push(`   ${i + 1}) ${esc(s.subject)} — ${s.qs.length} soal, ${s.minutes} menit`));
-  lines.push("", "<b>Aturan</b>",
-    `• Penilaian: ${scoringText(L.scoringFor(pkg))}.`,
-    sectioned ? "• Tiap sesi punya waktu sendiri. Setelah pindah sesi, kamu <b>tidak bisa kembali</b> ke sesi sebelumnya."
-      : "• Waktu berjalan untuk seluruh soal sekaligus.",
-    "• Waktu <b>tetap berjalan</b> walau kamu menutup chat — seperti ujian sungguhan. Saat habis, jawaban dikumpulkan otomatis.",
-    "• Kunci &amp; pembahasan baru dibuka setelah tryout selesai.",
-    "", "<b>Cara pakai</b>",
-    "Tekan huruf jawaban (atau ketik A–E) → otomatis lanjut ke soal berikutnya. ◀ ▶ untuk pindah, 🚩 untuk menandai ragu, 🗂 untuk melompat ke nomor tertentu.");
+  const title = shortPkgName(pkg, programOf(pkg)).split(" · ")[0];
+  const lines = [`📝 <b>${esc(title)}</b> · ${roomLabel(programOf(pkg))}`,
+    `${total} soal · ${mins} menit`];
+  if (sectioned) secs.forEach((s, i) => lines.push(`${i + 1}) ${esc(s.subject)} — ${s.qs.length} soal · ${s.minutes} mnt`));
+  lines.push("",
+    `• Nilai: ${scoringText(L.scoringFor(pkg))}.`,
+    sectioned ? "• Tiap sesi berwaktu sendiri; tidak bisa kembali ke sesi sebelumnya." : "• Satu waktu untuk seluruh soal.",
+    "• Waktu tetap jalan walau chat ditutup; habis = dikumpulkan otomatis.",
+    "• Pembahasan dibuka setelah selesai.");
   if (secs.some(s => s.qs.some(q => L.audioOf(q)))) lines.push("🎧 Audio Listening dikirim sebagai pesan audio — putar sekali saja agar seperti ujian.");
   return {
     text: lines.join("\n"),
@@ -113,7 +111,7 @@ export function examHeader(exam, now, clock) {
   const where = isSectioned(exam) ? `Sesi ${exam.si + 1}/${exam.sections.length} · <b>${esc(sec.subject)}</b> · ` : "";
   const warn = remain <= 60000 ? "🔴" : remain <= 5 * 60000 ? "🟠" : "⏱";
   return [
-    `📝 <b>${esc(exam.pkgName)}</b>`,
+    `📝 <b>${esc(shortPkgName({ name: exam.pkgName }, exam.program).split(" · ")[0])}</b>`,
     `${where}Soal <b>${exam.qi + 1}</b>/${sec.qids.length}`,
     `${warn} Sisa <b>${fmtClock(remain)}</b> (habis pukul ${clock.hm(sec.endsAt)}) · ✍️ ${t.answered}/${sec.qids.length}${t.flagged ? ` · 🚩 ${t.flagged}` : ""}`,
   ].join("\n");
