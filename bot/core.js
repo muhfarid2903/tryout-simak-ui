@@ -441,6 +441,30 @@ export class Learner {
       return { type: "minutes", target: Math.max(1, s.dailyGoalMin || 15), done: Math.round((this.p.dailyMs[dk] || 0) / 60000) };
     return { type: "count", target: Math.max(1, s.dailyGoal || 20), done: this.p.daily[dk] || 0 };
   }
+  /* Rapor skor: perkiraan skor ujian sungguhan per ruangan (logika di TSRules.scoreEstimate, sama dengan web). */
+  scoreReport(prog = this.program) {
+    const exam = TSRules.roomExam(prog);
+    const pkgIds = new Set(this.content.packages.filter(p => programOf(p) === prog).map(p => p.id));
+    const history = [];
+    Object.entries(this.p.records || {}).forEach(([pkgId, rec]) => {
+      const pkg = this.content.packages.find(p => p.id === pkgId);
+      (rec.history || []).forEach(h => { if ((h.program || (pkg ? programOf(pkg) : "")) === prog) history.push(h); });
+    });
+    const practice = {};
+    this.content.questions.forEach(q => {
+      if (!pkgIds.has(q.packageId)) return;
+      const st = this.p.qstats[q.id]; if (!st) return;
+      const k = q.subject || "Lainnya", a = practice[k] || (practice[k] = { correct: 0, answered: 0 });
+      a.correct += st.correct || 0; a.answered += (st.correct || 0) + (st.wrong || 0);
+    });
+    const rooms = this.p.settings.rooms || {}, target = rooms[prog] && rooms[prog].targetScore;
+    // aturan nilai ruangan (sama dengan roomScoring() di web; kosong → bawaan +4/−1)
+    return { program: prog, ...TSRules.scoreEstimate({ exam, scoring: exam.scoring, history, practice, target }) };
+  }
+  // Ruangan yang punya data (tryout atau latihan) — untuk rapor lintas ruangan.
+  reportPrograms() {
+    return this.availablePrograms().map(p => this.scoreReport(p)).filter(r => r.estimate || r.attempts);
+  }
   subjectMastery() {
     const subjOf = new Map(this.roomQuestions().map(q => [q.id, q.subject || "Lainnya"]));
     const qBySubj = {};

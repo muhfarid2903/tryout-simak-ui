@@ -1,7 +1,7 @@
 /* Service worker Tryout Superr — cache app-shell agar bisa dibuka offline.
    CACHE_VERSION = tanggal rilis (+ huruf bila rilis >1x sehari). Ganti setiap rilis aset inti;
    klien yang sedang terbuka mendapat bilah "Versi baru tersedia → Muat ulang". */
-const CACHE_VERSION = "tryout-superr-2026-12-06c";
+const CACHE_VERSION = "tryout-superr-2026-12-06d";
 // Audio Listening disimpan terpisah (bertahan antar-versi), dibatasi jumlah filenya.
 const AUDIO_CACHE = "tryout-audio-v1";
 const AUDIO_MAX_ENTRIES = 80;

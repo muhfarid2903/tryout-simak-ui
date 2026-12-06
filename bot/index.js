@@ -199,6 +199,10 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
   async function showMenu(ctx, opt) { const L = await learnerFor(ctx.acc); return reply(ctx, V.mainMenuView(L, { webUrl: btnUrl, email: ctx.acc.email, exam: runningExam(ctx.acc) }), opt); }
   async function showPracticeMenu(ctx, opt) { return reply(ctx, V.practiceMenuView(await learnerFor(ctx.acc)), opt); }
   async function showSubjects(ctx, opt) { return reply(ctx, V.subjectMenuView(await learnerFor(ctx.acc)), opt); }
+  async function showRapor(ctx, opt) {
+    const L = await learnerFor(ctx.acc);
+    return reply(ctx, X.raporView(L.reportPrograms(), { activeProgram: L.program }), opt);
+  }
   async function showStats(ctx, opt) { return reply(ctx, V.statsView(await learnerFor(ctx.acc)), opt); }
   async function showRooms(ctx, opt) { return reply(ctx, V.roomsView(await learnerFor(ctx.acc)), opt); }
   async function showSettings(ctx, opt) { return reply(ctx, V.settingsView(await learnerFor(ctx.acc), ctx.acc, tz), opt); }
@@ -464,18 +468,19 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
     accrueExamTime(exam);
     exam.view = null;
     const content = await loadContent();
-    let r, comp;
+    let r, comp, report;
     await mutateProgress(ctx.acc.user_id, (data) => {
       const L = new Learner(content, data, clock);
       r = L.examResult(exam);
       comp = L.recordExam(r);
+      report = L.scoreReport(exam.program);
     });
     if (exam.msgId) await editMarkup(ctx.chatId, exam.msgId, NO_KB);
     // Simpan versi selesai (tanpa kunci di layar sebelumnya) agar pembahasan bisa dibuka setelahnya.
     const done = { kind: "examDone", sid: exam.sid, pkgId: exam.pkgId, pkgName: exam.pkgName, program: exam.program,
       sections: exam.sections.map(s => ({ subject: s.subject, qids: s.qids, orders: s.orders, answers: s.answers })) };
     await saveSession(ctx, done);
-    const v = X.examResultView(r, comp, exam, { timedOut });
+    const v = X.examResultView(r, comp, exam, { timedOut, report });
     return send(ctx.chatId, v.text, v.reply_markup);
   }
   async function showExamReview(ctx, done, filter, page) {
@@ -612,6 +617,7 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
       case "review": return startPractice(ctx, "due");
       case "kilat": return startPractice(ctx, "micro");
       case "statistik": case "stats": return showStats(ctx);
+      case "skor": case "rapor": return showRapor(ctx);
       case "ruangan": return showRooms(ctx);
       case "pengaturan": case "pengingat": return showSettings(ctx);
       case "akhiri": return endSession(ctx);
@@ -659,6 +665,7 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
         else if (target === "latihan") await showPracticeMenu(ctx, opt);
         else if (target === "subj") await showSubjects(ctx, opt);
         else if (target === "stat") await showStats(ctx, opt);
+        else if (target === "skor") await showRapor(ctx, opt);
         else if (target === "room") await showRooms(ctx, opt);
         else if (target === "set") await showSettings(ctx, opt);
         else if (target === "help") await reply(ctx, V.helpView(), opt);
@@ -776,6 +783,7 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
     { command: "kilat", description: "Sesi kilat 7 soal prioritas" },
     { command: "latihan", description: "Pilih mode latihan" },
     { command: "tryout", description: "Tryout berwaktu seperti ujian sungguhan" },
+    { command: "skor", description: "Rapor skor & perkiraan skor tes sungguhan" },
     { command: "statistik", description: "Penguasaan, jadwal review, kalibrasi" },
     { command: "ruangan", description: "Ganti ruangan (program)" },
     { command: "pengaturan", description: "Mode keyakinan & jam pengingat" },

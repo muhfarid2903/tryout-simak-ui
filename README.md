@@ -42,12 +42,12 @@ Versi Telegram untuk belajar di sela kesibukan. **Progresnya menyatu dengan web*
 - **Statistik**: streak, target harian, akurasi, penguasaan per mata uji, jadwal review 7 hari, dan kalibrasi.
 - **Pengingat harian** pada jam pilihanmu, hanya bila ada review jatuh tempo atau target hari ini belum tercapai.
 - Rumus `$...$` tampil sebagai teks Unicode (mis. `3/4`, `x²`, `√(x+1)`); gambar soal dikirim sebagai foto; bacaan panjang dipecah otomatis.
-- **Tryout berwaktu** (`/tryout`): pilih paket di ruangan aktif, baca aturannya, lalu kerjakan seperti ujian asli — waktu per sesi mata uji (tetap berjalan walau chat ditutup), peringatan sisa 5 & 1 menit, pindah sesi/kumpul otomatis saat waktu habis, tandai ragu, daftar nomor soal, lalu hasil (skor, estimasi skala, per mata uji, rekor) dan pembahasan berhalaman. Hasilnya masuk ke riwayat tryout & statistik yang sama dengan web.
+- **Tryout berwaktu** (`/tryout`): pilih paket di ruangan aktif, baca aturannya, lalu kerjakan seperti ujian asli — waktu per sesi mata uji (tetap berjalan walau chat ditutup), peringatan sisa 5 & 1 menit, pindah sesi/kumpul otomatis saat waktu habis, tandai ragu, daftar nomor soal, lalu hasil (skor tryout ini, perkiraan skor tes sungguhan, per mata uji, rekor) dan pembahasan berhalaman. `/skor` (atau tombol 🎯 Rapor skor) merangkum semua ruangan. Hasilnya masuk ke riwayat tryout & statistik yang sama dengan web.
 - **Tetap di web:** materi, input soal & panel admin.
 
 **Menghubungkan:** di web buka **Akun → Hubungkan Telegram**, lalu tekan tombolnya. Telegram terbuka dan chat langsung tertaut ke akunmu (kode sekali pakai, berlaku 15 menit). Bisa diputus dari web atau lewat `/pengaturan` di bot.
 
-**Perintah bot:** `/menu`, `/review`, `/kilat`, `/latihan`, `/tryout`, `/statistik`, `/ruangan`, `/pengaturan`, `/akhiri`, `/bantuan`.
+**Perintah bot:** `/menu`, `/review`, `/kilat`, `/latihan`, `/tryout`, `/skor`, `/statistik`, `/ruangan`, `/pengaturan`, `/akhiri`, `/bantuan`.
 
 **Menyalakan bot (server):** buat bot di [@BotFather](https://t.me/BotFather) (`/newbot`), lalu set env `TELEGRAM_BOT_TOKEN`. Bot berjalan di proses server yang sama (long polling, tanpa webhook/domain tambahan) dan butuh `DATABASE_URL`. Opsional: `PUBLIC_URL` (alamat web untuk tombol "Buka web" & gambar relatif), `BOT_TZ` (default `Asia/Jakarta`, menentukan "hari ini" untuk review & streak), dan `BOT_REMIND_HOUR` (jam pengingat awal, default `19`). Jalankan **satu instance saja** per token. Kode bot ada di folder `bot/`.
 
@@ -127,6 +127,22 @@ Contoh: `Hasil $\frac{3}{4} + \frac{1}{6}$ adalah ...` dengan pilihan `"$\frac{1
 - Benar: **+4**
 - Salah: **−1**
 - Kosong: **0**
+
+## Rapor skor & perkiraan skor tes sungguhan
+Setelah tryout, web (kartu **Perkiraan Skor Tes Sungguhan**, juga di Statistik) dan bot (`/skor`) menampilkan:
+- **Skor tryout ini** pada skala ruangan (TPA Bappenas 200–800, TOEFL Bappenas 310–677; ruangan lain dalam persen).
+- **Perkiraan tes sungguhan** + rentang + tingkat keyakinan, dihitung oleh `TSRules.scoreEstimate` (`public/rules.js`) — satu
+  logika untuk web & bot:
+  - akurasi **per bagian** dari ≤ 6 tryout terakhir (bobot 1,5ⁱ, terbaru paling berat), ditambah latihan (bobot ½) bila
+    data tryout bagian itu < 20 soal;
+  - TOEFL: tiap bagian dipetakan ke skala bagiannya (31–68/31–68/31–67), total = Σ × 10/3. Bagian yang belum pernah
+    diukur (mis. Listening bila baru mengerjakan Paket 1–4) diisi rata-rata bagian lain dan **ditandai**;
+  - TPA: rata-rata bagian berbobot jumlah soal blueprint (Verbal 90, Kuantitatif 90, Penalaran 70);
+  - rentang = interval Wilson 80% ± 3 poin persen (selisih tingkat kesulitan tryout vs tes asli);
+  - selisih ke target ruangan dan bagian terlemah (hanya bila ≥ 5 poin persen di bawah bagian lain).
+- **Rapor semua ruangan**: tryout terakhir, tren, perkiraan, dan target tiap ruangan yang punya data.
+
+Semuanya estimasi internal — tabel konversi resmi tidak dipublikasikan.
 
 ## Penyimpanan data
 Semua paket & soal disimpan di **localStorage** browser, jadi tetap ada saat dibuka lagi dan tryout bisa diulang berkali-kali.

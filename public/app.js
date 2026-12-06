@@ -3423,12 +3423,12 @@ function renderResult(r) {
   // 1) Skor utama mengikuti aturan ruangan + rentang + selisih ke target.
   const heroTop = [];
   if (scale && sc && sc.total != null) {
-    const w = TSRules.wilson(r.correct, nTotal);
-    const lo = TSRules.pctToScale(scale, w.lo * 100), hi = TSRules.pctToScale(scale, w.hi * 100);
+    // Skor tryout INI pada skala ruangan; rentang & perkiraan tes sungguhan ada di kartu di bawahnya.
     const tgt = T == null ? "" : sc.total >= T ? ` · target ${T} tercapai ✓` : ` · kurang ${T - sc.total} dari target ${T}`;
-    heroTop.push(el("div", {}, `Estimasi skor ${roomExamName(r.program)}`), bigCount(sc.total),
-      el("div", {}, `rentang ${lo}–${hi}${tgt}`),
-      el("div", { class: "hero-note" }, `${r.correct} benar dari ${nTotal} soal · estimasi, bukan skor resmi`));
+    const parts = scale.type === "toefl-itp" ? Object.entries(sc.parts).map(([k, v]) => `${secShort(k)} ${v}`).join(" · ") + " · " : "";
+    heroTop.push(el("div", {}, `Skor ${roomExamName(r.program)} tryout ini`), bigCount(sc.total),
+      el("div", {}, `skala ${TSRules.scaleRange(scale).join("–")}${tgt}`),
+      el("div", { class: "hero-note" }, `${parts}${r.correct} benar dari ${nTotal} soal · estimasi, bukan skor resmi`));
   } else if (scale && sc && !sc.complete) {
     heroTop.push(el("div", {}, `Skor per bagian ${roomExamName(r.program)}`),
       el("div", { class: "part-scores" }, Object.entries(sc.parts).map(([k, v]) => el("div", {}, [el("b", {}, String(v)), k]))),
@@ -3446,6 +3446,12 @@ function renderResult(r) {
       el("div", {}, [el("b", { class: "res-empty" }, String(r.empty)), `Kosong (${sgn(rsc.empty)})`]),
     ]),
   ]));
+
+  // 1b) Perkiraan skor tes sungguhan (gabungan tryout terbaru + latihan, termasuk tryout ini).
+  if (r.program) {
+    const rep = scoreReport(r.program);
+    if (rep.estimate) root.appendChild(estimateCard(rep, { title: "Perkiraan Skor Tes Sungguhan" }));
+  }
 
   // 2) Tabel per subtes: benar/total, akurasi, kosong, waktu vs target tempo.
   const bp = roomConfig(r.program || "").blueprint;
@@ -3674,57 +3680,89 @@ function examHistoryAll(prog = activeProgram()) {
   });
   return all.sort((a, b) => a.date - b.date);
 }
-// Prediksi persentase skor dari riwayat tryout penuh (rata-rata berbobot terbaru + tren).
-// pct di riwayat = skor/maks menurut aturan nilai ruangan saat ujian (SIMAK +4/−1, Bappenas +1/0).
-function predictScoreFromExams() {
-  const hist = examHistoryAll();
-  if (hist.length < 1) return null;
-  const recent = hist.slice(-6);
-  let wsum = 0, vsum = 0;
-  recent.forEach((h, i) => { const w = Math.pow(1.5, i); wsum += w; vsum += w * h.pct; }); // terbaru paling berat
-  let pred = vsum / wsum;
-  if (hist.length >= 4) { // koreksi tren: 3 terbaru vs 3 sebelumnya (dibatasi ±5)
-    const last3 = hist.slice(-3).reduce((a, h) => a + h.pct, 0) / 3;
-    const prev = hist.slice(Math.max(0, hist.length - 6), hist.length - 3);
-    if (prev.length) { const pAvg = prev.reduce((a, h) => a + h.pct, 0) / prev.length; pred += Math.max(-5, Math.min(5, (last3 - pAvg) * 0.5)); }
-  }
-  pred = Math.max(0, Math.min(100, Math.round(pred)));
-  const mean = recent.reduce((a, h) => a + h.pct, 0) / recent.length;
-  const sd = Math.sqrt(recent.reduce((a, h) => a + (h.pct - mean) ** 2, 0) / recent.length);
-  const margin = Math.round(Math.max(4, sd) + (recent.length < 3 ? 6 : recent.length < 5 ? 3 : 0));
-  return { pred, lo: Math.max(0, pred - margin), hi: Math.min(100, pred + margin), n: hist.length, margin, source: "exam" };
-}
-// Estimasi skor dari latihan (qstats) — dipakai saat tryout penuh masih sedikit.
-// Akurasi p dipetakan ke persen skor menurut aturan nilai ruangan (asumsi semua dijawab):
-// SIMAK +4/−1 → (5p − 1)/4; Bappenas +1/0 → p. Rentang = interval Wilson 80%.
-function predictScoreFromPractice() {
-  let correct = 0, answered = 0;
-  roomQStats().forEach(s => { correct += s.correct || 0; answered += (s.correct || 0) + (s.wrong || 0); });
-  if (answered < 20) return null; // butuh cukup data agar tidak menyesatkan
-  const sc = roomScoring(activeProgram());
-  const p = correct / answered, w = TSRules.wilson(correct, answered);
-  const pred = Math.round(TSRules.pctFromAccuracy(p, sc));
-  const lo = Math.round(TSRules.pctFromAccuracy(w.lo, sc)), hi = Math.round(TSRules.pctFromAccuracy(w.hi, sc));
-  return { pred, lo, hi, n: answered, margin: Math.max(pred - lo, hi - pred), source: "practice" };
+// Rapor skor: perkiraan skor ujian sungguhan per ruangan. Logika di TSRules.scoreEstimate (sama persis dengan bot):
+// akurasi per bagian dari tryout terbaru (terbaru paling berat) + latihan bila data tryout bagian itu sedikit;
+// TOEFL dihitung per bagian (Listening/Structure/Reading), TPA 200–800 berbobot jumlah soal, ruangan lain dalam persen.
+function scoreReport(prog = activeProgram()) {
+  const pkgIds = new Set(store.packages.filter(p => programOf(p) === prog).map(p => p.id));
+  const practice = {};
+  store.questions.forEach(q => {
+    if (!pkgIds.has(q.packageId)) return;
+    const st = store.qstats[q.id]; if (!st) return;
+    const k = q.subject || "Lainnya", a = practice[k] || (practice[k] = { correct: 0, answered: 0 });
+    a.correct += st.correct || 0; a.answered += (st.correct || 0) + (st.wrong || 0);
+  });
+  const rooms = store.settings.rooms || {}, target = rooms[prog] && rooms[prog].targetScore;
+  return { program: prog, ...TSRules.scoreEstimate({ exam: TSRules.roomExam(prog), scoring: roomScoring(prog), history: examHistoryAll(prog), practice, target }) };
 }
 // Tampilkan nilai persen prediksi pada skala ruangan (TPA 200–800, TOEFL 310–677) atau sebagai persen.
 function fmtPredValue(pct, prog = activeProgram()) {
   const scale = roomScale(prog);
-  return scale ? String(TSRules.pctToScale(scale, pct)) : `${pct}%`;
+  return scale ? String(TSRules.pctToScale(scale, pct)) : `${Math.round(pct)}%`;
 }
-// Prediksi gabungan: utamakan tryout penuh (paling sahih); jatuh ke estimasi latihan bila kurang.
-function predictScore() {
-  const exams = examHistoryAll();
-  const fromEx = predictScoreFromExams();
-  const fromPr = predictScoreFromPractice();
-  if (exams.length >= 2) return fromEx;                 // tryout penuh cukup
-  if (exams.length === 1 && fromPr) {                   // 1 tryout → gabung dgn estimasi latihan
-    const pred = Math.round((fromEx.pred + fromPr.pred) / 2);
-    const margin = Math.max(fromEx.margin, fromPr.margin);
-    return { pred, lo: Math.max(0, pred - margin), hi: Math.min(100, pred + margin), n: fromPr.n, margin, source: "blend" };
+function reportPrograms() { return availablePrograms().map(p => scoreReport(p)).filter(r => r.estimate || r.attempts); }
+// Bentuk lama (persen internal 0–100) untuk kartu lobi, pelatih target, dan meter.
+function predictScore(prog = activeProgram()) {
+  const rep = scoreReport(prog), e = rep.estimate;
+  if (!e) return null;
+  const scale = roomScale(prog), toPct = v => (scale ? TSRules.scaleToPct(scale, v) : v);
+  const pred = toPct(e.value), lo = toPct(e.lo), hi = toPct(e.hi);
+  return { pred, lo, hi, margin: Math.max(pred - lo, hi - pred), source: e.source, report: rep };
+}
+const SEC_SHORT = { "Listening Comprehension": "Listening", "Structure & Written Expression": "Structure", "Reading Comprehension": "Reading",
+  "Kemampuan Verbal": "Verbal", "Kemampuan Kuantitatif": "Kuantitatif", "Kemampuan Penalaran": "Penalaran" };
+const secShort = s => SEC_SHORT[s] || s;
+function estimateCard(rep, { title = "Perkiraan Skor Tes Sungguhan", detail = true } = {}) {
+  const e = rep.estimate, u = rep.unit, band = readinessBand(e.pct);
+  const conf = { tinggi: "keyakinan tinggi", sedang: "keyakinan sedang", rendah: "keyakinan rendah" }[e.confidence];
+  const card = el("div", { class: "card mb-18" }, [
+    el("h3", { class: "mt-0" }, title),
+    el("div", { class: "row-base" }, [
+      el("span", { class: "mr-acc big-num " + band.tone }, `${e.value}${u}`),
+      el("span", { class: "q-meta" }, `rentang ${e.lo}${u}–${e.hi}${u}${rep.scaleType ? ` pada skala ${rep.range.join("–")}` : ""} · ${conf}`),
+      el("span", { class: "chip ml-auto" + (band.tone === "good" ? "" : " yellow") }, `${band.icon} ${band.label}`),
+    ]),
+    el("div", { class: "meter my-10" }, [el("div", { class: "meter-fill " + band.tone, style: `width:${e.pct}%` })]),
+  ]);
+  if (detail && rep.scaleType === "toefl-itp")
+    card.appendChild(el("div", { class: "part-scores" }, rep.sections.filter(x => SEC_SHORT[x.subject]).map(x =>
+      el("div", {}, [el("b", {}, x.value != null ? String(x.value) : "?"), secShort(x.subject)]))));
+  else if (detail) {
+    const parts = rep.sections.filter(x => x.acc != null);
+    if (parts.length > 1) card.appendChild(el("p", { class: "q-meta m-0" }, "Akurasi per bagian: " + parts.map(x => `${secShort(x.subject)} ${x.acc}%`).join(" · ")));
   }
-  if (fromPr) return fromPr;                             // belum tryout penuh → estimasi latihan
-  return fromEx;                                         // null bila benar-benar belum ada data
+  if (e.missing.length) card.appendChild(el("p", { class: "q-meta" }, rep.scaleType === "toefl-itp"
+    ? `${e.missing.map(secShort).join(", ")} belum pernah diukur → sementara diisi rata-rata bagian lain. Kerjakan Simulasi ITP agar perkiraan lengkap.`
+    : `Belum ada data: ${e.missing.map(secShort).join(", ")}.`));
+  const tail = [];
+  if (rep.target) tail.push(rep.target.gap <= 0 ? `Target ${rep.target.value}${u} tercapai ✓` : `Kurang ${rep.target.gap}${u || " poin"} dari target ${rep.target.value}${u}`);
+  if (rep.weakest && rep.sections.length > 1) tail.push(`fokus: ${secShort(rep.weakest)}`);
+  if (tail.length) card.appendChild(el("p", { class: "m-0" }, el("b", {}, tail.join(" · "))));
+  const basis = e.source === "latihan" ? `Dari jawaban latihan (belum ada tryout penuh). Kerjakan tryout agar lebih akurat.`
+    : `Dari ${rep.attempts} tryout (terbaru paling berpengaruh)${e.source === "gabungan" ? " + latihan" : ""}.`;
+  card.appendChild(el("p", { class: "q-meta mb-0" }, `${basis} Rentang memperhitungkan sedikitnya data & selisih tingkat kesulitan tryout vs tes asli. Estimasi internal, bukan skor resmi.`));
+  return card;
+}
+// Rapor lintas ruangan: tryout terakhir, tren, dan perkiraan tiap ruangan yang punya data.
+function raporCard() {
+  const reps = reportPrograms();
+  if (!reps.length) return null;
+  const table = el("table", { class: "subj" });
+  table.appendChild(el("tr", {}, ["Ruangan", "Tryout terakhir", "Perkiraan tes", "Target"].map(h => el("th", {}, h))));
+  reps.forEach(rep => {
+    const e = rep.estimate, u = rep.unit, trend = rep.trend.filter(v => v != null);
+    table.appendChild(el("tr", {}, [
+      el("td", {}, `${roomConfig(rep.program).icon || ""} ${roomConfig(rep.program).short || rep.program}`),
+      el("td", {}, rep.last && rep.last.value != null ? (trend.length > 1 ? trend.map(v => v + u).join(" → ") : rep.last.value + u) : rep.attempts ? `${rep.attempts}× (bagian belum lengkap)` : "belum tryout"),
+      el("td", {}, e ? `${e.value}${u} (${e.lo}–${e.hi})${e.missing.length ? " *" : ""}` : "–"),
+      el("td", {}, rep.target ? (rep.target.gap <= 0 ? `${rep.target.value}${u} ✓` : `${rep.target.value}${u} (−${rep.target.gap})`) : "–"),
+    ]));
+  });
+  return el("div", { class: "card mb-18" }, [
+    el("h3", { class: "mt-0" }, "Rapor Skor Semua Ruangan"),
+    el("div", { class: "table-scroll" }, [table]),
+    el("p", { class: "q-meta mb-0" }, "* ada bagian yang belum pernah diukur. Perkiraan = estimasi internal, bukan skor resmi."),
+  ]);
 }
 function readinessBand(pct) {
   if (pct >= 75) return { label: "Siap tempur", icon: "🚀", tone: "good" };
@@ -4032,30 +4070,11 @@ function renderStats() {
   put.habit.push(mgr[0]);
   if (mgr[1]) put.ready.push(mgr[1]);
 
-  // ----- Prediksi skor & rekomendasi fokus -----
+  // ----- Prediksi skor (rapor) -----
   const pred = predictScore();
-  if (pred) {
-    const band = readinessBand(pred.pred);
-    const card = el("div", { class: "card mb-18" }, [
-      el("h3", { class: "mt-0" }, "Prediksi Skor Ujian"),
-      el("div", { class: "row-base" }, [
-        el("span", { class: "mr-acc big-num " + band.tone }, fmtPredValue(pred.pred)),
-        el("span", { class: "q-meta" }, roomScale(activeProgram())
-          ? `rentang ${fmtPredValue(pred.lo)}–${fmtPredValue(pred.hi)} pada skala ${TSRules.scaleRange(roomScale(activeProgram())).join("–")}`
-          : `kisaran ${pred.lo}–${pred.hi}%`),
-        el("span", { class: "chip  ml-auto" + (band.tone === "good" ? "" : "yellow") }, `${band.icon} ${band.label}`),
-      ]),
-      el("div", { class: "meter my-10" }, [el("div", { class: "meter-fill " + band.tone, style: `width:${pred.pred}%` })]),
-      el("p", { class: "q-meta m-0" },
-        (pred.source === "practice"
-          ? `Estimasi awal dari ${pred.n} jawaban latihan (aturan nilai: ${scoringLabel(roomScoring(activeProgram()))}). Kerjakan tryout penuh untuk prediksi yang lebih akurat.`
-          : pred.source === "blend"
-            ? `Gabungan 1 tryout penuh + ${pred.n} jawaban latihan. Tambah tryout penuh agar makin akurat.`
-            : `Estimasi dari ${pred.n} ujian terakhir (terbaru paling berpengaruh), dengan aturan nilai ${examName()}.`)
-        + ` Akurasi = persen benar dari soal yang dijawab; prediksi = perkiraan skor ujian dengan aturan nilainya. Estimasi internal, bukan skor resmi ${examName()}.`),
-    ]);
-    put.ready.unshift(card);
-  }
+  if (pred) put.ready.unshift(estimateCard(pred.report));
+  const rapor = raporCard();
+  if (rapor && reportPrograms().length > 1) put.ready.splice(pred ? 1 : 0, 0, rapor);
 
   // ----- Jadwal review (spaced repetition) -----
   if (sumSeen > 0) {

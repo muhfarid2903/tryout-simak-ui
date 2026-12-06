@@ -210,31 +210,34 @@ export function examDiscardedView() {
 }
 
 /* ---------- Hasil ---------- */
+const SHORT_SEC = { "Listening Comprehension": "Listening", "Structure & Written Expression": "Structure", "Reading Comprehension": "Reading",
+  "Kemampuan Verbal": "Verbal", "Kemampuan Kuantitatif": "Kuantitatif", "Kemampuan Penalaran": "Penalaran" };
+const secName = (s) => esc(SHORT_SEC[s] || s);
+const CONF = { tinggi: "keyakinan tinggi", sedang: "keyakinan sedang", rendah: "keyakinan rendah" };
 const tone = (pct) => pct >= 75 ? "🟢" : pct >= 50 ? "🟡" : "🔴";
-export function examResultView(r, comp, exam, { timedOut = false } = {}) {
+export function examResultView(r, comp, exam, { timedOut = false, report = null } = {}) {
   const base = `x:${exam.sid}`, pct = comp.pct;
   const lines = [`🏁 <b>Tryout selesai</b>${timedOut ? " — waktu habis" : ""}`, `<b>${esc(r.pkgName)}</b>`, ""];
   lines.push(`Skor: <b>${r.score}</b> / ${r.maxScore} (<b>${pct}%</b>)`);
   if (r.scale && r.scaled) {
     const [lo, hi] = TSRules.scaleRange(r.scale), name = esc(r.program || "ujian");
-    if (r.scaled.total != null) lines.push(`📏 Estimasi skala ${name}: <b>${r.scaled.total}</b> (${lo}–${hi})`);
-    const parts = Object.entries(r.scaled.parts || {});
-    if (parts.length && r.scale.type === "toefl-itp") {
-      lines.push(`📏 Skor per bagian: ${parts.map(([k, v]) => `${esc(k.replace(/ Comprehension| & Written Expression/, ""))} ${v}`).join(" · ")}`);
-      if (r.scaled.total == null) lines.push(`<i>Total ${lo}–${hi} butuh ketiga bagian; paket ini tanpa ${esc((r.scaled.missing || []).join(", "))}.</i>`);
-    }
+    if (r.scaled.total != null) lines.push(`📏 Skor ${name} tryout ini: <b>${r.scaled.total}</b> (skala ${lo}–${hi})`);
+    if (r.scale.type === "toefl-itp" && r.scaled.total == null && Object.keys(r.scaled.parts || {}).length)
+      lines.push(`<i>Total ${lo}–${hi} butuh ketiga bagian; paket ini tanpa ${(r.scaled.missing || []).map(secName).join(", ")}.</i>`);
   }
+  const partOf = (s) => (r.scaled && r.scaled.parts && r.scaled.parts[s] != null ? ` · skor ${r.scaled.parts[s]}` : "");
   lines.push(`✅ ${r.correct} benar · ❌ ${r.wrong} salah · ⬜ ${r.empty} kosong · ⏱ ${fmtDur(r.totalTimeMs)}`);
   const subs = Object.entries(r.bySubject);
   if (subs.length > 1 || (subs[0] && subs[0][0] !== "Lainnya")) {
     lines.push("", "<b>Per mata uji</b>");
-    subs.forEach(([s, d]) => { const p = d.total ? Math.round((d.correct / d.total) * 100) : 0; lines.push(`${tone(p)} ${esc(s)} — ${d.correct}/${d.total} (${p}%) · ${fmtDur(d.total ? d.timeMs / d.total : 0)}/soal`); });
+    subs.forEach(([s, d]) => { const p = d.total ? Math.round((d.correct / d.total) * 100) : 0; lines.push(`${tone(p)} ${secName(s)} — ${d.correct}/${d.total} (${p}%)${partOf(s)} · ${fmtDur(d.total ? d.timeMs / d.total : 0)}/soal`); });
   }
   if (comp.isNewRecord && comp.prevBest) lines.push("", `📈 <b>Rekor baru!</b> Sebelumnya ${comp.prevBest.score} (${comp.prevBest.pct}%).`);
   else if (comp.attempts > 1 && comp.best) lines.push("", `🏅 Rekor terbaik paket ini: ${comp.best.score} (${comp.best.pct}%) · percobaan ke-${comp.attempts}.`);
   if (comp.newly.length) lines.push(`🎖 Pencapaian baru: ${comp.newly.map(a => `${a.icon} ${esc(a.name)}`).join(", ")}`);
-  if (r.scale) lines.push("", "<i>Skala adalah estimasi kasar — tabel konversi resmi tidak dipublikasikan.</i>");
-  lines.push("<i>Jawaban sudah masuk ke statistik &amp; jadwal review (juga di web).</i>");
+  if (report && report.estimate) lines.push("", ...estimateLines(report, { title: "🎯 <b>Perkiraan tes sungguhan</b>", parts: false }));
+  lines.push("", (r.scale || (report && report.estimate) ? "<i>Skor &amp; perkiraan = estimasi internal, bukan skor resmi. " : "<i>") +
+    "Jawaban sudah masuk ke statistik &amp; review.</i>");
   const miss = r.wrong + r.empty;
   return {
     text: lines.join("\n"),
@@ -242,8 +245,52 @@ export function examResultView(r, comp, exam, { timedOut = false } = {}) {
       miss ? [btn(`🔍 Pembahasan salah & kosong (${miss})`, `${base}:v:w:0`)] : null,
       [btn(`📋 Pembahasan semua soal (${r.total})`, `${base}:v:a:0`)],
       [r.wrong ? btn("🎯 Latih soal yang salah", "p:wrong") : null, btn("📝 Tryout lain", "go:tryout:n")].filter(Boolean),
-      [btn("📊 Statistik", "go:stat:n"), btn("« Menu", "go:menu:n")],
+      [btn("🎯 Rapor skor", "go:skor:n"), btn("« Menu", "go:menu:n")],
     ]),
+  };
+}
+
+/* ---------- Rapor skor (perkiraan skor ujian sungguhan) ---------- */
+const fmtVal = (rep, v) => `${v}${rep.unit}`;
+// Baris ringkas perkiraan skor: nilai + rentang, rincian bagian, target & fokus. Dipakai hasil tryout & /skor.
+export function estimateLines(rep, { title, parts: showParts = true } = {}) {
+  const e = rep.estimate, out = [];
+  if (!e) return out;
+  out.push(`${title || "🎯 Perkiraan tes"}: <b>${fmtVal(rep, e.value)}</b> (${fmtVal(rep, e.lo)}–${fmtVal(rep, e.hi)}) · ${CONF[e.confidence]}`);
+  if (rep.scaleType === "toefl-itp") {
+    const parts = rep.sections.filter(x => SHORT_SEC[x.subject]).map(x => `${secName(x.subject)} ${x.value != null ? x.value : "?"}`);
+    if (showParts) out.push(parts.join(" · "));
+    if (e.missing.length) out.push(`<i>${e.missing.map(secName).join(", ")} belum pernah diukur → diisi rata-rata bagian lain. Kerjakan Simulasi ITP agar perkiraan lengkap.</i>`);
+  } else {
+    const parts = rep.sections.filter(x => x.acc != null).map(x => `${secName(x.subject)} ${x.acc}%`);
+    if (showParts && parts.length > 1) out.push(`Akurasi: ${parts.join(" · ")}`);
+    if (e.missing.length) out.push(`<i>Belum ada data: ${e.missing.map(secName).join(", ")}.</i>`);
+  }
+  const tail = [];
+  if (rep.target) tail.push(rep.target.gap <= 0 ? `target ${fmtVal(rep, rep.target.value)} ✅ tercapai` : `target ${fmtVal(rep, rep.target.value)} (kurang ${rep.target.gap}${rep.unit || " poin"})`);
+  if (rep.weakest && rep.sections.length > 1) tail.push(`fokus: ${secName(rep.weakest)}`);
+  if (tail.length) out.push(tail.join(" · "));
+  return out;
+}
+export function raporView(reports, { activeProgram = "" } = {}) {
+  const lines = ["🎯 <b>Rapor skor</b>"];
+  if (!reports.length) {
+    lines.push("", "Belum ada data. Kerjakan tryout atau latihan dulu — perkiraan skor muncul setelah ±20 jawaban.");
+    return { text: lines.join("\n"), reply_markup: kb([[btn("📝 Tryout berwaktu", "go:tryout:n"), btn("« Menu", "go:menu:n")]]) };
+  }
+  reports.forEach(rep => {
+    lines.push("", `${roomLabel(rep.program)}${rep.program === activeProgram ? " · aktif" : ""}`);
+    const trend = rep.trend.filter(v => v != null);
+    const last = rep.last && rep.last.value != null ? `Tryout terakhir: <b>${fmtVal(rep, rep.last.value)}</b>${trend.length > 1 ? ` · tren ${trend.map(v => fmtVal(rep, v)).join(" → ")}` : ""}` : null;
+    if (last) lines.push(last);
+    else if (rep.attempts) lines.push(`${rep.attempts}× tryout${rep.scaleType === "toefl-itp" ? " (belum ada tryout ketiga bagian)" : ""}`);
+    else lines.push("Belum tryout — perkiraan dari latihan.");
+    lines.push(...estimateLines(rep, { title: "🎯 Perkiraan tes" }));
+  });
+  lines.push("", "<i>Perkiraan = tryout terbaru paling berpengaruh + latihan; rentang melebar bila data sedikit. Estimasi internal, bukan skor resmi.</i>");
+  return {
+    text: lines.join("\n"),
+    reply_markup: kb([[btn("📝 Tryout berwaktu", "go:tryout:n"), btn("📊 Statistik", "go:stat:n")], [btn("« Menu", "go:menu:n")]]),
   };
 }
 

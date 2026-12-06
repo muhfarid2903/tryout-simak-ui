@@ -80,7 +80,7 @@ test("tryout TOEFL: skor per bagian, total kosong karena tanpa Listening", () =>
   assert.equal(r.scaled.total, null);
   assert.deepEqual(r.scaled.missing, ["Listening Comprehension"]);
   const v = X.examResultView(r, L.recordExam(r), { ...exam, sid: "abc123" });
-  assert.match(v.text, /tanpa Listening Comprehension/);
+  assert.match(v.text, /paket ini tanpa Listening\./);
 });
 
 test("tampilan tryout: kartu, daftar soal, konfirmasi, pembahasan — aman untuk Telegram", () => {
@@ -205,4 +205,68 @@ test("format jam & rentang skala tetap sejalan dengan web", () => {
   assert.equal(X.fmtClock(3_600_000 + 5_000), "1:00:05");
   assert.deepEqual(TSRules.scaleRange(TSRules.roomExam("TOEFL Bappenas").scale), [310, 677]);
   assert.equal(clock.hm(Date.UTC(2026, 0, 1, 12, 5)), "19.05");
+});
+
+/* ---------- Rapor skor (perkiraan skor tes sungguhan) ---------- */
+function playExam(L, pkgId, acc, date) {
+  const pkg = L.content.packages.find(p => p.id === pkgId);
+  const exam = L.buildExam(pkg, date);
+  let k = 0;
+  exam.sections.forEach(sec => sec.qids.forEach((qid, i) => {
+    const q = L.byId.get(qid), ok = (k++ % 100) < acc * 100; // deterministik: acc×100 dari tiap 100 soal benar
+    const want = ok ? q.answer : (q.answer + 1) % q.options.length;
+    sec.answers[i] = sec.orders[i].indexOf(want); sec.timeMs[i] = 30000;
+  }));
+  const r = L.examResult(exam), comp = L.recordExam(r, date);
+  return { r, comp, exam, report: L.scoreReport(exam.program) };
+}
+
+test("scoreEstimate: TOEFL tanpa Listening ditandai, lengkap setelah Simulasi ITP; target & fokus", () => {
+  const L = new Learner(content, { settings: { activeProgram: "TOEFL Bappenas", rooms: { "TOEFL Bappenas": { targetScore: 500 } } } }, clock);
+  assert.equal(L.scoreReport().estimate, null, "tanpa data → tidak ada perkiraan");
+  const t0 = Date.parse("2026-12-01T03:00:00Z");
+  const a = playExam(L, "bank-toefl-bappenas-01", 0.6, t0);
+  assert.deepEqual(a.report.estimate.missing, ["Listening Comprehension"]);
+  assert.equal(a.report.estimate.complete, false);
+  const b = playExam(L, "bank-toefl-bappenas-05", 1, t0 + 86400000);
+  const e = b.report.estimate;
+  assert.equal(e.complete, true);
+  assert.ok(e.lo <= e.value && e.value <= e.hi && e.hi <= 677 && e.lo >= 310, JSON.stringify(e));
+  assert.ok(e.value > 600, "tryout lengkap 100% terbaru mendominasi: " + e.value);
+  assert.equal(b.report.target.value, 500); assert.ok(b.report.target.gap < 0);
+  assert.equal(b.report.attempts, 2);
+});
+
+test("scoreEstimate: TPA skala 200–800, ruangan tanpa skala dalam persen, rentang menyempit seiring data", () => {
+  const tpa = TSRules.roomExam("TPA Bappenas"), V = "Kemampuan Verbal", K = "Kemampuan Kuantitatif", P = "Kemampuan Penalaran";
+  const h = (d, c) => ({ date: d, pct: 0, scaled: null, bySubject: { [V]: { correct: c, total: 20 }, [K]: { correct: c, total: 20 }, [P]: { correct: c, total: 20 } } });
+  const one = TSRules.scoreEstimate({ exam: tpa, history: [h(1, 10)] }).estimate;
+  const four = TSRules.scoreEstimate({ exam: tpa, history: [h(1, 10), h(2, 10), h(3, 10), h(4, 10)] }).estimate;
+  assert.equal(one.value, 500); assert.equal(four.value, 500);
+  assert.ok(four.hi - four.lo < one.hi - one.lo, "lebih banyak data → rentang lebih sempit");
+  const pr = TSRules.scoreEstimate({ exam: tpa, practice: { [V]: { correct: 30, answered: 40 } } });
+  assert.deepEqual(pr.estimate.missing, [K, P]); assert.equal(pr.estimate.source, "latihan");
+  const simak = TSRules.scoreEstimate({ exam: {}, history: [{ date: 1, pct: 40, bySubject: { TPA: { correct: 30, total: 60 } } }, { date: 2, pct: 50, bySubject: { TPA: { correct: 33, total: 60 } } }], target: 60 });
+  assert.equal(simak.unit, "%"); assert.ok(simak.estimate.value >= 40 && simak.estimate.value <= 50); assert.equal(simak.target.gap, 60 - simak.estimate.value);
+});
+
+test("hasil tryout bot: skor tryout ini + perkiraan tes sungguhan, ringkas; /skor merangkum semua ruangan", () => {
+  const L = new Learner(content, { settings: { activeProgram: "TOEFL Bappenas" } }, clock);
+  const t0 = Date.parse("2026-12-01T03:00:00Z");
+  const b = playExam(L, "bank-toefl-bappenas-05", 0.7, t0);
+  const v = X.examResultView(b.r, b.comp, b.exam, { report: b.report });
+  assert.match(v.text, /Skor TOEFL Bappenas tryout ini: <b>\d{3}<\/b>/);
+  assert.match(v.text, /Perkiraan tes sungguhan<\/b>: <b>\d{3}<\/b> \(\d{3}–\d{3}\)/);
+  assert.match(v.text, /Listening — \d+\/50 \(\d+%\) · skor \d\d/);
+  assert.ok(!/Skor per bagian/.test(v.text), "skor bagian tidak diulang di baris terpisah");
+  assert.ok(v.text.split("\n").length <= 18, "hasil tetap ringkas: " + v.text.split("\n").length + " baris");
+  assert.ok(v.reply_markup.inline_keyboard.flat().some(x => x.callback_data === "go:skor:n"));
+  L.setProgram("TPA Bappenas");
+  playExam(L, L.content.packages.find(p => p.program === "TPA Bappenas").id, 0.5, t0 + 86400000);
+  const reps = L.reportPrograms();
+  assert.deepEqual(reps.map(r => r.program), ["TPA Bappenas", "TOEFL Bappenas"]);
+  const rv = X.raporView(reps, { activeProgram: "TPA Bappenas" });
+  assert.match(rv.text, /TPA Bappenas · aktif/); assert.match(rv.text, /TOEFL Bappenas/);
+  assert.equal((rv.text.match(/Perkiraan tes/g) || []).length, 2);
+  assert.match(X.raporView([]).text, /Belum ada data/);
 });

@@ -58,6 +58,7 @@ export function helpView() {
       "/kilat — sesi kilat 7 soal prioritas\n" +
       "/latihan — pilih mode latihan\n" +
       "/tryout — tryout berwaktu seperti ujian sungguhan\n" +
+      "/skor — rapor skor &amp; perkiraan skor tes sungguhan\n" +
       "/statistik — penguasaan, jadwal review, kalibrasi\n" +
       "/ruangan — ganti ruangan (program)\n" +
       "/pengaturan — mode keyakinan &amp; jam pengingat\n" +
@@ -91,8 +92,9 @@ export function mainMenuView(L, { webUrl, email, exam = null } = {}) {
       due ? [btn(`📅 Review hari ini (${due})`, "p:due")] : null,
       [btn("⚡ Sesi kilat · 7 soal", "p:micro"), btn("🧩 Pilih latihan", "go:latihan")],
       [btn("📝 Tryout berwaktu", "go:tryout")],
-      [btn("📊 Statistik", "go:stat"), btn("🏠 Ruangan", "go:room")],
-      [btn("⚙️ Pengaturan", "go:set"), webBtn(webUrl)].filter(Boolean),
+      [btn("🎯 Rapor skor", "go:skor"), btn("📊 Statistik", "go:stat")],
+      [btn("🏠 Ruangan", "go:room"), btn("⚙️ Pengaturan", "go:set")],
+      webUrl ? [webBtn(webUrl)] : null,
     ]),
   };
 }
@@ -295,7 +297,7 @@ export function statsView(L) {
     reply_markup: kb([
       wi >= 0 ? [btn(`🩹 Latih ${weakest.subject}`, `p:subject:${wi}`)] : null,
       due ? [btn(`📅 Review hari ini (${due})`, "p:due")] : null,
-      [btn("« Menu", "go:menu")],
+      [btn("🎯 Rapor skor", "go:skor"), btn("« Menu", "go:menu")],
     ]),
   };
 }
