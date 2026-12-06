@@ -42,13 +42,21 @@ Versi Telegram untuk belajar di sela kesibukan. **Progresnya menyatu dengan web*
 - **Statistik**: streak, target harian, akurasi, penguasaan per mata uji, jadwal review 7 hari, dan kalibrasi.
 - **Pengingat harian** pada jam pilihanmu, hanya bila ada review jatuh tempo atau target hari ini belum tercapai.
 - Rumus `$...$` tampil sebagai teks Unicode (mis. `3/4`, `x²`, `√(x+1)`); gambar soal dikirim sebagai foto; bacaan panjang dipecah otomatis.
-- **Tetap di web:** simulasi tryout berwaktu, materi, input soal & panel admin.
+- **Tryout berwaktu** (`/tryout`): pilih paket di ruangan aktif, baca aturannya, lalu kerjakan seperti ujian asli — waktu per sesi mata uji (tetap berjalan walau chat ditutup), peringatan sisa 5 & 1 menit, pindah sesi/kumpul otomatis saat waktu habis, tandai ragu, daftar nomor soal, lalu hasil (skor, estimasi skala, per mata uji, rekor) dan pembahasan berhalaman. Hasilnya masuk ke riwayat tryout & statistik yang sama dengan web.
+- **Tetap di web:** materi, input soal & panel admin.
 
 **Menghubungkan:** di web buka **Akun → Hubungkan Telegram**, lalu tekan tombolnya. Telegram terbuka dan chat langsung tertaut ke akunmu (kode sekali pakai, berlaku 15 menit). Bisa diputus dari web atau lewat `/pengaturan` di bot.
 
-**Perintah bot:** `/menu`, `/review`, `/kilat`, `/latihan`, `/statistik`, `/ruangan`, `/pengaturan`, `/akhiri`, `/bantuan`.
+**Perintah bot:** `/menu`, `/review`, `/kilat`, `/latihan`, `/tryout`, `/statistik`, `/ruangan`, `/pengaturan`, `/akhiri`, `/bantuan`.
 
 **Menyalakan bot (server):** buat bot di [@BotFather](https://t.me/BotFather) (`/newbot`), lalu set env `TELEGRAM_BOT_TOKEN`. Bot berjalan di proses server yang sama (long polling, tanpa webhook/domain tambahan) dan butuh `DATABASE_URL`. Opsional: `PUBLIC_URL` (alamat web untuk tombol "Buka web" & gambar relatif), `BOT_TZ` (default `Asia/Jakarta`, menentukan "hari ini" untuk review & streak), dan `BOT_REMIND_HOUR` (jam pengingat awal, default `19`). Jalankan **satu instance saja** per token. Kode bot ada di folder `bot/`.
+
+## Bank soal bawaan (folder `banks/`)
+File `banks/*.json` (format impor biasa) **ditanam otomatis ke konten pusat saat server start**: paket yang belum pernah ditanam digabung ke konten (soal diberi id stabil `<idPaket>-q001`, …) lalu dicatat di tabel `content_seeds`. Konten yang sudah ada tidak diubah, restart tidak menggandakan soal, dan paket yang sengaja dihapus admin **tidak** muncul lagi. Soal yang gagal validator dilewati (tercatat di log). Matikan dengan env `SEED_BANKS=false`.
+
+Isi saat ini: **TPA Bappenas** Paket Latihan 1–2 (masing-masing 45 soal: Verbal, Kuantitatif, Penalaran) dan **TOEFL Bappenas** Paket Latihan 1–2 (masing-masing 30 soal: Structure & Written Expression + satu bacaan Reading; belum ada Listening). Untuk menambah paket, taruh file JSON baru (dengan `id` paket baru) di folder ini.
+
+> Catatan: tab web admin yang terbuka sejak sebelum deploy lalu mengubah soal akan menimpa konten pusat dengan salinan lamanya. Muat ulang tab admin setelah deploy; bila paket bank terlanjur hilang, impor file `banks/*.json` lewat **Input Soal → Import**.
 
 ## Mata uji standar SIMAK UI Pascasarjana
 Form input menyarankan tiga mata uji: **Kemampuan Verbal**, **Kemampuan Kuantitatif**, dan **Bahasa Inggris** (bisa ditambah/diganti sesuai kebutuhan).

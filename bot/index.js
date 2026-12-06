@@ -7,8 +7,10 @@ import { TelegramApi, startPolling } from "./telegram.js";
 import { Learner, makeClock, normalizeContent, OPT_KEYS } from "./core.js";
 import { esc, plain, splitPlain, visibleLength } from "./text.js";
 import * as V from "./views.js";
+import * as X from "./exam-views.js";
 
 const MAX_Q_MS = 5 * 60 * 1000; // waktu/soal dibatasi: di chat, soal sering ditinggal lalu dilanjut nanti
+const EXAM_TICK_MS = 10 * 1000; // pengecek waktu tryout (peringatan & habis waktu)
 const LINK_TTL_MS = 15 * 60 * 1000;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
@@ -193,7 +195,8 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
   }
 
   /* ---------- Layar ---------- */
-  async function showMenu(ctx, opt) { const L = await learnerFor(ctx.acc); return reply(ctx, V.mainMenuView(L, { webUrl: btnUrl, email: ctx.acc.email }), opt); }
+  const runningExam = (acc) => (acc && acc.session && acc.session.kind === "exam" ? acc.session : null);
+  async function showMenu(ctx, opt) { const L = await learnerFor(ctx.acc); return reply(ctx, V.mainMenuView(L, { webUrl: btnUrl, email: ctx.acc.email, exam: runningExam(ctx.acc) }), opt); }
   async function showPracticeMenu(ctx, opt) { return reply(ctx, V.practiceMenuView(await learnerFor(ctx.acc)), opt); }
   async function showSubjects(ctx, opt) { return reply(ctx, V.subjectMenuView(await learnerFor(ctx.acc)), opt); }
   async function showStats(ctx, opt) { return reply(ctx, V.statsView(await learnerFor(ctx.acc)), opt); }
@@ -202,6 +205,8 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
 
   /* ---------- Sesi latihan ---------- */
   async function startPractice(ctx, mode, opts = {}) {
+    const running = runningExam(ctx.acc);
+    if (running) return reply(ctx, X.examBusyView(running), { fresh: true });
     const L = await learnerFor(ctx.acc);
     if (!V.MODES[mode]) mode = "mix";
     const ids = L.pick(mode, opts);
@@ -219,6 +224,7 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
     const old = ctx.acc.session;
     if (old && old.cur && !old.cur.revealed) await editMarkup(ctx.chatId, old.cur.msgId, NO_KB);
     if (old && old.cur && old.cur.fbMsgId) await editMarkup(ctx.chatId, old.cur.fbMsgId, NO_KB);
+    if (old && old.kind === "exam" && old.msgId) await editMarkup(ctx.chatId, old.msgId, NO_KB);
   }
   async function presentQuestion(ctx, sess, L) {
     while (sess.idx < sess.qids.length && !L.byId.get(sess.qids[sess.idx])) sess.idx++; // soal dihapus admin
@@ -303,6 +309,8 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
   }
   async function endSession(ctx, { fromMsgId } = {}) {
     const sess = ctx.acc.session;
+    if (sess && sess.kind === "exam") return reply(ctx, X.examConfirmView(sess, { clock, fromCommand: true }), { fresh: true });
+    if (sess && sess.kind) return reply(ctx, { text: "Tidak ada sesi latihan yang sedang berjalan.", reply_markup: { inline_keyboard: [[{ text: "« Menu", callback_data: "go:menu:n" }]] } }, { fresh: true });
     if (!sess) return reply(ctx, { text: "Tidak ada sesi latihan yang sedang berjalan.", reply_markup: { inline_keyboard: [[{ text: "🧩 Pilih latihan", callback_data: "go:latihan:n" }, { text: "« Menu", callback_data: "go:menu:n" }]] } }, { fresh: true });
     await closeOpenQuestion(ctx);
     if (fromMsgId) await editMarkup(ctx.chatId, fromMsgId, NO_KB);
@@ -349,6 +357,247 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
     return null;
   }
 
+  /* ---------- Tryout berwaktu ----------
+     Sesi tryout disimpan di kolom session (kind "exam") agar bertahan saat server restart.
+     Satu "kartu soal" diubah di tempat saat navigasi; bacaan/audio/gambar memicu kartu baru di bawahnya.
+     Waktu dicek setiap interaksi + oleh examTick (EXAM_TICK_MS) untuk peringatan & habis waktu. */
+  async function showTryouts(ctx, opt) {
+    const L = await learnerFor(ctx.acc);
+    return reply(ctx, X.tryoutListView(L, { active: runningExam(ctx.acc) }), opt);
+  }
+  async function tryoutPkgAt(ctx, idx) {
+    const L = await learnerFor(ctx.acc), item = L.examPackages()[Number(idx)];
+    return { L, pkg: item ? item.pkg : null };
+  }
+  async function startExam(ctx, idx) {
+    const running = runningExam(ctx.acc);
+    if (running) { await reply(ctx, X.examBusyView(running), { fresh: true }); return null; }
+    const { L, pkg } = await tryoutPkgAt(ctx, idx);
+    if (!pkg) { await showTryouts(ctx); return "Daftar tryout berubah — pilih lagi."; }
+    const exam = L.buildExam(pkg);
+    if (!exam) return "Paket ini belum punya soal.";
+    await closeOpenQuestion(ctx);
+    if (ctx.cq && ctx.cq.message) await editMarkup(ctx.chatId, ctx.cq.message.message_id, NO_KB);
+    Object.assign(exam, { sid: crypto.randomBytes(3).toString("hex"), msgId: null, sent: [] });
+    await showExamCard(ctx, exam, { fresh: true, L });
+    return "Tryout dimulai — semangat!";
+  }
+  // Catat waktu yang dihabiskan pada soal yang sedang tampil (dibatasi MAX_Q_MS per kunjungan).
+  function accrueExamTime(exam, now = Date.now()) {
+    const v = exam.view;
+    if (v && v.at && exam.sections[v.si] && exam.sections[v.si].timeMs[v.qi] != null)
+      exam.sections[v.si].timeMs[v.qi] += Math.max(0, Math.min(now - v.at, MAX_Q_MS));
+    exam.view = { si: exam.si, qi: exam.qi, at: now };
+  }
+  async function showExamCard(ctx, exam, { fresh = false, L } = {}) {
+    L = L || await learnerFor(ctx.acc);
+    accrueExamTime(exam);
+    const sec = exam.sections[exam.si], q = L.byId.get(sec.qids[exam.qi]);
+    exam.sent = exam.sent || [];
+    const pre = []; // pesan pendahulu (audio/bacaan/gambar) → kartu harus dikirim ulang di bawahnya
+    if (q) {
+      const audio = L.audioOf(q), passage = L.passageOf(q);
+      if (audio && !exam.sent.includes(audio.key)) pre.push(async () => { exam.sent.push(audio.key); await sendAudio(ctx.chatId, audio.src); });
+      if (passage && !(passage.audio && passage.audio.src) && !exam.sent.includes("b:" + passage.id)) pre.push(async () => {
+        exam.sent.push("b:" + passage.id);
+        const numbered = String(passage.text || "").split("\n").map((ln, i) => ((i + 1) % 5 === 0 ? String(i + 1).padStart(3) : "   ") + "  " + plain(ln)).join("\n");
+        await send(ctx.chatId, `📖 <b>${esc(passage.title || "Bacaan")}</b>`);
+        for (const part of splitPlain(numbered, 3500)) await send(ctx.chatId, `<pre>${esc(part)}</pre>`);
+      });
+      if (q.image) pre.push(() => sendImage(ctx.chatId, q.image));
+    }
+    let view = X.examCardView(L, exam, { clock });
+    const long = visibleLength(view.text) > 3900;
+    if (long) view = X.examCardView(L, exam, { clock, withText: false });
+    let done = false;
+    if (!fresh && !pre.length && !long && exam.msgId) {
+      try { await edit(ctx.chatId, exam.msgId, view.text, view.reply_markup); done = true; }
+      catch { /* pesan tak bisa diubah → kirim baru */ }
+    }
+    if (!done) {
+      if (exam.msgId) await editMarkup(ctx.chatId, exam.msgId, NO_KB);
+      for (const f of pre) await f();
+      if (long && q) for (const part of splitPlain(plain(q.text), 3500)) await send(ctx.chatId, esc(part));
+      const msg = await send(ctx.chatId, view.text, view.reply_markup);
+      exam.msgId = msg.message_id;
+    }
+    await saveSession(ctx, exam);
+  }
+  // Ganti isi kartu dengan layar lain (daftar soal / konfirmasi) tanpa memindah soal aktif.
+  async function showExamPanel(ctx, exam, view) {
+    try { if (exam.msgId) { await edit(ctx.chatId, exam.msgId, view.text, view.reply_markup); return; } }
+    catch { /* kirim baru */ }
+    if (exam.msgId) await editMarkup(ctx.chatId, exam.msgId, NO_KB);
+    const msg = await send(ctx.chatId, view.text, view.reply_markup);
+    exam.msgId = msg.message_id;
+    await saveSession(ctx, exam);
+  }
+  // Waktu habis / lanjut sesi. Mengembalikan true bila sesi atau ujian berganti.
+  async function enforceExamTime(ctx, exam, now = Date.now()) {
+    let changed = false;
+    while (exam.sections[exam.si].endsAt <= now) {
+      const sec = exam.sections[exam.si];
+      if (exam.si >= exam.sections.length - 1) { await finishExam(ctx, exam, { timedOut: true }); return true; }
+      accrueExamTime(exam, sec.endsAt);
+      exam.si++; exam.qi = 0;
+      const next = exam.sections[exam.si];
+      next.endsAt = now + next.minutes * 60000; // sesi berikutnya mulai saat habis waktu terdeteksi (seperti web)
+      exam.view = null;
+      if (exam.msgId) { await editMarkup(ctx.chatId, exam.msgId, NO_KB); exam.msgId = null; }
+      await send(ctx.chatId, `⏰ <b>Waktu sesi ${esc(sec.subject)} habis.</b> Lanjut ke sesi ${exam.si + 1}/${exam.sections.length}: <b>${esc(next.subject)}</b> — ${next.qids.length} soal, ${next.minutes} menit.`);
+      changed = true;
+    }
+    if (changed) await showExamCard(ctx, exam, { fresh: true });
+    return changed;
+  }
+  async function advanceExamSection(ctx, exam) {
+    accrueExamTime(exam);
+    exam.si++; exam.qi = 0; exam.view = null;
+    const next = exam.sections[exam.si];
+    next.endsAt = Date.now() + next.minutes * 60000;
+    if (exam.msgId) await editMarkup(ctx.chatId, exam.msgId, NO_KB);
+    await send(ctx.chatId, `▶️ <b>Sesi ${exam.si + 1}/${exam.sections.length}: ${esc(next.subject)}</b> — ${next.qids.length} soal, ${next.minutes} menit. Waktu mulai berjalan.`);
+    exam.msgId = null;
+    await showExamCard(ctx, exam, { fresh: true });
+  }
+  async function finishExam(ctx, exam, { timedOut = false } = {}) {
+    accrueExamTime(exam);
+    exam.view = null;
+    const content = await loadContent();
+    let r, comp;
+    await mutateProgress(ctx.acc.user_id, (data) => {
+      const L = new Learner(content, data, clock);
+      r = L.examResult(exam);
+      comp = L.recordExam(r);
+    });
+    if (exam.msgId) await editMarkup(ctx.chatId, exam.msgId, NO_KB);
+    // Simpan versi selesai (tanpa kunci di layar sebelumnya) agar pembahasan bisa dibuka setelahnya.
+    const done = { kind: "examDone", sid: exam.sid, pkgId: exam.pkgId, pkgName: exam.pkgName, program: exam.program,
+      sections: exam.sections.map(s => ({ subject: s.subject, qids: s.qids, orders: s.orders, answers: s.answers })) };
+    await saveSession(ctx, done);
+    const v = X.examResultView(r, comp, exam, { timedOut });
+    return send(ctx.chatId, v.text, v.reply_markup);
+  }
+  async function showExamReview(ctx, done, filter, page) {
+    const L = await learnerFor(ctx.acc);
+    const items = [];
+    done.sections.forEach((sec, si) => sec.qids.forEach((qid, i) => {
+      const q = L.byId.get(qid), d = sec.answers[i], picked = d == null ? null : sec.orders[i][d];
+      items.push({ qid, si, i, picked, outcome: !q ? "empty" : d == null ? "empty" : picked === q.answer ? "correct" : "wrong" });
+    }));
+    if (ctx.cq && ctx.cq.message) await editMarkup(ctx.chatId, ctx.cq.message.message_id, NO_KB);
+    const v = X.examReviewView(L, done, items, { filter, page });
+    for (let i = 0; i < v.messages.length; i++) await send(ctx.chatId, v.messages[i], i === v.messages.length - 1 ? v.reply_markup : undefined);
+  }
+  async function answerExam(ctx, exam, si, qi, d) {
+    const sec = exam.sections[exam.si];
+    if (si !== exam.si || !(qi >= 0 && qi < sec.qids.length)) return "Soal itu sudah lewat.";
+    const nOpt = sec.orders[qi].length;
+    if (!(d >= 0 && d < nOpt)) return null;
+    if (sec.answers[qi] === d && exam.qi === qi) { sec.answers[qi] = null; exam.qi = qi; await showExamCard(ctx, exam); return "Jawaban dihapus"; }
+    sec.answers[qi] = d;
+    exam.qi = qi < sec.qids.length - 1 ? qi + 1 : qi; // otomatis lanjut ke soal berikutnya
+    await showExamCard(ctx, exam);
+    const t = sec.answers.filter(a => a != null).length;
+    return qi >= sec.qids.length - 1
+      ? (t === sec.qids.length ? `${OPT_KEYS[d]} ✓ — semua soal sesi ini terjawab` : `${OPT_KEYS[d]} ✓ — ini soal terakhir; cek 🗂 Daftar soal`)
+      : `${OPT_KEYS[d]} ✓`;
+  }
+  async function onExamAction(ctx, [sid, act, a1, a2, a3]) {
+    const sess = ctx.acc.session;
+    if (sess && sess.kind === "examDone" && sess.sid === sid && act === "v") { await showExamReview(ctx, sess, a1 === "a" ? "a" : "w", Number(a2) || 0); return null; }
+    if (!sess || sess.kind !== "exam" || sess.sid !== sid) {
+      if (ctx.cq && ctx.cq.message) await editMarkup(ctx.chatId, ctx.cq.message.message_id, NO_KB);
+      return "Tryout ini sudah berakhir.";
+    }
+    const exam = sess;
+    if (await enforceExamTime(ctx, exam)) return "Waktu sesi habis.";
+    if (act === "noop") return null;
+    if (act === "r") { await showExamCard(ctx, exam, { fresh: true }); return null; } // lanjutkan dari menu
+    const fromCard = ctx.cq && ctx.cq.message && ctx.cq.message.message_id === exam.msgId;
+    if (!fromCard && "anpf".includes(act)) { // tombol soal di pesan lama: kirim ulang kartu aktif
+      if (ctx.cq && ctx.cq.message) await editMarkup(ctx.chatId, ctx.cq.message.message_id, NO_KB);
+      await showExamCard(ctx, exam, { fresh: true });
+      return "Pakai kartu soal terbaru di bawah ⬇️";
+    }
+    const si = Number(a1), qi = Number(a2), sec = exam.sections[exam.si];
+    switch (act) {
+      case "a": return answerExam(ctx, exam, si, qi, Number(a3));
+      case "n": case "p": {
+        if (si !== exam.si) return null;
+        exam.qi = Math.max(0, Math.min(sec.qids.length - 1, qi + (act === "n" ? 1 : -1)));
+        await showExamCard(ctx, exam);
+        return null;
+      }
+      case "f": {
+        if (si !== exam.si || !(qi >= 0 && qi < sec.qids.length)) return null;
+        sec.flags[qi] = !sec.flags[qi];
+        exam.qi = qi;
+        await showExamCard(ctx, exam);
+        return sec.flags[qi] ? "🚩 Ditandai ragu" : "Tanda ragu dilepas";
+      }
+      case "g": await showExamPanel(ctx, exam, X.examGridView(exam, { page: qi || 0, clock })); return null;
+      case "j": {
+        if (si !== exam.si) return "Sesi itu sudah berakhir.";
+        exam.qi = Math.max(0, Math.min(sec.qids.length - 1, qi || 0));
+        await showExamCard(ctx, exam);
+        return null;
+      }
+      case "s": {
+        const v = X.examConfirmView(exam, { clock, fromCommand: a1 === "all" });
+        if (fromCard) await showExamPanel(ctx, exam, v); else await reply(ctx, v, { fresh: true });
+        return null;
+      }
+      case "S": {
+        if (si !== exam.si) return null;
+        if (exam.si >= exam.sections.length - 1) { await finishExam(ctx, exam); return "Tryout dikumpulkan"; }
+        await advanceExamSection(ctx, exam);
+        return "Sesi berikutnya dimulai";
+      }
+      case "F": await finishExam(ctx, exam); return "Tryout dikumpulkan";
+      case "D": {
+        if (exam.msgId) await editMarkup(ctx.chatId, exam.msgId, NO_KB);
+        await saveSession(ctx, null);
+        await reply(ctx, X.examDiscardedView(), { fresh: true });
+        return "Tryout dibatalkan";
+      }
+    }
+    return null;
+  }
+  // Jawaban diketik saat tryout: A–E / 1–5 untuk soal yang sedang tampil.
+  async function onExamText(ctx, exam, t) {
+    if (await enforceExamTime(ctx, exam)) return;
+    const sec = exam.sections[exam.si], n = sec.orders[exam.qi].length;
+    let d = OPT_KEYS.indexOf(t);
+    if (d < 0 && /^[1-5]$/.test(t)) d = Number(t) - 1;
+    if (d >= 0 && d < n) {
+      sec.answers[exam.qi] = d;
+      if (exam.qi < sec.qids.length - 1) exam.qi++;
+      return showExamCard(ctx, exam, { fresh: true }); // jawaban diketik → kartu baru di bawah agar tetap terlihat
+    }
+    return send(ctx.chatId, `📝 Tryout sedang berjalan. Pilih jawaban dengan tombol di kartu soal, atau ketik hurufnya (A–${OPT_KEYS[n - 1] || "E"}).`,
+      { inline_keyboard: [[{ text: "▶️ Tampilkan soal aktif", callback_data: `x:${exam.sid}:r` }]] });
+  }
+  async function examTickFor(chatId) {
+    const acc = await getAccount(chatId);
+    const exam = runningExam(acc);
+    if (!exam) return;
+    const ctx = { chatId, acc, cq: null, from: null };
+    const now = Date.now();
+    if (await enforceExamTime(ctx, exam, now)) return;
+    const sec = exam.sections[exam.si], remain = sec.endsAt - now;
+    sec.warned = sec.warned || [];
+    const mark = [5, 1].find(m => remain <= m * 60000 && !sec.warned.includes(m) && sec.minutes >= m * 2);
+    if (!mark) return;
+    [5, 1].filter(m => m >= mark).forEach(m => { if (!sec.warned.includes(m)) sec.warned.push(m); });
+    await send(chatId, X.examWarnText(exam, mark, now));
+    await showExamCard(ctx, exam, { fresh: true }); // kartu (dengan sisa waktu terbaru) dipindah ke bawah peringatan
+  }
+  async function examTick() {
+    const { rows } = await pool.query("SELECT chat_id FROM telegram_accounts WHERE session->>'kind'='exam'");
+    rows.forEach(r => { const id = Number(r.chat_id); if (!chains.has(id)) enqueue(id, () => examTickFor(id)); });
+  }
+
   /* ---------- Router ---------- */
   async function onMessage(ctx, text) {
     const m = /^\/([a-zA-Z_]+)(?:@\w+)?(?:\s+([\s\S]*))?$/.exec(text);
@@ -359,6 +608,7 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
     switch (cmd) {
       case "start": case "menu": return showMenu(ctx);
       case "latihan": return showPracticeMenu(ctx);
+      case "tryout": case "ujian": return showTryouts(ctx);
       case "review": return startPractice(ctx, "due");
       case "kilat": return startPractice(ctx, "micro");
       case "statistik": case "stats": return showStats(ctx);
@@ -379,6 +629,7 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
     }
     // Jawaban diketik: A–E / 1–5, lalu Y/R/T untuk keyakinan.
     const sess = ctx.acc.session, t = text.toUpperCase();
+    if (sess && sess.kind === "exam") return onExamText(ctx, sess, t);
     if (sess && sess.cur && !sess.cur.revealed) {
       const conf = { Y: "sure", R: "unsure", T: "guess" }[t];
       if (conf && sess.cur.pending != null) return finalize(ctx, sess, sess.cur.pending, conf);
@@ -411,6 +662,7 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
         else if (target === "room") await showRooms(ctx, opt);
         else if (target === "set") await showSettings(ctx, opt);
         else if (target === "help") await reply(ctx, V.helpView(), opt);
+        else if (target === "tryout") await showTryouts(ctx, opt);
         return null;
       }
       case "p": {
@@ -424,6 +676,17 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
         return null;
       }
       case "q": return onQuestionAction(ctx, rest);
+      case "x": return onExamAction(ctx, rest);
+      case "t": {
+        if (rest[0] === "i") {
+          const { L, pkg } = await tryoutPkgAt(ctx, rest[1]);
+          if (!pkg) { await showTryouts(ctx); return "Daftar tryout berubah — pilih lagi."; }
+          await reply(ctx, X.tryoutIntroView(L, pkg, Number(rest[1])));
+          return null;
+        }
+        if (rest[0] === "go") return startExam(ctx, rest[1]);
+        return null;
+      }
       case "room": {
         const L = await learnerFor(ctx.acc), progs = L.availablePrograms();
         const prog = rest[0] === "-" ? "" : progs[Number(rest[0])];
@@ -512,6 +775,7 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
     { command: "review", description: "Review soal jatuh tempo hari ini" },
     { command: "kilat", description: "Sesi kilat 7 soal prioritas" },
     { command: "latihan", description: "Pilih mode latihan" },
+    { command: "tryout", description: "Tryout berwaktu seperti ujian sungguhan" },
     { command: "statistik", description: "Penguasaan, jadwal review, kalibrasi" },
     { command: "ruangan", description: "Ganti ruangan (program)" },
     { command: "pengaturan", description: "Mode keyakinan & jam pengingat" },
@@ -530,11 +794,14 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
   const timer = setInterval(tick, 60 * 1000);
   timer.unref();
   setTimeout(tick, 5000).unref();
+  const xtick = () => examTick().catch(e => log.warn("⚠️  Waktu tryout:", e.message));
+  const examTimer = setInterval(xtick, EXAM_TICK_MS);
+  examTimer.unref();
 
   bot = {
     me, send,
-    stop() { stopPolling(); clearInterval(timer); bot = null; },
-    _test: { reminderTick, idle: () => Promise.all([...chains.values()]) }, // untuk pengujian
+    stop() { stopPolling(); clearInterval(timer); clearInterval(examTimer); bot = null; },
+    _test: { reminderTick, examTick, idle: () => Promise.all([...chains.values()]) }, // untuk pengujian
   };
   return bot;
 }

@@ -10,6 +10,7 @@ RUN npm install --omit=dev
 # Kode aplikasi
 COPY server.js ./
 COPY bot ./bot
+COPY banks ./banks
 COPY public ./public
 
 ENV PORT=3000

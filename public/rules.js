@@ -181,7 +181,40 @@
     return b && b.n > 0 ? (b.minutes * 60) / b.n : null;
   }
 
+  /* ---------- Format ujian per ruangan ----------
+     Satu sumber untuk web (ROOMS di app.js) & bot Telegram (tryout berwaktu):
+     scoring = aturan nilai, scale = skala laporan, blueprint = format ujian asli, options = jumlah opsi.
+     Ruangan yang tidak tercantum memakai DEFAULT_SCORING (SIMAK: +4/−1/0) tanpa skala. */
+  const ROOM_EXAM = {
+    "TPA Bappenas": {
+      options: 5,
+      scoring: { correct: 1, wrong: 0, empty: 0 },
+      scale: { type: "linear", min: 200, max: 800 },
+      blueprint: [
+        { subject: "Kemampuan Verbal", n: 90, minutes: 60 },
+        { subject: "Kemampuan Kuantitatif", n: 90, minutes: 60 },
+        { subject: "Kemampuan Penalaran", n: 70, minutes: 60 },
+      ],
+    },
+    "TOEFL Bappenas": {
+      options: 4,
+      scoring: { correct: 1, wrong: 0, empty: 0 },
+      scale: { type: "toefl-itp", sections: {
+        "Listening Comprehension": [31, 68],
+        "Structure & Written Expression": [31, 68],
+        "Reading Comprehension": [31, 67],
+      } },
+      blueprint: [
+        { subject: "Listening Comprehension", n: 50, minutes: 35 },
+        { subject: "Structure & Written Expression", n: 40, minutes: 25 },
+        { subject: "Reading Comprehension", n: 50, minutes: 55 },
+      ],
+    },
+  };
+  function roomExam(prog) { return ROOM_EXAM[prog] || {}; }
+
   const TSRules = {
+    ROOM_EXAM, roomExam,
     OPT_KEYS, DEFAULT_SCORING, normScoring, scoreOf, maxScoreOf, hasPenalty, pctFromAccuracy, wilson,
     scaleRange, pctToScale, scaleToPct, toScale,
     hasFixedOrderOptions, shouldShuffle, stripAnswerLetter,

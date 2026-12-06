@@ -20,6 +20,19 @@ export const ROOM_ICONS = {
 export const DIFFICULTY = { 1: { label: "Mudah", icon: "🟢" }, 2: { label: "Sedang", icon: "🟡" }, 3: { label: "Sulit", icon: "🔴" } };
 export const CONF_META = { sure: { label: "Yakin", icon: "💪" }, unsure: { label: "Ragu", icon: "🤔" }, guess: { label: "Tebak", icon: "🎲" } };
 export const SRS_DAY = 86400000;
+export const DEFAULT_SECTION_MIN = 30; // sama dengan DEFAULT_SECTION_MIN di app.js
+// Sama dengan ACHIEVEMENTS di app.js (id & syarat dicek di recordExam, setara processCompletion).
+export const ACHIEVEMENTS = [
+  { id: "first_try",       icon: "🎯", name: "Langkah Pertama" },
+  { id: "full_house",      icon: "✅", name: "Tuntas" },
+  { id: "flawless",        icon: "✨", name: "Tanpa Cela" },
+  { id: "perfect_subject", icon: "💯", name: "Spesialis" },
+  { id: "high_scorer",     icon: "🏆", name: "Juara" },
+  { id: "sharp_shooter",   icon: "🎓", name: "Nyaris Sempurna" },
+  { id: "new_record",      icon: "📈", name: "Rekor Baru" },
+  { id: "persistent",      icon: "🔥", name: "Gigih" },
+  { id: "marathon",        icon: "🏃", name: "Maraton" },
+];
 export function programOf(p) { return (p && p.program) ? p.program : PROGRAM_OTHER; }
 
 export function shuffle(arr) {
@@ -55,6 +68,7 @@ export function makeClock(tz = "Asia/Jakarta") {
       return wall - offset(wall - offset(ts));
     },
     hour(ts = Date.now()) { return local(ts).getUTCHours(); },
+    hm(ts = Date.now()) { const d = local(ts); return `${String(d.getUTCHours()).padStart(2, "0")}.${String(d.getUTCMinutes()).padStart(2, "0")}`; },
     weekday(ts = Date.now()) { return local(ts).getUTCDay(); }, // 0 = Minggu
   };
 }
@@ -260,6 +274,110 @@ export class Learner {
     return this.p.calibByRoom[prog] || { sure: { n: 0, correct: 0 }, unsure: { n: 0, correct: 0 }, guess: { n: 0, correct: 0 } };
   }
   pkgOf(q) { return this.content.packages.find(p => p.id === q.packageId) || null; }
+  pkgById(id) { return this.content.packages.find(p => p.id === id) || null; }
+
+  /* ----- Tryout berwaktu (setara buildSections/beginExam/finishExam/processCompletion di web) ----- */
+  // Paket di ruangan aktif yang punya soal, urut sesuai urutan di konten.
+  examPackages() {
+    const ap = this.program, n = {};
+    this.content.questions.forEach(q => { n[q.packageId] = (n[q.packageId] || 0) + 1; });
+    return this.content.packages.filter(p => (!ap || programOf(p) === ap) && n[p.id]).map(p => ({ pkg: p, count: n[p.id] }));
+  }
+  questionsOf(pkgId) { return this.content.questions.filter(q => q.packageId === pkgId); }
+  scoringFor(pkg) { return TSRules.normScoring((pkg && pkg.scoring) || TSRules.roomExam(programOf(pkg)).scoring); }
+  examSections(pkg) {
+    const qs = this.questionsOf(pkg.id);
+    if (pkg.mode === "sections") {
+      const order = [], map = {};
+      qs.forEach(q => { const s = q.subject || "Lainnya"; if (!map[s]) { map[s] = []; order.push(s); } map[s].push(q); });
+      const mins = pkg.sectionMinutes || {};
+      return order.map(s => ({ subject: s, minutes: Number(mins[s]) || DEFAULT_SECTION_MIN, qs: map[s] }));
+    }
+    return [{ subject: null, minutes: Number(pkg.durationMin) || DEFAULT_SECTION_MIN, qs }];
+  }
+  // Sesi tryout yang bisa disimpan sebagai JSON (kolom telegram_accounts.session).
+  buildExam(pkg, now = Date.now()) {
+    const sections = this.examSections(pkg).map(sec => {
+      const list = pkg.shuffleQuestions ? shuffle(sec.qs) : sec.qs;
+      return {
+        subject: sec.subject, minutes: sec.minutes,
+        qids: list.map(q => q.id), orders: list.map(q => this.optionOrder(q)),
+        answers: list.map(() => null), flags: list.map(() => false), timeMs: list.map(() => 0),
+        endsAt: null, warned: [],
+      };
+    });
+    if (!sections.length) return null;
+    sections[0].endsAt = now + sections[0].minutes * 60000;
+    return {
+      kind: "exam", pkgId: pkg.id, pkgName: pkg.name || "Tryout", program: programOf(pkg), mode: pkg.mode === "sections" ? "sections" : "single",
+      scoring: this.scoringFor(pkg), sections, si: 0, qi: 0, startedAt: now, view: null,
+    };
+  }
+  // Hitung hasil tanpa menulis apa pun (setara bagian awal finishExam di web).
+  examResult(exam) {
+    let correct = 0, wrong = 0, empty = 0, totalTimeMs = 0;
+    const bySubject = {}, items = [];
+    exam.sections.forEach(sec => sec.qids.forEach((qid, i) => {
+      const q = this.byId.get(qid);
+      if (!q) return; // soal dihapus admin selama ujian
+      const subj = q.subject || sec.subject || "Lainnya";
+      const b = bySubject[subj] = bySubject[subj] || { correct: 0, wrong: 0, empty: 0, total: 0, timeMs: 0 };
+      b.total++;
+      const t = sec.timeMs[i] || 0;
+      b.timeMs += t; totalTimeMs += t;
+      const d = sec.answers[i], picked = d == null ? null : sec.orders[i][d];
+      let outcome;
+      if (d == null) { empty++; b.empty++; outcome = "empty"; }
+      else if (picked === q.answer) { correct++; b.correct++; outcome = "correct"; }
+      else { wrong++; b.wrong++; outcome = "wrong"; }
+      items.push({ qid, si: exam.sections.indexOf(sec), i, picked, outcome, t });
+    }));
+    const scoring = TSRules.normScoring(exam.scoring);
+    const total = correct + wrong + empty;
+    const scale = TSRules.roomExam(exam.program).scale || null;
+    return {
+      pkgId: exam.pkgId, pkgName: exam.pkgName, program: exam.program, correct, wrong, empty, total,
+      score: TSRules.scoreOf(correct, wrong, empty, scoring), maxScore: TSRules.maxScoreOf(total, scoring),
+      bySubject, totalTimeMs, scoring, scale, scaled: scale ? TSRules.toScale(scale, bySubject) : null, items,
+    };
+  }
+  // Tulis hasil ke progres: statistik per soal + rekor paket + pencapaian (setara processCompletion).
+  recordExam(r, now = Date.now()) {
+    r.items.forEach(it => this.recordAnswer(it.qid, it.outcome, it.t, it.picked, null));
+    const pct = r.maxScore > 0 ? Math.round((r.score / r.maxScore) * 100) : 0;
+    const rec = this.p.records[r.pkgId] || { best: null, attempts: 0, history: [] };
+    if (!Array.isArray(rec.history)) rec.history = [];
+    const prevBest = rec.best || null;
+    rec.attempts = (rec.attempts || 0) + 1;
+    let isNewRecord = false;
+    if (prevBest == null || r.score > prevBest.score) {
+      rec.best = { score: r.score, pct, maxScore: r.maxScore, date: now };
+      if (prevBest != null) isNewRecord = true;
+    }
+    rec.lastScore = r.score;
+    const subjSnap = {};
+    Object.entries(r.bySubject).forEach(([s, d]) => { subjSnap[s] = { correct: d.correct, wrong: d.wrong, empty: d.empty, total: d.total }; });
+    rec.history.push({ date: now, score: r.score, pct, correct: r.correct, wrong: r.wrong, empty: r.empty, maxScore: r.maxScore,
+      durationMs: r.totalTimeMs || 0, bySubject: subjSnap, program: r.program || "", scoring: r.scoring || null,
+      scaled: r.scaled && r.scaled.total != null ? r.scaled.total : null });
+    if (rec.history.length > 20) rec.history = rec.history.slice(-20);
+    this.p.records[r.pkgId] = rec;
+    const totalAttempts = Object.values(this.p.records).reduce((a, x) => a + ((x && x.attempts) || 0), 0);
+    const checks = {
+      first_try: true,
+      full_house: r.empty === 0,
+      flawless: r.wrong === 0 && r.correct > 0,
+      perfect_subject: Object.values(r.bySubject).some(d => d.total > 0 && d.correct === d.total),
+      high_scorer: pct >= 80,
+      sharp_shooter: pct >= 95,
+      new_record: isNewRecord,
+      persistent: totalAttempts >= 5,
+      marathon: totalAttempts >= 10,
+    };
+    const newly = ACHIEVEMENTS.filter(a => checks[a.id] && !this.p.achievements[a.id]);
+    newly.forEach(a => { this.p.achievements[a.id] = now; });
+    return { isNewRecord, prevBest, best: rec.best, attempts: rec.attempts, pct, newly };
+  }
   // Bacaan berkelompok (pkg.passages + q.passageId), setara passageOf() di web.
   passageOf(q) {
     if (!q || !q.passageId) return null;

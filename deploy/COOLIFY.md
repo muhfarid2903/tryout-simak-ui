@@ -68,6 +68,7 @@ otomatis ter-deploy. Untuk update kode: edit lokal → `git push`.
 | `PUBLIC_URL` | tidak | Alamat publik web (https) untuk tombol "Buka web" di bot & gambar soal berpath relatif. |
 | `BOT_TZ` | tidak | Zona waktu penentu "hari ini" (review, streak, pengingat). Default `Asia/Jakarta`. |
 | `BOT_REMIND_HOUR` | tidak | Jam pengingat harian awal (0–23) untuk akun yang baru terhubung. Default `19`. |
+| `SEED_BANKS` | tidak | `false` = jangan tanam bank soal bawaan (`banks/*.json`) ke konten pusat saat start. Default: tanam paket yang belum pernah ditanam. |
 
 ### Catatan data & keamanan
 - **Wajib login**: konten (paket & soal) dikelola admin secara terpusat; progres tiap

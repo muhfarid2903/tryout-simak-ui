@@ -1,0 +1,118 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { Learner, makeClock, TSRules } from "../bot/core.js";
+import { loadBanks } from "../banks/seed.js";
+import * as X from "../bot/exam-views.js";
+import { visibleLength } from "../bot/text.js";
+
+const clock = makeClock("Asia/Jakarta");
+const banks = loadBanks();
+const content = { packages: banks.flatMap(b => b.packages), questions: banks.flatMap(b => b.questions) };
+
+test("bank Bappenas: semua soal lolos validator & jumlahnya sesuai", () => {
+  banks.forEach(b => assert.deepEqual(b.issues, [], b.file));
+  const by = (prog) => content.questions.filter(q => content.packages.find(p => p.id === q.packageId).program === prog).length;
+  assert.equal(by("TPA Bappenas"), 90);
+  assert.equal(by("TOEFL Bappenas"), 60);
+  content.questions.forEach(q => assert.ok(!/\bJawaban\s*:/.test(q.pembahasan), q.text));
+});
+
+test("bank TOEFL: rujukan 'line N' cocok dengan baris bacaan", () => {
+  content.questions.filter(q => q.passageId).forEach(q => {
+    const m = /"([^"]+)" in line (\d+)/.exec(q.text);
+    if (!m) return;
+    const pkg = content.packages.find(p => p.id === q.packageId);
+    const lines = pkg.passages.find(p => p.id === q.passageId).text.split("\n");
+    assert.ok(lines[Number(m[2]) - 1].includes(m[1]), `${m[1]} tidak ada di baris ${m[2]}`);
+  });
+});
+
+test("tryout: susun sesi per mata uji dengan waktu sendiri", () => {
+  const L = new Learner(content, {}, clock);
+  L.setProgram("TPA Bappenas");
+  const list = L.examPackages();
+  assert.equal(list.length, 2);
+  const now = 1_700_000_000_000;
+  const exam = L.buildExam(list[0].pkg, now);
+  assert.deepEqual(exam.sections.map(s => [s.subject, s.qids.length, s.minutes]),
+    [["Kemampuan Verbal", 15, 10], ["Kemampuan Kuantitatif", 15, 10], ["Kemampuan Penalaran", 15, 13]]);
+  assert.equal(exam.sections[0].endsAt, now + 10 * 60000);
+  assert.equal(exam.sections[1].endsAt, null);
+  assert.deepEqual(exam.scoring, { correct: 1, wrong: 0, empty: 0 });
+  // soal perbandingan kuantitatif tidak diacak opsinya
+  const qi = exam.sections[1].qids.findIndex(id => L.byId.get(id).noShuffle);
+  assert.deepEqual(exam.sections[1].orders[qi], [0, 1, 2, 3, 4]);
+});
+
+test("tryout: skor tanpa nilai minus, skala 200–800, rekor & pencapaian", () => {
+  const progress = {};
+  const L = new Learner(content, progress, clock);
+  L.setProgram("TPA Bappenas");
+  const pkg = L.examPackages()[0].pkg;
+  const exam = L.buildExam(pkg);
+  // jawab semua benar di sesi 1, semua salah di sesi 2, kosongkan sesi 3
+  exam.sections[0].answers = exam.sections[0].qids.map((id, i) => exam.sections[0].orders[i].indexOf(L.byId.get(id).answer));
+  exam.sections[1].answers = exam.sections[1].qids.map((id, i) => exam.sections[1].orders[i].findIndex(o => o !== L.byId.get(id).answer));
+  const r = L.examResult(exam);
+  assert.equal(r.correct, 15); assert.equal(r.wrong, 15); assert.equal(r.empty, 15);
+  assert.equal(r.score, 15); assert.equal(r.maxScore, 45);
+  assert.equal(r.scaled.total, 200 + Math.round(600 * 15 / 45));
+  const comp = L.recordExam(r);
+  assert.equal(comp.pct, 33);
+  assert.equal(progress.records[pkg.id].attempts, 1);
+  assert.equal(progress.records[pkg.id].history[0].scaled, r.scaled.total);
+  assert.ok(comp.newly.some(a => a.id === "first_try"));
+  assert.ok(comp.newly.some(a => a.id === "perfect_subject"));
+  assert.equal(Object.keys(progress.qstats).length, 45);
+  const wrongId = exam.sections[1].qids[0];
+  assert.equal(progress.qstats[wrongId].lastResult, "wrong");
+  // percobaan kedua lebih baik → rekor baru
+  exam.sections[1].answers = exam.sections[1].qids.map((id, i) => exam.sections[1].orders[i].indexOf(L.byId.get(id).answer));
+  const comp2 = L.recordExam(L.examResult(exam));
+  assert.equal(comp2.isNewRecord, true);
+});
+
+test("tryout TOEFL: skor per bagian, total kosong karena tanpa Listening", () => {
+  const L = new Learner(content, {}, clock);
+  L.setProgram("TOEFL Bappenas");
+  const exam = L.buildExam(L.examPackages()[0].pkg);
+  const r = L.examResult(exam);
+  assert.equal(r.scaled.total, null);
+  assert.deepEqual(r.scaled.missing, ["Listening Comprehension"]);
+  const v = X.examResultView(r, L.recordExam(r), { ...exam, sid: "abc123" });
+  assert.match(v.text, /tanpa Listening Comprehension/);
+});
+
+test("tampilan tryout: kartu, daftar soal, konfirmasi, pembahasan — aman untuk Telegram", () => {
+  const L = new Learner(content, {}, clock);
+  L.setProgram("TOEFL Bappenas");
+  const exam = Object.assign(L.buildExam(L.examPackages()[1].pkg), { sid: "abc123" });
+  const allButtons = (rm) => rm.inline_keyboard.flat();
+  const okData = (rm) => allButtons(rm).forEach(b => assert.ok(Buffer.byteLength(b.callback_data) <= 64, b.callback_data));
+  for (let si = 0; si < exam.sections.length; si++) {
+    exam.si = si;
+    for (let qi = 0; qi < exam.sections[si].qids.length; qi++) {
+      exam.qi = qi;
+      const v = X.examCardView(L, exam, { clock });
+      assert.ok(visibleLength(v.text) < 4096);
+      okData(v.reply_markup);
+    }
+    okData(X.examGridView(exam, { clock }).reply_markup);
+    okData(X.examConfirmView(exam, { clock }).reply_markup);
+  }
+  exam.si = 0; exam.qi = 0;
+  const intro = X.tryoutIntroView(L, L.examPackages()[1].pkg, 1);
+  assert.match(intro.text, /2 sesi/);
+  const items = L.examResult(exam).items;
+  const rv = X.examReviewView(L, exam, items, { filter: "a", page: 0 });
+  rv.messages.forEach(m => assert.ok(visibleLength(m) <= 3800));
+  assert.match(rv.messages[0], /1\/6/);
+  okData(rv.reply_markup);
+});
+
+test("format jam & rentang skala tetap sejalan dengan web", () => {
+  assert.equal(X.fmtClock(61_000), "1:01");
+  assert.equal(X.fmtClock(3_600_000 + 5_000), "1:00:05");
+  assert.deepEqual(TSRules.scaleRange(TSRules.roomExam("TOEFL Bappenas").scale), [310, 677]);
+  assert.equal(clock.hm(Date.UTC(2026, 0, 1, 12, 5)), "19.05");
+});
