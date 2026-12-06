@@ -13,7 +13,7 @@ test("bank Bappenas: semua soal lolos validator & jumlahnya sesuai", () => {
   banks.forEach(b => assert.deepEqual(b.issues, [], b.file));
   const by = (prog) => content.questions.filter(q => content.packages.find(p => p.id === q.packageId).program === prog).length;
   assert.equal(by("TPA Bappenas"), 90);
-  assert.equal(by("TOEFL Bappenas"), 180);
+  assert.equal(by("TOEFL Bappenas"), 270);
   content.questions.forEach(q => assert.ok(!/\bJawaban\s*:/.test(q.pembahasan), q.text));
 });
 
@@ -144,6 +144,35 @@ test("daftar tryout: label tombol ringkas tanpa nama ruangan & jumlah soal ganda
   // teks daftar tidak mengulang isi tombol
   const text = X.tryoutListView(L).text;
   assert.ok(!/Paket Latihan/.test(text) && text.split("\n").length <= 2, text);
+});
+
+test("Simulasi ITP 1: format penuh ITP (Structure 15 + WE 25 / 25 mnt, Reading 5 bacaan × 10 / 55 mnt)", () => {
+  const L = new Learner(content, {}, clock);
+  const pkg = content.packages.find(p => p.id === "bank-toefl-bappenas-05");
+  const secs = L.examSections(pkg);
+  assert.deepEqual(secs.map(s => [s.subject, s.qs.length, s.minutes]),
+    [["Structure & Written Expression", 40, 25], ["Reading Comprehension", 50, 55]]);
+  const qs = L.questionsOf(pkg.id);
+  assert.equal(qs.filter(q => q.subtopic.startsWith("Structure ·")).length, 15);
+  assert.equal(qs.filter(q => q.subtopic.startsWith("Written Expression ·")).length, 25);
+  const per = {}; qs.filter(q => q.passageId).forEach(q => { per[q.passageId] = (per[q.passageId] || 0) + 1; });
+  assert.deepEqual(Object.values(per), [10, 10, 10, 10, 10]);
+  // tipe Reading yang sebelumnya belum ada
+  ["Definition (Structural Clue)", "Transition (Paragraph Following)", "Vocabulary (Word Parts)", "Author's Attitude"]
+    .forEach(t => assert.ok(qs.some(q => q.subtopic === t), t));
+  // kata yang dikutip di soal "line N" muncul tepat sekali di baris itu
+  qs.filter(q => /" in line \d+/.test(q.text)).forEach(q => {
+    const [, w, n] = /"([^"]+)" in line (\d+)/.exec(q.text);
+    const line = pkg.passages.find(p => p.id === q.passageId).text.split("\n")[Number(n) - 1];
+    assert.equal((line.match(new RegExp(`\\b${w}\\b`, "gi")) || []).length, 1, `${w} @ ${n}: ${line}`);
+  });
+});
+
+test("semua soal Structure & WE TOEFL berlabel skill (statistik kelemahan per skill)", () => {
+  content.questions.filter(q => q.subject === "Structure & Written Expression")
+    .forEach(q => assert.match(q.subtopic, /^(Structure|Written Expression) · /, q.text));
+  ["bank-toefl-bappenas-01", "bank-toefl-bappenas-02"].forEach(id =>
+    assert.equal(content.packages.find(p => p.id === id).bankRev, 2));
 });
 
 test("format jam & rentang skala tetap sejalan dengan web", () => {
