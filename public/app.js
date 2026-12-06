@@ -848,7 +848,8 @@ function availablePrograms() {
 function subjectsOf(pkgId) {
   const order = [];
   questionsOf(pkgId).forEach(q => { const s = q.subject || "Lainnya"; if (!order.includes(s)) order.push(s); });
-  return order;
+  const pkg = pkgById(pkgId);
+  return sortSections(order, pkg && pkg.sectionOrder);
 }
 // Daftar sub-topik untuk sebuah mata uji = judul topik di materi (satu sumber kebenaran).
 // Mata uji tanpa materi bawaan → [] (editor jatuh ke input teks bebas).
@@ -2818,10 +2819,18 @@ function selfExplainBlock(q) {
   return wrap;
 }
 
+// Urutan sesi: pkg.sectionOrder (opsional) bila ada, selain itu urutan kemunculan soal. Setara di bot/core.js.
+function sortSections(order, pref) {
+  if (!Array.isArray(pref) || !pref.length) return order;
+  const rank = (s) => { const i = pref.indexOf(s); return i < 0 ? pref.length : i; };
+  const pos = new Map(order.map((s, i) => [s, i]));
+  return order.sort((a, b) => rank(a) - rank(b) || pos.get(a) - pos.get(b));
+}
 function buildSections(pkg, qs) {
   if (pkg.mode === "sections") {
     const order = [], map = {};
     qs.forEach(q => { const s = q.subject || "Lainnya"; if (!map[s]) { map[s] = []; order.push(s); } map[s].push(q); });
+    sortSections(order, pkg.sectionOrder);
     return order.map(s => ({ subject: s, minutes: pkg.sectionMinutes[s] || DEFAULT_SECTION_MIN, qs: map[s] }));
   }
   return [{ subject: null, minutes: pkg.durationMin, qs }];
