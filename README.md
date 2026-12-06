@@ -56,7 +56,9 @@ File `banks/*.json` (format impor biasa) **ditanam otomatis ke konten pusat saat
 
 Isi saat ini: **TPA Bappenas** Paket Latihan 1–2 (masing-masing 45 soal: Verbal, Kuantitatif, Penalaran) dan **TOEFL Bappenas** Paket Latihan 1–2 (masing-masing 30 soal: Structure & Written Expression + satu bacaan Reading) serta Paket Latihan 3–4 (masing-masing 60 soal berformat mini-ITP: 15 Structure + 25 Written Expression dalam 25 menit, lalu 2 bacaan × 10 soal; tiap soal diberi label skill). Belum ada Listening. Semua soal orisinal; buku persiapan TOEFL hanya dipakai sebagai acuan cakupan skill, jangan menyalin soal/audio berhak cipta ke bank. Untuk menambah paket, taruh file JSON baru (dengan `id` paket baru) di folder ini.
 
-> Catatan: tab web admin yang terbuka sejak sebelum deploy lalu mengubah soal akan menimpa konten pusat dengan salinan lamanya. Muat ulang tab admin setelah deploy; bila paket bank terlanjur hilang, impor file `banks/*.json` lewat **Input Soal → Import**.
+> Simpan konten pusat memakai cek versi: web mengirim `baseUpdatedAt` (versi konten yang terakhir ia tarik) dan server menolak (409) bila konten pusat sudah lebih baru — mis. bank baru ditanam saat deploy atau admin lain menyimpan. Tab yang ditolak otomatis memuat konten terbaru. Web juga hanya mengunggah konten bila isinya berubah (bukan setiap kali progres latihan tersimpan).
+>
+> `SEED_REV` di `banks/seed.js`: paket yang tercatat dengan revisi lebih rendah dan tidak ada di konten pusat ditanam ulang sekali. Naikkan hanya untuk memulihkan paket yang hilang tanpa sengaja (paket yang dihapus admin juga ikut kembali). Rev 2 memulihkan paket yang tertimpa tab admin lama sebelum ada cek versi.
 
 ## Mata uji standar SIMAK UI Pascasarjana
 Form input menyarankan tiga mata uji: **Kemampuan Verbal**, **Kemampuan Kuantitatif**, dan **Bahasa Inggris** (bisa ditambah/diganti sesuai kebutuhan).

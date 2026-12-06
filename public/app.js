@@ -4922,6 +4922,10 @@ const TOKEN_KEY = "tryout_simak_ui_token";
 const EMAIL_KEY = "tryout_simak_ui_email";
 const ROLE_KEY = "tryout_simak_ui_role";
 let progTimer = null, contentTimer = null;
+// Versi konten pusat yang terakhir ditarik/didorong tab ini + sidik isinya. Konten hanya didorong bila
+// isinya berubah, dan server menolaknya (409) bila konten pusat sudah lebih baru dari versi ini.
+let contentBaseAt = null, contentSig = null;
+function markContentSynced(updatedAt) { contentBaseAt = Number(updatedAt) || 0; contentSig = JSON.stringify(contentData()); }
 
 function authToken() { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
 function authEmail() { try { return localStorage.getItem(EMAIL_KEY); } catch (e) { return null; } }
@@ -4961,7 +4965,7 @@ async function api(pathName, { method = "GET", body, token } = {}) {
   const res = await fetch("/api" + pathName, { method, headers, body: body ? JSON.stringify(body) : undefined });
   let data = {};
   try { data = await res.json(); } catch (e) { /* abaikan */ }
-  if (!res.ok) throw new Error(data.error || ("Gagal (" + res.status + ")"));
+  if (!res.ok) { const err = new Error(data.error || ("Gagal (" + res.status + ")")); err.status = res.status; err.data = data; throw err; }
   return data;
 }
 function handleAuthErr(e) {
@@ -5018,11 +5022,24 @@ async function pushProgress() {
   } catch (e) { handleAuthErr(e); }
 }
 async function pushContent() {
-  if (!isAdmin()) return;
+  if (!isAdmin() || contentBaseAt == null) return; // belum pernah menarik konten pusat di tab ini
+  const data = contentData(), sig = JSON.stringify(data);
+  if (sig === contentSig) return; // isi konten tidak berubah (mis. hanya progres latihan)
   try {
-    await api("/content", { method: "PUT", token: authToken(), body: { data: contentData(), updatedAt: Date.now() } });
+    const r = await api("/content", { method: "PUT", token: authToken(), body: { data, baseUpdatedAt: contentBaseAt } });
+    contentBaseAt = Number(r.updatedAt) || contentBaseAt; contentSig = sig;
     setSyncStatus("Konten tersinkron ✓ " + fmtDate(Date.now()));
-  } catch (e) { handleAuthErr(e); }
+  } catch (e) {
+    if (e.status !== 409) return handleAuthErr(e);
+    await pullContent().catch(() => {});
+    toast("Konten pusat sudah diperbarui di tempat lain — memuat versi terbaru. Ulangi perubahan terakhir bila perlu.");
+    refreshView();
+  }
+}
+async function pullContent() {
+  const c = await api("/content", { token: authToken() });
+  applyContent(c.data || {});
+  markContentSynced(c.updatedAt);
 }
 
 function refreshView() {
@@ -5042,11 +5059,14 @@ async function syncOnLogin({ silent = false } = {}) {
     const remoteHasContent = Array.isArray(d.packages) && (d.packages.length || (Array.isArray(d.questions) && d.questions.length));
     if (remoteHasContent) {
       applyContent(d);
+      markContentSynced(c.updatedAt);
     } else if (isAdmin() && store.packages && store.packages.length) {
+      contentBaseAt = Number(c.updatedAt) || 0; contentSig = null;
       await pushContent(); // admin pertama kali: jadikan konten lokal (seed) sebagai konten pusat
       if (!silent) toast("Konten awal diunggah sebagai konten pusat");
     } else {
       applyContent({ packages: [], questions: [] }); // user: belum ada konten dari admin
+      markContentSynced(c.updatedAt);
     }
   } catch (e) { handleAuthErr(e); if (!silent) toast("Gagal memuat konten: " + e.message); }
   // 2) Progres user (last-write-wins)
