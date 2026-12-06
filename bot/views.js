@@ -57,21 +57,24 @@ export function helpView() {
       "/review — langsung review soal jatuh tempo\n" +
       "/kilat — sesi kilat 7 soal prioritas\n" +
       "/latihan — pilih mode latihan\n" +
+      "/tryout — tryout berwaktu seperti ujian sungguhan\n" +
       "/statistik — penguasaan, jadwal review, kalibrasi\n" +
       "/ruangan — ganti ruangan (program)\n" +
       "/pengaturan — mode keyakinan &amp; jam pengingat\n" +
-      "/akhiri — akhiri sesi latihan berjalan\n" +
+      "/akhiri — akhiri sesi latihan / kumpulkan tryout\n" +
       "/sandi — lupa sandi web? minta tautan reset\n\n" +
       "<b>Saat latihan</b>\nTekan huruf jawaban (atau ketik A–E). Bila mode keyakinan aktif, nilai dulu " +
       "💪 Yakin / 🤔 Ragu / 🎲 Tebak sebelum kunci dibuka — ini melatih kesadaran apa yang benar-benar kamu kuasai.\n\n" +
-      "Progres, jadwal review (spaced repetition), streak, dan bookmark menyatu dengan web. " +
-      "Simulasi tryout berwaktu tetap di web.",
+      "<b>Saat tryout</b>\nWaktu berjalan per sesi seperti ujian asli (tetap berjalan walau chat ditutup). " +
+      "Tekan huruf jawaban → otomatis ke soal berikutnya; ◀ ▶ pindah soal, 🚩 tandai ragu, 🗂 lompat ke nomor. " +
+      "Kunci &amp; pembahasan dibuka setelah dikumpulkan.\n\n" +
+      "Progres, jadwal review (spaced repetition), streak, bookmark, dan riwayat tryout menyatu dengan web.",
     reply_markup: kb([[btn("« Menu", "go:menu")]]),
   };
 }
 
 /* ---------- Menu utama ---------- */
-export function mainMenuView(L, { webUrl, email } = {}) {
+export function mainMenuView(L, { webUrl, email, exam = null } = {}) {
   const total = L.roomQuestions().length;
   const lines = [`🎓 <b>Tryout Superr</b>${email ? ` · ${esc(email)}` : ""}`, `Ruangan: ${roomLabel(L.program)}`];
   if (!total) {
@@ -84,8 +87,10 @@ export function mainMenuView(L, { webUrl, email } = {}) {
   return {
     text: lines.join("\n"),
     reply_markup: kb([
+      exam ? [btn(`▶️ Lanjutkan tryout · ${exam.pkgName}`.slice(0, 60), `x:${exam.sid}:r`)] : null,
       due ? [btn(`📅 Review hari ini (${due})`, "p:due")] : null,
       [btn("⚡ Sesi kilat · 7 soal", "p:micro"), btn("🧩 Pilih latihan", "go:latihan")],
+      [btn("📝 Tryout berwaktu", "go:tryout")],
       [btn("📊 Statistik", "go:stat"), btn("🏠 Ruangan", "go:room")],
       [btn("⚙️ Pengaturan", "go:set"), webBtn(webUrl)].filter(Boolean),
     ]),

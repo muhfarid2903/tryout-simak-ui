@@ -6,6 +6,7 @@ import pg from "pg";
 import { fileURLToPath } from "url";
 import path from "path";
 import crypto from "crypto";
+import { seedBanks } from "./banks/seed.js";
 import { startTelegramBot, telegramBotUsername, telegramNotify, TELEGRAM_LINK_TTL_MS, createPasswordResetCode, hashResetCode } from "./bot/index.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -66,6 +67,11 @@ const SCHEMA_SQL = `
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     expires_at BIGINT NOT NULL
   );
+  -- paket bank soal bawaan (folder banks/) yang sudah pernah ditanam ke konten pusat
+  CREATE TABLE IF NOT EXISTS content_seeds (
+    package_id TEXT PRIMARY KEY,
+    seeded_at BIGINT NOT NULL
+  );
 `;
 async function initDb(retries = 15) {
   if (!pool) return;
@@ -74,6 +80,8 @@ async function initDb(retries = 15) {
       await pool.query(SCHEMA_SQL);
       if (ADMIN_EMAIL) await pool.query("UPDATE users SET role='admin' WHERE lower(email)=$1", [ADMIN_EMAIL]);
       console.log("✅ Skema database siap." + (ADMIN_EMAIL ? ` (admin: ${ADMIN_EMAIL})` : ""));
+      if (process.env.SEED_BANKS !== "false")
+        await seedBanks(pool).catch((e) => console.error("❌ Gagal menanam bank soal:", e.message));
       return;
     } catch (e) {
       console.warn(`⏳ DB belum siap (${i}/${retries}): ${e.message}`);

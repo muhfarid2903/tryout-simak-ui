@@ -27,30 +27,12 @@ function programOf(p) { return (p && p.program) ? p.program : PROGRAM_OTHER; }
 const ROOMS = {
   "TPA Bappenas": {
     icon: "⚖️", blurb: "Verbal, Kuantitatif, Penalaran · 250 soal · tanpa nilai minus", features: { diagnostic: true },
-    examName: "TPA Bappenas", options: 5,
-    scoring: { correct: 1, wrong: 0, empty: 0 },
-    scale: { type: "linear", min: 200, max: 800 },
-    blueprint: [
-      { subject: "Kemampuan Verbal", n: 90, minutes: 60 },
-      { subject: "Kemampuan Kuantitatif", n: 90, minutes: 60 },
-      { subject: "Kemampuan Penalaran", n: 70, minutes: 60 },
-    ],
+    examName: "TPA Bappenas", ...TSRules.roomExam("TPA Bappenas"), // options, scoring, scale, blueprint (rules.js)
     defaultTarget: 500,
   },
   "TOEFL Bappenas": {
     icon: "🗣️", blurb: "Listening, Structure & Written Expression, Reading · skala 310–677", features: { diagnostic: true },
-    examName: "TOEFL Bappenas", options: 4,
-    scoring: { correct: 1, wrong: 0, empty: 0 },
-    scale: { type: "toefl-itp", sections: {
-      "Listening Comprehension": [31, 68],
-      "Structure & Written Expression": [31, 68],
-      "Reading Comprehension": [31, 67],
-    } },
-    blueprint: [
-      { subject: "Listening Comprehension", n: 50, minutes: 35 },
-      { subject: "Structure & Written Expression", n: 40, minutes: 25 },
-      { subject: "Reading Comprehension", n: 50, minutes: 55 },
-    ],
+    examName: "TOEFL Bappenas", ...TSRules.roomExam("TOEFL Bappenas"),
     defaultTarget: 500,
   },
   "SIMAK UI":              { icon: "🏛️", blurb: "TPA & Bahasa Inggris ala SIMAK UI",        features: { diagnostic: true } },

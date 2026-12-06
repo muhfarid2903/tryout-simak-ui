@@ -1,0 +1,1953 @@
+{
+  "packages": [
+    {
+      "id": "bank-toefl-bappenas-03",
+      "name": "TOEFL Bappenas — Paket Latihan 3 (Structure & Reading, 60 soal)",
+      "program": "TOEFL Bappenas",
+      "mode": "sections",
+      "durationMin": 47,
+      "sectionMinutes": {
+        "Structure & Written Expression": 25,
+        "Reading Comprehension": 22
+      },
+      "shuffleQuestions": false,
+      "shuffleOptions": true,
+      "passages": [
+        {
+          "id": "wallace",
+          "title": "The Wallace Line",
+          "lang": "en",
+          "text": "In the 1850s the British naturalist Alfred Russel Wallace spent eight years\ntraveling through the islands of what is now Indonesia, collecting thousands\nof specimens of birds, insects, and mammals. During his journey he noticed\nsomething puzzling. The islands of Bali and Lombok are separated by a narrow\nstrait, yet their animals are strikingly different. Bali shares many of its\nbirds and mammals with Java, Sumatra, and mainland Asia, while Lombok and the\nislands farther east contain species more closely related to those of New\nGuinea and Australia.\n     Wallace drew an imaginary boundary between the two groups of islands, a\nboundary that later scientists named the Wallace Line in his honor. At the\ntime, however, he could not fully explain why such a sharp division existed.\nThe answer came from geology. During the ice ages, so much of the earth's\nwater was frozen in glaciers that sea levels fell by more than one hundred\nmeters. Shallow seas dried up, and Sumatra, Java, and Bali were joined to\nthe Asian mainland by land. Animals could walk across these land bridges.\nThe strait between Bali and Lombok, by contrast, is very deep, so it remained\nunder water even when sea levels were at their lowest. Most land mammals were\nunable to cross it.\n     The line is not a perfect barrier. Birds and bats, which can fly, are found\non both sides, and some species have been carried across by people. Still,\nthe pattern Wallace observed remains one of the clearest examples of how the\nhistory of the land shapes the distribution of life, and it helped him\ndevelop ideas about evolution at the same time as Charles Darwin."
+        },
+        {
+          "id": "arisan",
+          "title": "Rotating Savings Groups",
+          "lang": "en",
+          "text": "In many communities around the world, people who have little access to banks\nhave created their own ways of saving money. One of the most widespread is the\nrotating savings group, known in Indonesia as arisan. A typical group has ten\nto thirty members who meet at regular intervals, often once a month. At each\nmeeting every member contributes the same fixed amount, and the entire sum is\ngiven to one member. The order in which members receive the money may be\ndecided by drawing lots, by agreement, or by need. The cycle continues until\nevery member has received the pot once.\n     At first glance the arrangement seems to offer little financial benefit.\nNo interest is paid, and over a full cycle each member simply gets back the\namount he or she put in. Economists, however, point out several advantages.\nFor members who receive the pot early, the group works like an interest-free\nloan. For those who receive it late, it works like a savings account that\nprotects money from the temptation to spend it. Because contributions are\nmade in front of neighbors and friends, social pressure encourages members\nto keep paying even when it is inconvenient.\n     The same social ties that make these groups effective also create risks.\nIf a member who has already collected the pot stops contributing, the others\nmay lose part of their savings, and there is usually no legal way to recover\nthe money. For this reason, groups tend to admit only people who already know\nand trust one another. Some researchers argue that this reliance on trust is\nnot a weakness but the very feature that allows such groups to function\nwhere formal banks have failed to reach."
+        }
+      ]
+    },
+    {
+      "id": "bank-toefl-bappenas-04",
+      "name": "TOEFL Bappenas — Paket Latihan 4 (Structure & Reading, 60 soal)",
+      "program": "TOEFL Bappenas",
+      "mode": "sections",
+      "durationMin": 47,
+      "sectionMinutes": {
+        "Structure & Written Expression": 25,
+        "Reading Comprehension": 22
+      },
+      "shuffleQuestions": false,
+      "shuffleOptions": true,
+      "passages": [
+        {
+          "id": "coral",
+          "title": "Coral Bleaching",
+          "lang": "en",
+          "text": "Coral reefs cover less than one percent of the ocean floor, yet they support\nroughly a quarter of all known marine species. The reefs are built by tiny\nanimals called coral polyps, which produce hard skeletons of calcium carbonate.\nAlthough polyps can catch small food particles with their tentacles, most of\ntheir energy comes from microscopic algae that live inside their tissues. The\nalgae use sunlight to produce sugars through photosynthesis and share these\nsugars with the coral. In return, the coral provides the algae with shelter\nand with the nutrients they need. The algae also give many corals their\nbrilliant colors.\n     This partnership is remarkably sensitive to temperature. When the water\nbecomes only one or two degrees warmer than the usual summer maximum for\nseveral weeks, the algae begin to produce harmful chemicals, and the coral\nexpels them. Without the algae, the transparent tissues of the coral reveal\nthe white skeleton underneath, a condition known as bleaching. A bleached\ncoral is not dead. If temperatures return to normal fairly quickly, the\ncoral can take in new algae and recover. If the heat lasts too long, however,\nthe coral starves, and the reef may be overgrown by seaweed.\n     Bleaching events were rarely reported before the 1980s. Since then they\nhave become more frequent and more widespread, largely because ocean\ntemperatures have risen. Scientists are now searching for corals that are\nnaturally more tolerant of heat, in the hope that these can be used to\nrestore damaged reefs. Most researchers agree, however, that such efforts\ncan only buy time unless the warming of the oceans is slowed."
+        },
+        {
+          "id": "bees",
+          "title": "The Language of Bees",
+          "lang": "en",
+          "text": "A honeybee that discovers a rich source of food does not keep the discovery\nto itself. Returning to the hive, it performs a series of movements on the\nvertical surface of the honeycomb that tells other workers where the food can\nbe found. This behavior was first decoded in the middle of the twentieth\ncentury by the Austrian scientist Karl von Frisch, who later shared a Nobel\nPrize for his work on animal behavior.\n     When the food is close to the hive, the bee performs a simple \"round\ndance,\" circling first in one direction and then in the other. This dance\ntells the other bees that food is nearby but gives little information about\nits direction. For more distant sources, the bee performs the \"waggle dance.\"\nIt runs a short distance in a straight line while shaking its body from side\nto side, then circles back to the starting point and repeats the run. The\nangle of the straight run shows the direction of the food. A run straight up\nthe comb means that the food lies in the direction of the sun; a run tilted\nforty degrees to the right of vertical means that the food lies forty degrees\nto the right of the sun. The length of the waggle run indicates distance:\nthe farther away the food, the longer the bee waggles.\n     Von Frisch's conclusions were at first met with doubt, since few people\nbelieved that an insect could communicate such abstract information. Later\nexperiments, including studies that used small robotic bees to perform the\ndance, confirmed that other workers do indeed follow its instructions. The\ndance remains one of the most striking examples of symbolic communication in\nany animal other than humans."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Subjek & Kata Kerja",
+      "difficulty": 1,
+      "text": "In the early twentieth century, ___ a series of reforms that transformed the civil service.",
+      "options": [
+        "the government introduced",
+        "introduced by the government",
+        "the government introducing",
+        "the government's introduction"
+      ],
+      "answer": "A",
+      "pembahasan": "Kalimat butuh subjek dan kata kerja utama. Hanya 'the government introduced' yang menyediakan keduanya."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Objek Preposisi",
+      "difficulty": 2,
+      "text": "With the rapid growth of online banking, ___ to visit a branch less often.",
+      "options": [
+        "choosing many customers",
+        "many customers choose",
+        "customers who choose",
+        "many customers choosing"
+      ],
+      "answer": "B",
+      "pembahasan": "'With the rapid growth of online banking' hanya frasa preposisi, jadi kalimat masih butuh subjek + kata kerja: 'many customers choose'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Aposisi",
+      "difficulty": 2,
+      "text": "___, Borobudur was built in the eighth and ninth centuries.",
+      "options": [
+        "Being in Central Java a Buddhist temple",
+        "It is a Buddhist temple in Central Java",
+        "A Buddhist temple is in Central Java",
+        "A Buddhist temple in Central Java"
+      ],
+      "answer": "D",
+      "pembahasan": "Bagian kosong adalah aposisi (frasa benda yang menjelaskan Borobudur), tanpa kata kerja. Opsi berkata kerja membuat dua klausa tanpa penghubung."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Present Participle",
+      "difficulty": 2,
+      "text": "The researchers ___ the effects of air pollution presented their findings at the conference.",
+      "options": [
+        "studying",
+        "who studying",
+        "studies",
+        "are studying"
+      ],
+      "answer": "A",
+      "pembahasan": "Kata kerja utamanya 'presented'. Bagian kosong adalah klausa adjektiva tereduksi: 'The researchers (who were) studying …'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Past Participle",
+      "difficulty": 2,
+      "text": "The bridge ___ in 1932 is still used by thousands of commuters every day.",
+      "options": [
+        "was completed",
+        "completing",
+        "completed",
+        "it was completed"
+      ],
+      "answer": "C",
+      "pembahasan": "Kata kerja utama 'is still used' sudah ada. Jembatan diselesaikan (pasif), jadi dipakai partisip lampau 'completed'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Konektor Koordinatif",
+      "difficulty": 1,
+      "text": "The rainy season brings floods to many areas, ___ it also refills the reservoirs that supply the city.",
+      "options": [
+        "because of",
+        "but",
+        "despite",
+        "however"
+      ],
+      "answer": "B",
+      "pembahasan": "Dua klausa dihubungkan koma + konjungsi koordinatif. 'However' butuh titik koma, sedangkan 'despite' dan 'because of' tidak diikuti klausa."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Konektor Waktu & Sebab",
+      "difficulty": 1,
+      "text": "___ the price of rice rose sharply, the government released stock from its reserves.",
+      "options": [
+        "Because of",
+        "During",
+        "When",
+        "Due to"
+      ],
+      "answer": "C",
+      "pembahasan": "Bagian kosong diikuti klausa (subjek 'the price of rice' + kata kerja 'rose'), jadi butuh konektor adverbial seperti 'When'. 'During', 'because of', dan 'due to' diikuti frasa benda."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Konektor Adverbial Lain",
+      "difficulty": 2,
+      "text": "The proposal will be approved ___ the budget committee raises no objections.",
+      "options": [
+        "unless of",
+        "whether",
+        "provided that",
+        "in case of"
+      ],
+      "answer": "C",
+      "pembahasan": "'Provided that' (asalkan) menghubungkan klausa syarat. 'In case of' diikuti frasa benda, 'unless of' tidak baku, dan 'whether' butuh 'or not'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Nomina",
+      "difficulty": 2,
+      "text": "___ the economy will grow next year depends largely on export demand.",
+      "options": [
+        "Whether",
+        "If",
+        "The fact",
+        "Because"
+      ],
+      "answer": "A",
+      "pembahasan": "Klausa nomina yang menjadi subjek kalimat diawali 'Whether', bukan 'If'. Kata kerja utamanya 'depends'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Nomina (Konektor-Subjek)",
+      "difficulty": 2,
+      "text": "The committee could not decide ___ should lead the new task force.",
+      "options": [
+        "which person he",
+        "who",
+        "that",
+        "whom"
+      ],
+      "answer": "B",
+      "pembahasan": "Konektor juga berfungsi sebagai subjek 'should lead', jadi bentuk subjek 'who'. 'Whom' adalah bentuk objek."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Adjektiva",
+      "difficulty": 2,
+      "text": "The village ___ we stayed during the survey had no electricity.",
+      "options": [
+        "that",
+        "where",
+        "where it",
+        "which"
+      ],
+      "answer": "B",
+      "pembahasan": "Menerangkan tempat dengan klausa yang sudah punya subjek (we stayed) memakai 'where'. 'Which/that' membutuhkan preposisi ('in which')."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Adjektiva (Konektor-Subjek)",
+      "difficulty": 1,
+      "text": "Farmers ___ adopt drought-resistant seeds often see higher yields.",
+      "options": [
+        "whose",
+        "which they",
+        "who",
+        "they"
+      ],
+      "answer": "C",
+      "pembahasan": "Klausa adjektiva untuk orang yang berfungsi sebagai subjek 'adopt' memakai 'who'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Adjektiva Tereduksi",
+      "difficulty": 2,
+      "text": "Coffee, ___ in many regions of Indonesia, is one of the country's major exports.",
+      "options": [
+        "which grown",
+        "grown",
+        "growing it",
+        "is grown"
+      ],
+      "answer": "B",
+      "pembahasan": "Bentuk tereduksi dari 'which is grown' adalah 'grown'. Kata kerja utamanya 'is'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Adverbial Tereduksi",
+      "difficulty": 2,
+      "text": "___ the report, the minister asked for additional data on rural poverty.",
+      "options": [
+        "After read",
+        "After reading",
+        "After it reading",
+        "After was read"
+      ],
+      "answer": "B",
+      "pembahasan": "Klausa adverbial tereduksi: konektor + -ing ('After reading'), subjeknya sama dengan klausa utama (the minister)."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Inversi (Negatif)",
+      "difficulty": 3,
+      "text": "Never before ___ so many citizens participated in a national election.",
+      "options": [
+        "did",
+        "having",
+        "were",
+        "had"
+      ],
+      "answer": "D",
+      "pembahasan": "'Never before' di awal kalimat memicu inversi. 'Participated' adalah partisip lampau, jadi kata kerja bantunya 'had'. 'Did' harus diikuti bentuk dasar."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kesesuaian Subjek–Verba",
+      "difficulty": 1,
+      "text": "The results of the survey {{A|was}} {{B|published}} in a report {{C|that}} {{D|attracted}} wide attention.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "was",
+        "published",
+        "that",
+        "attracted"
+      ],
+      "answer": "A",
+      "pembahasan": "Subjeknya 'The results' (jamak), bukan 'the survey', jadi 'were'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kesesuaian Subjek–Verba",
+      "difficulty": 3,
+      "text": "{{A|Among}} the oldest {{B|buildings}} in the city {{C|is}} two colonial warehouses {{D|near}} the harbor.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "Among",
+        "buildings",
+        "is",
+        "near"
+      ],
+      "answer": "C",
+      "pembahasan": "Kalimat berinversi: subjek sebenarnya 'two colonial warehouses' (jamak), jadi 'are'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Struktur Paralel",
+      "difficulty": 1,
+      "text": "The program aims {{A|to improve}} literacy, {{B|reduce}} dropout {{C|rates}}, and {{D|increasing}} access to higher education.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "to improve",
+        "reduce",
+        "rates",
+        "increasing"
+      ],
+      "answer": "D",
+      "pembahasan": "Tiga unsur sejajar setelah 'to': improve, reduce, increase.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Struktur Paralel",
+      "difficulty": 2,
+      "text": "Taking the train is {{A|often}} more {{B|convenient}} than {{C|to drive}} through the {{D|city}} center.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "often",
+        "convenient",
+        "to drive",
+        "city"
+      ],
+      "answer": "C",
+      "pembahasan": "Yang dibandingkan harus sejajar: 'Taking the train' dengan 'driving'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Komparatif & Superlatif",
+      "difficulty": 2,
+      "text": "Of the three proposals, the second one is the {{A|more}} {{B|practical}} {{C|because}} it requires {{D|fewer}} resources.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "more",
+        "practical",
+        "because",
+        "fewer"
+      ],
+      "answer": "A",
+      "pembahasan": "Membandingkan tiga hal memakai superlatif 'the most practical'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Bentuk Kata Kerja",
+      "difficulty": 1,
+      "text": "The ministry has {{A|already}} {{B|began}} {{C|reviewing}} {{D|the}} applications.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "already",
+        "began",
+        "reviewing",
+        "the"
+      ],
+      "answer": "B",
+      "pembahasan": "Setelah 'has' dipakai partisip lampau 'begun'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Bentuk Kata Kerja",
+      "difficulty": 1,
+      "text": "Applicants must {{A|to submit}} their forms {{B|before}} the {{C|deadline}} {{D|announced}} on the website.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "to submit",
+        "before",
+        "deadline",
+        "announced"
+      ],
+      "answer": "A",
+      "pembahasan": "Setelah modal 'must' dipakai bentuk dasar 'submit' tanpa 'to'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Penggunaan Tenses",
+      "difficulty": 2,
+      "text": "By the time the rescue team {{A|arrived}}, the {{B|water}} {{C|has}} already risen {{D|above}} the doorways.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "arrived",
+        "water",
+        "has",
+        "above"
+      ],
+      "answer": "C",
+      "pembahasan": "Peristiwa yang selesai sebelum peristiwa lampau lain memakai past perfect: 'had already risen'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Penggunaan Tenses",
+      "difficulty": 2,
+      "text": "If the rain {{A|continues}}, the {{B|river}} {{C|in}} the valley {{D|would}} overflow its banks.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "continues",
+        "river",
+        "in",
+        "would"
+      ],
+      "answer": "D",
+      "pembahasan": "Conditional tipe 1 (present → will): 'will overflow'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kalimat Pasif",
+      "difficulty": 2,
+      "text": "The {{A|names}} of the {{B|winners}} {{C|will}} {{D|announce}} at the closing ceremony.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "names",
+        "winners",
+        "will",
+        "announce"
+      ],
+      "answer": "D",
+      "pembahasan": "Nama pemenang diumumkan, bukan mengumumkan: 'will be announced'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Benda",
+      "difficulty": 2,
+      "text": "There {{A|are}} {{B|less}} {{C|vehicles}} on the road {{D|during}} holidays.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "are",
+        "less",
+        "vehicles",
+        "during"
+      ],
+      "answer": "B",
+      "pembahasan": "'Vehicles' dapat dihitung, jadi 'fewer'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Benda",
+      "difficulty": 2,
+      "text": "She {{A|works}} as an {{B|economy}} at the {{C|central}} {{D|bank}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "works",
+        "economy",
+        "central",
+        "bank"
+      ],
+      "answer": "B",
+      "pembahasan": "Yang dimaksud orang (profesi), bukan bidangnya: 'economist'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Ganti",
+      "difficulty": 2,
+      "text": "The idea {{A|was}} {{B|her}}, but the {{C|credit}} went {{D|to}} her manager.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "was",
+        "her",
+        "credit",
+        "to"
+      ],
+      "answer": "B",
+      "pembahasan": "Tanpa kata benda sesudahnya dipakai kata ganti posesif 'hers'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Adjektiva & Adverbia",
+      "difficulty": 1,
+      "text": "The economy recovered {{A|quick}} {{B|after}} the {{C|crisis}} {{D|ended}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "quick",
+        "after",
+        "crisis",
+        "ended"
+      ],
+      "answer": "A",
+      "pembahasan": "Menerangkan kata kerja 'recovered' memakai adverb 'quickly'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Adjektiva & Adverbia",
+      "difficulty": 2,
+      "text": "The {{A|report}} was {{B|enough}} {{C|detailed}} to {{D|support}} the decision.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "report",
+        "enough",
+        "detailed",
+        "support"
+      ],
+      "answer": "B",
+      "pembahasan": "'Enough' diletakkan setelah adjektiva: 'detailed enough'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Adjektiva & Adverbia",
+      "difficulty": 2,
+      "text": "The results {{A|of}} the experiment {{B|were}} {{C|very}} {{D|surprised}} to most researchers.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "of",
+        "were",
+        "very",
+        "surprised"
+      ],
+      "answer": "D",
+      "pembahasan": "Hasil yang menyebabkan rasa terkejut: 'surprising'. 'Surprised' untuk orang yang merasa terkejut.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Artikel",
+      "difficulty": 1,
+      "text": "It took the {{A|team}} {{B|more than}} {{C|a}} hour {{D|to reach}} the village.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "team",
+        "more than",
+        "a",
+        "to reach"
+      ],
+      "answer": "C",
+      "pembahasan": "'Hour' diawali bunyi vokal (h tidak dibaca), jadi 'an hour'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Preposisi",
+      "difficulty": 1,
+      "text": "The success of the {{A|program}} {{B|largely}} {{C|depends}} {{D|of}} the support of local communities.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "program",
+        "largely",
+        "depends",
+        "of"
+      ],
+      "answer": "D",
+      "pembahasan": "Pasangan baku 'depend on'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Pilihan Kata (Usage)",
+      "difficulty": 2,
+      "text": "The two proposals are {{A|like}} in many {{B|respects}}, {{C|but}} {{D|their}} costs differ.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "like",
+        "respects",
+        "but",
+        "their"
+      ],
+      "answer": "A",
+      "pembahasan": "Setelah 'are' (tanpa kata benda sesudahnya) dipakai 'alike'. 'Like' butuh objek, misalnya 'like each other'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kesesuaian Subjek–Verba",
+      "difficulty": 1,
+      "text": "The quality of the roads in rural areas {{A|have}} {{B|improved}} {{C|considerably}} {{D|since}} 2010.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "have",
+        "improved",
+        "considerably",
+        "since"
+      ],
+      "answer": "A",
+      "pembahasan": "Subjeknya 'The quality' (tunggal), jadi 'has improved'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Struktur Paralel",
+      "difficulty": 1,
+      "text": "Participants were asked {{A|to read}} the case, {{B|discuss}} it in {{C|groups}}, and {{D|writing}} a short summary.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "to read",
+        "discuss",
+        "groups",
+        "writing"
+      ],
+      "answer": "D",
+      "pembahasan": "Sejajar dengan 'read' dan 'discuss': 'write'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Bentuk Kata Kerja",
+      "difficulty": 2,
+      "text": "The new {{A|law}} will {{B|require}} companies to {{C|reporting}} their {{D|emissions}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "law",
+        "require",
+        "reporting",
+        "emissions"
+      ],
+      "answer": "C",
+      "pembahasan": "Setelah 'to' (infinitif) dipakai bentuk dasar: 'to report'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Benda",
+      "difficulty": 2,
+      "text": "The ancient {{A|manuscripts}} were {{B|found}} in a cave {{C|by}} two {{D|fisherman}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "manuscripts",
+        "found",
+        "by",
+        "fisherman"
+      ],
+      "answer": "D",
+      "pembahasan": "Bentuk jamak tak beraturan: 'two fishermen'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Adjektiva & Adverbia",
+      "difficulty": 1,
+      "text": "The volunteers {{A|worked}} {{B|tireless}} {{C|to rebuild}} the {{D|damaged}} school.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "worked",
+        "tireless",
+        "to rebuild",
+        "damaged"
+      ],
+      "answer": "B",
+      "pembahasan": "Menerangkan kata kerja 'worked' memakai adverb 'tirelessly'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kesesuaian Subjek–Verba",
+      "difficulty": 1,
+      "text": "Many of the {{A|families}} in the {{B|coastal}} {{C|village}} {{D|depends}} on fishing.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "families",
+        "coastal",
+        "village",
+        "depends"
+      ],
+      "answer": "D",
+      "pembahasan": "'Many of the families' jamak, jadi 'depend'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Main Idea",
+      "difficulty": 1,
+      "text": "What does the passage mainly discuss?",
+      "options": [
+        "A boundary between two groups of animals and the geological reason for it",
+        "Wallace's methods of collecting specimens",
+        "How birds and bats travel between islands",
+        "The differences between Darwin's and Wallace's theories"
+      ],
+      "answer": "A",
+      "pembahasan": "Paragraf 1 memperkenalkan perbedaan fauna Bali–Lombok, paragraf 2 menjelaskan sebab geologisnya, paragraf 3 batasannya.",
+      "passageId": "wallace"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to the passage, the animals of Bali are most similar to those of",
+      "options": [
+        "Lombok",
+        "Java and mainland Asia",
+        "New Guinea",
+        "Australia"
+      ],
+      "answer": "B",
+      "pembahasan": "Baris 5–6: Bali berbagi banyak spesies dengan Jawa, Sumatra, dan daratan Asia.",
+      "passageId": "wallace"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"strikingly\" in line 5 is closest in meaning to",
+      "options": [
+        "slightly",
+        "violently",
+        "rarely",
+        "noticeably"
+      ],
+      "answer": "D",
+      "pembahasan": "'Strikingly different' = sangat mencolok perbedaannya (noticeably).",
+      "passageId": "wallace"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Reference",
+      "difficulty": 2,
+      "text": "The word \"their\" in line 5 refers to",
+      "options": [
+        "Bali and Lombok",
+        "the birds",
+        "the specimens",
+        "the islands farther east"
+      ],
+      "answer": "A",
+      "pembahasan": "Kalimatnya: Bali dan Lombok dipisahkan selat sempit, namun hewan-hewan di kedua pulau itu sangat berbeda.",
+      "passageId": "wallace"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to paragraph 2, sea levels fell during the ice ages because",
+      "options": [
+        "rainfall decreased in Asia",
+        "the straits became deeper",
+        "much of the earth's water was frozen in glaciers",
+        "the land rose after volcanic eruptions"
+      ],
+      "answer": "C",
+      "pembahasan": "Banyak air bumi membeku menjadi gletser sehingga permukaan laut turun lebih dari seratus meter.",
+      "passageId": "wallace"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Inference",
+      "difficulty": 3,
+      "text": "It can be inferred from the passage that the seas between Java and Bali",
+      "options": [
+        "prevented mammals from reaching Bali",
+        "were never dry during the ice ages",
+        "are deeper than the strait between Bali and Lombok",
+        "are shallower than the strait between Bali and Lombok"
+      ],
+      "answer": "D",
+      "pembahasan": "Laut dangkal mengering sehingga Jawa–Bali tersambung daratan, sedangkan selat Bali–Lombok sangat dalam dan tetap terendam. Jadi laut Jawa–Bali lebih dangkal.",
+      "passageId": "wallace"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Negative Fact (EXCEPT)",
+      "difficulty": 2,
+      "text": "According to the passage, all of the following can be found on both sides of the Wallace Line EXCEPT",
+      "options": [
+        "species carried by people",
+        "birds",
+        "bats",
+        "most land mammals"
+      ],
+      "answer": "D",
+      "pembahasan": "Burung, kelelawar, dan spesies yang dibawa manusia ada di kedua sisi. Sebagian besar mamalia darat tidak dapat menyeberang.",
+      "passageId": "wallace"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"shapes\" in line 22 is closest in meaning to",
+      "options": [
+        "influences",
+        "decorates",
+        "repeats",
+        "measures"
+      ],
+      "answer": "A",
+      "pembahasan": "Sejarah daratan 'shapes' (memengaruhi/membentuk) persebaran makhluk hidup.",
+      "passageId": "wallace"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Location of Information",
+      "difficulty": 2,
+      "text": "Where in the passage does the author explain how animals were able to reach Bali from Asia?",
+      "options": [
+        "Lines 1–3",
+        "Lines 9–11",
+        "Lines 12–13",
+        "Lines 14–15"
+      ],
+      "answer": "D",
+      "pembahasan": "Baris tentang laut dangkal yang mengering dan jembatan darat menjelaskan cara hewan berjalan dari Asia ke Bali.",
+      "noShuffle": true,
+      "passageId": "wallace"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Author's Purpose",
+      "difficulty": 2,
+      "text": "Why does the author mention Charles Darwin in the last sentence?",
+      "options": [
+        "To show that Wallace's observations were important for the study of evolution",
+        "To criticize Wallace's research methods",
+        "To explain why birds can cross the strait",
+        "To argue that Darwin discovered the Wallace Line"
+      ],
+      "answer": "A",
+      "pembahasan": "Penulis menutup dengan menyatakan pengamatan Wallace membantunya mengembangkan gagasan evolusi bersamaan dengan Darwin.",
+      "passageId": "wallace"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Main Idea",
+      "difficulty": 1,
+      "text": "What is the main topic of the passage?",
+      "options": [
+        "The history of the arisan in Indonesia",
+        "Why banks refuse to lend to rural communities",
+        "How rotating savings groups work and why people use them",
+        "Ways to earn high interest on savings"
+      ],
+      "answer": "C",
+      "pembahasan": "Bacaan menjelaskan cara kerja kelompok tabungan bergilir, manfaatnya, dan risikonya.",
+      "passageId": "arisan"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to the passage, how is the order in which members receive the money decided?",
+      "options": [
+        "In one of several ways, such as drawing lots",
+        "By the amount each member contributes",
+        "Only by a bank official",
+        "Always by the oldest member"
+      ],
+      "answer": "A",
+      "pembahasan": "Urutan bisa ditentukan dengan undian, kesepakatan, atau kebutuhan. Iuran setiap anggota sama besar.",
+      "passageId": "arisan"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"fixed\" in line 5 is closest in meaning to",
+      "options": [
+        "small",
+        "set",
+        "attached",
+        "repaired"
+      ],
+      "answer": "B",
+      "pembahasan": "'The same fixed amount' = jumlah yang sudah ditetapkan (set). 'Repaired' adalah arti lain yang tidak cocok di sini.",
+      "passageId": "arisan"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 2,
+      "text": "Why does the arrangement seem at first to offer little financial benefit?",
+      "options": [
+        "Members receive no interest on their contributions.",
+        "Members must pay a fee to join.",
+        "Meetings are held too rarely.",
+        "The pot is smaller than the total contributions."
+      ],
+      "answer": "A",
+      "pembahasan": "Tidak ada bunga, dan dalam satu putaran penuh tiap anggota hanya menerima kembali uangnya sendiri.",
+      "passageId": "arisan"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Inference",
+      "difficulty": 2,
+      "text": "According to paragraph 2, a member who receives the pot early is in a position similar to someone who",
+      "options": [
+        "lends money to a neighbor",
+        "deposits money in a savings account",
+        "loses part of his or her savings",
+        "borrows money without paying interest"
+      ],
+      "answer": "D",
+      "pembahasan": "Penerima awal mendapat uang lebih dulu lalu membayarnya kembali lewat iuran tanpa bunga, seperti pinjaman tanpa bunga.",
+      "passageId": "arisan"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Reference",
+      "difficulty": 2,
+      "text": "The word \"those\" in line 13 refers to",
+      "options": [
+        "contributions",
+        "members",
+        "advantages",
+        "economists"
+      ],
+      "answer": "B",
+      "pembahasan": "'For those who receive it late' sejajar dengan 'For members who receive the pot early', jadi 'those' = members.",
+      "passageId": "arisan"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Organization",
+      "difficulty": 3,
+      "text": "How is the information in paragraph 2 organized?",
+      "options": [
+        "Events are described in the order in which they occurred",
+        "A problem is described and then a new law is proposed",
+        "Two kinds of banks are compared",
+        "A possible objection is stated and then answered with several advantages"
+      ],
+      "answer": "D",
+      "pembahasan": "Paragraf dibuka dengan kesan 'sedikit manfaat', lalu dijawab dengan beberapa keuntungan menurut para ekonom.",
+      "passageId": "arisan"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Negative Fact (NOT)",
+      "difficulty": 2,
+      "text": "Which of the following is NOT mentioned as an advantage of rotating savings groups?",
+      "options": [
+        "They pay higher interest than banks.",
+        "They can work like an interest-free loan.",
+        "Social pressure helps members keep paying.",
+        "They protect money from being spent."
+      ],
+      "answer": "A",
+      "pembahasan": "Bacaan justru menyatakan tidak ada bunga yang dibayar.",
+      "passageId": "arisan"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 1,
+      "text": "The word \"recover\" in line 19 is closest in meaning to",
+      "options": [
+        "repair",
+        "cover again",
+        "get back",
+        "become healthy"
+      ],
+      "answer": "C",
+      "pembahasan": "'Recover the money' = mendapatkan kembali uangnya.",
+      "passageId": "arisan"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-03",
+      "subject": "Reading Comprehension",
+      "subtopic": "Inference",
+      "difficulty": 3,
+      "text": "The researchers mentioned in the last sentence would most likely agree with which of the following statements?",
+      "options": [
+        "Groups should admit strangers in order to grow faster.",
+        "Social ties make these groups too risky to use.",
+        "Trust among members helps these groups succeed where banks are absent.",
+        "Rotating savings groups should be replaced by banks."
+      ],
+      "answer": "C",
+      "pembahasan": "Mereka berpendapat ketergantungan pada kepercayaan justru membuat kelompok ini berfungsi di tempat yang tak terjangkau bank.",
+      "passageId": "arisan"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Inversi (Keterangan Tempat)",
+      "difficulty": 2,
+      "text": "On the hill above the town ___ an old Dutch fort.",
+      "options": [
+        "is standing it",
+        "standing",
+        "stands",
+        "it stands"
+      ],
+      "answer": "C",
+      "pembahasan": "Keterangan tempat di awal kalimat diikuti inversi: kata kerja 'stands' lalu subjek 'an old Dutch fort'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Inversi (Pengandaian)",
+      "difficulty": 3,
+      "text": "___ the plan carefully, they would have avoided the delay.",
+      "options": [
+        "Have they reviewed",
+        "They had reviewed",
+        "Had they reviewed",
+        "If they reviewed"
+      ],
+      "answer": "C",
+      "pembahasan": "Conditional tipe 3 tanpa 'if' memakai inversi 'Had + subjek + V3', sejalan dengan 'would have avoided'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Inversi (Perbandingan)",
+      "difficulty": 3,
+      "text": "The northern provinces received more rainfall than ___ the southern ones.",
+      "options": [
+        "they did",
+        "do",
+        "did",
+        "were"
+      ],
+      "answer": "C",
+      "pembahasan": "Setelah 'than' boleh terjadi inversi: 'than did the southern ones'. Kalimat berbentuk lampau (received), jadi 'did'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Subjek & Kata Kerja",
+      "difficulty": 1,
+      "text": "Every year, millions of migratory birds ___ through the wetlands of Sumatra.",
+      "options": [
+        "which pass",
+        "pass",
+        "to pass",
+        "passing"
+      ],
+      "answer": "B",
+      "pembahasan": "Kalimat butuh kata kerja utama untuk subjek jamak 'millions of migratory birds': 'pass'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Konektor Koordinatif",
+      "difficulty": 1,
+      "text": "The museum was closed for renovation, ___ visitors were directed to a temporary exhibition.",
+      "options": [
+        "because",
+        "therefore",
+        "so",
+        "although"
+      ],
+      "answer": "C",
+      "pembahasan": "Klausa kedua adalah akibat, jadi koma + 'so'. 'Therefore' butuh titik koma atau kalimat baru."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Konektor Waktu & Sebab",
+      "difficulty": 1,
+      "text": "___ the meeting had started, the delegates turned off their phones.",
+      "options": [
+        "Despite",
+        "During",
+        "Because of",
+        "Once"
+      ],
+      "answer": "D",
+      "pembahasan": "Diikuti klausa lengkap, jadi butuh konektor adverbial waktu 'Once'. Tiga lainnya diikuti frasa benda."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Konektor Adverbial Lain",
+      "difficulty": 1,
+      "text": "___ it is expensive, solar energy is becoming more common in rural areas.",
+      "options": [
+        "In spite",
+        "Although",
+        "Despite",
+        "However"
+      ],
+      "answer": "B",
+      "pembahasan": "Pertentangan dengan klausa lengkap memakai 'Although'. 'Despite' dan 'in spite of' diikuti frasa benda."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Nomina",
+      "difficulty": 2,
+      "text": "Scientists still do not fully understand ___ some volcanoes erupt explosively while others do not.",
+      "options": [
+        "what",
+        "why",
+        "because",
+        "that why"
+      ],
+      "answer": "B",
+      "pembahasan": "Objek 'understand' berupa klausa nomina tentang alasan, diawali 'why'. 'What' tidak cocok karena klausanya sudah lengkap."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Nomina (Konektor-Subjek)",
+      "difficulty": 2,
+      "text": "___ caused the power outage was not immediately clear.",
+      "options": [
+        "What",
+        "That",
+        "Which it",
+        "It"
+      ],
+      "answer": "A",
+      "pembahasan": "Klausa nomina sebagai subjek kalimat, dan konektornya sekaligus subjek 'caused': 'What caused …'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Adjektiva",
+      "difficulty": 1,
+      "text": "The economist ___ book we discussed will speak at the seminar.",
+      "options": [
+        "whose",
+        "who's",
+        "who",
+        "whom"
+      ],
+      "answer": "A",
+      "pembahasan": "Kepemilikan (buku milik ekonom itu) memakai 'whose'. 'Who's' = 'who is'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Adjektiva Tereduksi",
+      "difficulty": 2,
+      "text": "The new airport, ___ to handle twenty million passengers a year, opened last month.",
+      "options": [
+        "designed",
+        "designing",
+        "it was designed",
+        "is designed"
+      ],
+      "answer": "A",
+      "pembahasan": "Bentuk tereduksi dari 'which was designed' adalah 'designed'. Kata kerja utamanya 'opened'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Klausa Adverbial Tereduksi",
+      "difficulty": 2,
+      "text": "___ in a dry place, rice can be kept for many months.",
+      "options": [
+        "If stored",
+        "If it stored",
+        "Stored it",
+        "If storing"
+      ],
+      "answer": "A",
+      "pembahasan": "Beras disimpan (pasif), jadi bentuk tereduksinya 'If (it is) stored'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Past Participle",
+      "difficulty": 2,
+      "text": "The data ___ from the census were used to plan new schools.",
+      "options": [
+        "were gathered",
+        "gathering",
+        "they gathered",
+        "gathered"
+      ],
+      "answer": "D",
+      "pembahasan": "Kata kerja utamanya 'were used'. Data dikumpulkan (pasif), jadi partisip lampau 'gathered'."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Inversi (Negatif)",
+      "difficulty": 3,
+      "text": "Only recently ___ how serious the problem of microplastics is.",
+      "options": [
+        "scientists have realized",
+        "realized scientists",
+        "scientists realized",
+        "have scientists realized"
+      ],
+      "answer": "D",
+      "pembahasan": "'Only recently' di awal kalimat memicu inversi: kata kerja bantu 'have' mendahului subjek."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Structure · Aposisi",
+      "difficulty": 2,
+      "text": "Ki Hajar Dewantara, ___, is remembered on National Education Day.",
+      "options": [
+        "the founder of Taman Siswa",
+        "he founded Taman Siswa",
+        "was the founder of Taman Siswa",
+        "who founder of Taman Siswa"
+      ],
+      "answer": "A",
+      "pembahasan": "Bagian di antara koma adalah aposisi berupa frasa benda tanpa kata kerja."
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kesesuaian Subjek–Verba",
+      "difficulty": 2,
+      "text": "Half of the {{A|funds}} {{B|from}} the grant {{C|was}} spent {{D|on}} training programs.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "funds",
+        "from",
+        "was",
+        "on"
+      ],
+      "answer": "C",
+      "pembahasan": "Setelah 'half of', kata kerja mengikuti kata benda sesudahnya: 'funds' jamak, jadi 'were'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kesesuaian Subjek–Verba",
+      "difficulty": 1,
+      "text": "Everybody in the office {{A|have}} {{B|received}} {{C|a}} copy of the new {{D|guidelines}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "have",
+        "received",
+        "a",
+        "guidelines"
+      ],
+      "answer": "A",
+      "pembahasan": "'Everybody' diperlakukan tunggal, jadi 'has'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Struktur Paralel",
+      "difficulty": 2,
+      "text": "The training was {{A|neither}} long {{B|or}} {{C|difficult}}, so most participants {{D|completed}} it.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "neither",
+        "or",
+        "difficult",
+        "completed"
+      ],
+      "answer": "B",
+      "pembahasan": "Pasangan baku 'neither … nor'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Komparatif & Superlatif",
+      "difficulty": 1,
+      "text": "Jakarta's traffic is {{A|usually}} {{B|worst}} {{C|in}} the rainy season than {{D|during}} the dry season.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "usually",
+        "worst",
+        "in",
+        "during"
+      ],
+      "answer": "B",
+      "pembahasan": "Ada 'than', jadi bentuk komparatif 'worse'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Komparatif & Superlatif",
+      "difficulty": 3,
+      "text": "The higher the interest rate, {{A|the}} {{B|less}} people {{C|are willing}} to {{D|borrow}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "the",
+        "less",
+        "are willing",
+        "borrow"
+      ],
+      "answer": "B",
+      "pembahasan": "'People' dapat dihitung, jadi 'the fewer people', bukan 'less'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Benda",
+      "difficulty": 1,
+      "text": "The documents {{A|are}} {{B|currently}} being {{C|translated}} into several regional {{D|language}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "are",
+        "currently",
+        "translated",
+        "language"
+      ],
+      "answer": "D",
+      "pembahasan": "'Several' diikuti kata benda jamak: 'languages'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Penggunaan Tenses",
+      "difficulty": 1,
+      "text": "Last year the company {{A|opens}} three new {{B|branches}} {{C|in}} {{D|eastern}} Indonesia.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "opens",
+        "branches",
+        "in",
+        "eastern"
+      ],
+      "answer": "A",
+      "pembahasan": "'Last year' menuntut past tense: 'opened'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Penggunaan Tenses",
+      "difficulty": 2,
+      "text": "Since 2015, the {{A|number}} of electric vehicles {{B|in}} many {{C|countries}} {{D|grew}} steadily.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "number",
+        "in",
+        "countries",
+        "grew"
+      ],
+      "answer": "D",
+      "pembahasan": "'Since 2015' (sampai sekarang) memakai present perfect: 'has grown'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kalimat Pasif",
+      "difficulty": 1,
+      "text": "The new {{A|hospital}} {{B|in}} the capital {{C|was}} {{D|build}} with funds from the provincial government.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "hospital",
+        "in",
+        "was",
+        "build"
+      ],
+      "answer": "D",
+      "pembahasan": "Pasif: 'was built' (partisip lampau).",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Benda",
+      "difficulty": 1,
+      "text": "Several {{A|study}} have {{B|shown}} that sleep {{C|affects}} {{D|memory}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "study",
+        "shown",
+        "affects",
+        "memory"
+      ],
+      "answer": "A",
+      "pembahasan": "'Several' diikuti kata benda jamak: 'studies'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Benda",
+      "difficulty": 2,
+      "text": "The {{A|criteria}} for the {{B|scholarship}} {{C|include}} academic performance and {{D|leader}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "criteria",
+        "scholarship",
+        "include",
+        "leader"
+      ],
+      "answer": "D",
+      "pembahasan": "Yang dimaksud kualitasnya, bukan orangnya: 'leadership'. 'Criteria' jamak, jadi 'include' sudah benar.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Ganti",
+      "difficulty": 1,
+      "text": "The director {{A|invited}} my colleague {{B|and}} {{C|I}} to present {{D|the}} findings.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "invited",
+        "and",
+        "I",
+        "the"
+      ],
+      "answer": "C",
+      "pembahasan": "Sebagai objek 'invited' dipakai 'me'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Ganti",
+      "difficulty": 1,
+      "text": "When the {{A|farmers}} harvested the rice, they {{B|stored}} {{C|them}} in {{D|large}} granaries.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "farmers",
+        "stored",
+        "them",
+        "large"
+      ],
+      "answer": "C",
+      "pembahasan": "Kata ganti merujuk 'the rice' (tak terhitung, tunggal): 'it'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Adjektiva & Adverbia",
+      "difficulty": 2,
+      "text": "After the chef {{A|added}} fresh {{B|herbs}}, the soup {{C|tasted}} {{D|wonderfully}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "added",
+        "herbs",
+        "tasted",
+        "wonderfully"
+      ],
+      "answer": "D",
+      "pembahasan": "Setelah linking verb 'tasted' dipakai adjektiva 'wonderful'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Adjektiva & Adverbia",
+      "difficulty": 3,
+      "text": "{{A|After}} treatment, the {{B|alive}} animals {{C|were}} released {{D|into}} the forest.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "After",
+        "alive",
+        "were",
+        "into"
+      ],
+      "answer": "B",
+      "pembahasan": "'Alive' adalah adjektiva predikatif (tidak di depan kata benda). Di depan kata benda dipakai 'live'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Artikel",
+      "difficulty": 1,
+      "text": "{{A|Engineer}} {{B|from}} the ministry {{C|inspected}} the {{D|damaged}} road.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "Engineer",
+        "from",
+        "inspected",
+        "damaged"
+      ],
+      "answer": "A",
+      "pembahasan": "Kata benda tunggal yang dapat dihitung butuh artikel: 'An engineer'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Artikel",
+      "difficulty": 2,
+      "text": "The researchers {{A|found}} that {{B|a}} data {{C|collected}} in the survey {{D|were}} incomplete.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "found",
+        "a",
+        "collected",
+        "were"
+      ],
+      "answer": "B",
+      "pembahasan": "'Data' jamak/tak terhitung, jadi tidak memakai 'a'. Yang tepat 'the data'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Pilihan Kata (Usage)",
+      "difficulty": 2,
+      "text": "After a {{A|long}} debate, the committee {{B|finally}} {{C|did}} a {{D|decision}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "long",
+        "finally",
+        "did",
+        "decision"
+      ],
+      "answer": "C",
+      "pembahasan": "Kolokasi baku 'make a decision'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Pilihan Kata (Usage)",
+      "difficulty": 2,
+      "text": "One of the {{A|bridges}} {{B|was}} repaired, but {{C|the another}} {{D|remains}} closed.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "bridges",
+        "was",
+        "the another",
+        "remains"
+      ],
+      "answer": "C",
+      "pembahasan": "Untuk yang tersisa dari dua hal dipakai 'the other'. 'Another' tidak didahului 'the'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kesesuaian Subjek–Verba",
+      "difficulty": 2,
+      "text": "{{A|Most}} of the {{B|information}} in the brochure {{C|seem}} {{D|outdated}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "Most",
+        "information",
+        "seem",
+        "outdated"
+      ],
+      "answer": "C",
+      "pembahasan": "'Most of' + kata benda tak terhitung 'information' → kata kerja tunggal 'seems'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Bentuk Kata Kerja",
+      "difficulty": 1,
+      "text": "Researchers have {{A|knew}} {{B|for}} decades that {{C|regular}} exercise {{D|improves}} health.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "knew",
+        "for",
+        "regular",
+        "improves"
+      ],
+      "answer": "A",
+      "pembahasan": "Setelah 'have' dipakai partisip lampau 'known'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Penggunaan Tenses",
+      "difficulty": 2,
+      "text": "The museum, {{A|which}} {{B|has opened}} in 1975, now {{C|attracts}} {{D|many}} visitors.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "which",
+        "has opened",
+        "attracts",
+        "many"
+      ],
+      "answer": "B",
+      "pembahasan": "Waktu lampau yang jelas (in 1975) memakai past tense 'opened', bukan present perfect.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Kata Ganti",
+      "difficulty": 1,
+      "text": "{{A|Him}} and his team {{B|designed}} the {{C|new}} irrigation {{D|system}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "Him",
+        "designed",
+        "new",
+        "system"
+      ],
+      "answer": "A",
+      "pembahasan": "Sebagai subjek dipakai 'He'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Preposisi",
+      "difficulty": 2,
+      "text": "The {{A|delegates}} {{B|arrived}} in Bali {{C|at}} Monday {{D|morning}}.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "delegates",
+        "arrived",
+        "at",
+        "morning"
+      ],
+      "answer": "C",
+      "pembahasan": "Hari memakai preposisi 'on': 'on Monday morning'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Structure & Written Expression",
+      "subtopic": "Written Expression · Artikel",
+      "difficulty": 2,
+      "text": "{{A|An}} {{B|university}} in the region {{C|offers}} {{D|a}} scholarship for local students.\n\nIdentify the underlined part that must be changed for the sentence to be correct.",
+      "options": [
+        "An",
+        "university",
+        "offers",
+        "a"
+      ],
+      "answer": "A",
+      "pembahasan": "'University' diawali bunyi konsonan /ju/, jadi 'A university'.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Main Idea",
+      "difficulty": 1,
+      "text": "What is the passage mainly about?",
+      "options": [
+        "How coral skeletons are formed from calcium carbonate",
+        "The many species of fish that live on coral reefs",
+        "The partnership between corals and algae and how warming water disturbs it",
+        "Methods of growing seaweed on damaged reefs"
+      ],
+      "answer": "C",
+      "pembahasan": "Paragraf 1 menjelaskan kerja sama koral–alga, paragraf 2 pemutihan akibat panas, paragraf 3 tren dan upaya pemulihan.",
+      "passageId": "coral"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to the passage, where do coral polyps get most of their energy?",
+      "options": [
+        "From particles caught with their tentacles",
+        "From seaweed growing on the reef",
+        "From calcium carbonate",
+        "From algae living inside their tissues"
+      ],
+      "answer": "D",
+      "pembahasan": "Sebagian besar energi polip berasal dari alga mikroskopis yang hidup di jaringannya.",
+      "passageId": "coral"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Reference",
+      "difficulty": 2,
+      "text": "The word \"they\" in line 8 refers to",
+      "options": [
+        "the algae",
+        "the corals",
+        "the sugars",
+        "the tentacles"
+      ],
+      "answer": "A",
+      "pembahasan": "Koral memberi alga tempat berlindung dan nutrisi yang dibutuhkan alga.",
+      "passageId": "coral"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 1,
+      "text": "The word \"brilliant\" in line 9 is closest in meaning to",
+      "options": [
+        "expensive",
+        "pale",
+        "intelligent",
+        "bright"
+      ],
+      "answer": "D",
+      "pembahasan": "'Brilliant colors' = warna-warna cerah. 'Intelligent' adalah arti lain yang tidak cocok untuk warna.",
+      "passageId": "coral"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 2,
+      "text": "According to the passage, bleaching occurs when",
+      "options": [
+        "corals expel the algae from their tissues",
+        "algae produce too much sugar",
+        "seaweed covers the surface of the reef",
+        "coral skeletons dissolve in warm water"
+      ],
+      "answer": "A",
+      "pembahasan": "Tanpa alga, jaringan koral yang transparan memperlihatkan kerangka putih di bawahnya.",
+      "passageId": "coral"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Inference",
+      "difficulty": 2,
+      "text": "It can be inferred from paragraph 2 that a bleached coral",
+      "options": [
+        "no longer has a skeleton",
+        "can still survive if the water cools in time",
+        "has more color than before",
+        "has already died"
+      ],
+      "answer": "B",
+      "pembahasan": "Koral yang memutih belum mati dan bisa pulih bila suhu cepat kembali normal.",
+      "passageId": "coral"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"expels\" in line 13 is closest in meaning to",
+      "options": [
+        "forces out",
+        "absorbs",
+        "protects",
+        "feeds"
+      ],
+      "answer": "A",
+      "pembahasan": "Koral 'expels' (mengeluarkan/mengusir) alga yang menghasilkan zat berbahaya.",
+      "passageId": "coral"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to paragraph 3, why have bleaching events become more common?",
+      "options": [
+        "More scientists are studying reefs.",
+        "Corals have become more tolerant of heat.",
+        "Ocean temperatures have risen.",
+        "Seaweed has spread to new areas."
+      ],
+      "answer": "C",
+      "pembahasan": "Pemutihan makin sering terutama karena suhu laut naik.",
+      "passageId": "coral"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Author's Attitude",
+      "difficulty": 3,
+      "text": "The author's attitude toward the search for heat-tolerant corals can best be described as",
+      "options": [
+        "cautious",
+        "enthusiastic",
+        "angry",
+        "dismissive"
+      ],
+      "answer": "A",
+      "pembahasan": "Upaya itu disebut berguna, tetapi para peneliti menilai hanya 'membeli waktu' bila pemanasan laut tidak diperlambat. Sikapnya hati-hati.",
+      "passageId": "coral"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Location of Information",
+      "difficulty": 2,
+      "text": "Where in the passage does the author explain what the term \"bleaching\" means?",
+      "options": [
+        "Lines 13–14",
+        "Lines 16–17",
+        "Lines 19–21",
+        "Lines 21–23"
+      ],
+      "answer": "A",
+      "pembahasan": "Istilah pemutihan dijelaskan pada kalimat tentang kerangka putih yang terlihat setelah alga keluar.",
+      "noShuffle": true,
+      "passageId": "coral"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Main Idea",
+      "difficulty": 1,
+      "text": "What does the passage mainly discuss?",
+      "options": [
+        "Why bees prefer food sources near the hive",
+        "How honeybees communicate the location of food",
+        "The life of Karl von Frisch",
+        "How honeybees build the honeycomb"
+      ],
+      "answer": "B",
+      "pembahasan": "Seluruh bacaan membahas tarian lebah untuk menyampaikan lokasi makanan.",
+      "passageId": "bees"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to the passage, the round dance tells other bees",
+      "options": [
+        "that food is close to the hive",
+        "that the food source is far away",
+        "how much food is available",
+        "the exact direction of the food"
+      ],
+      "answer": "A",
+      "pembahasan": "Tarian melingkar memberi tahu bahwa makanan dekat, tetapi hampir tanpa informasi arah.",
+      "passageId": "bees"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The word \"decoded\" in line 4 is closest in meaning to",
+      "options": [
+        "rejected",
+        "interpreted",
+        "recorded",
+        "invented"
+      ],
+      "answer": "B",
+      "pembahasan": "Von Frisch 'decoded' (memecahkan makna/menafsirkan) perilaku tersebut.",
+      "passageId": "bees"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Reference",
+      "difficulty": 2,
+      "text": "The word \"its\" in line 10 refers to",
+      "options": [
+        "the dance",
+        "the bee",
+        "the food",
+        "the hive"
+      ],
+      "answer": "C",
+      "pembahasan": "Tarian melingkar memberi sedikit informasi tentang arah makanan.",
+      "passageId": "bees"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "In the waggle dance, the direction of the food is shown by",
+      "options": [
+        "the length of the waggle run",
+        "the number of circles",
+        "the speed of the bee's wings",
+        "the angle of the straight run"
+      ],
+      "answer": "D",
+      "pembahasan": "Sudut lari lurus menunjukkan arah. Panjang goyangan menunjukkan jarak, bukan arah.",
+      "passageId": "bees"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Inference",
+      "difficulty": 3,
+      "text": "If a bee's straight run points directly down the comb, the food most likely lies",
+      "options": [
+        "forty degrees to the right of the sun",
+        "in the direction opposite the sun",
+        "in the direction of the sun",
+        "very close to the hive"
+      ],
+      "answer": "B",
+      "pembahasan": "Lari lurus ke atas berarti searah matahari, jadi lari lurus ke bawah berarti berlawanan arah dengan matahari.",
+      "passageId": "bees"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to the passage, a longer waggle run indicates that the food is",
+      "options": [
+        "in the direction of the sun",
+        "more plentiful",
+        "farther from the hive",
+        "closer to the hive"
+      ],
+      "answer": "C",
+      "pembahasan": "Makin jauh makanan, makin lama lebah bergoyang.",
+      "passageId": "bees"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Vocabulary in Context",
+      "difficulty": 2,
+      "text": "The phrase \"met with doubt\" in line 18 is closest in meaning to",
+      "options": [
+        "widely praised",
+        "carefully recorded",
+        "quickly accepted",
+        "received with skepticism"
+      ],
+      "answer": "D",
+      "pembahasan": "Kesimpulannya awalnya diragukan karena sedikit orang percaya serangga bisa berkomunikasi seabstrak itu.",
+      "passageId": "bees"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Author's Purpose",
+      "difficulty": 2,
+      "text": "Why does the author mention robotic bees?",
+      "options": [
+        "To describe evidence that supported von Frisch's conclusions",
+        "To explain how the round dance is performed",
+        "To show that robots can replace bees",
+        "To suggest that von Frisch made an error"
+      ],
+      "answer": "A",
+      "pembahasan": "Percobaan dengan lebah robot menegaskan bahwa lebah lain memang mengikuti petunjuk tarian.",
+      "passageId": "bees"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-04",
+      "subject": "Reading Comprehension",
+      "subtopic": "Location of Information",
+      "difficulty": 2,
+      "text": "Where in the passage does the author explain how bees communicate distance?",
+      "options": [
+        "Lines 1–3",
+        "Lines 7–9",
+        "Lines 12–13",
+        "Lines 16–17"
+      ],
+      "answer": "D",
+      "pembahasan": "Kalimat tentang panjang goyangan dan jarak makanan menjelaskan cara menyampaikan jarak.",
+      "noShuffle": true,
+      "passageId": "bees"
+    }
+  ]
+}
