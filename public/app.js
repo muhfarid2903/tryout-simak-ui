@@ -38,7 +38,10 @@ const ROOMS = {
   "SIMAK UI":              { icon: "🏛️", blurb: "TPA & Bahasa Inggris ala SIMAK UI",        features: { diagnostic: true } },
   "SIMAK UI Pascasarjana": { icon: "🎓", short: "SIMAK UI Pasca", blurb: "TPA & Bahasa Inggris untuk seleksi S2/S3", features: { diagnostic: true } },
   "TOEFL":                 { icon: "🌐", blurb: "Structure, Written Expression & Reading",   features: { diagnostic: false } },
-  "SBMPTN":                { icon: "📚", blurb: "Tes Potensi Skolastik (UTBK)",               features: { diagnostic: true } },
+  "SBMPTN": {
+    icon: "📚", blurb: "UTBK-SNBT: TPS, Literasi, Penalaran Matematika · tanpa nilai minus", features: { diagnostic: true },
+    examName: "UTBK-SNBT", ...TSRules.roomExam("SBMPTN"), // options, scoring, blueprint (rules.js)
+  },
   "UKMPPD (Dokter)":       { icon: "🩺", blurb: "Ilmu klinik untuk uji kompetensi dokter",    features: { diagnostic: false } },
   "Latihan IQ":            { icon: "🧠", blurb: "Latihan penalaran untuk mengasah IQ",        features: { diagnostic: true } },
 };
@@ -594,7 +597,7 @@ function seedStore() {
       id: sbmptnId, name: "Contoh Tryout SBMPTN (UTBK) — TPS",
       program: "SBMPTN",
       mode: "sections", durationMin: 45,
-      sectionMinutes: { "Penalaran Umum": 15, "Pengetahuan Kuantitatif": 20, "Pemahaman Bacaan & Menulis": 10 },
+      sectionMinutes: { "Penalaran Umum": 15, "Pengetahuan Kuantitatif": 20, "Pemahaman Bacaan dan Menulis": 10 },
       shuffleQuestions: true, shuffleOptions: true, createdAt: Date.now(),
     }, {
       id: ukmppdId, name: "Contoh Tryout UKMPPD — Ilmu Klinik",
@@ -701,8 +704,8 @@ function seedStore() {
         text: "Sebuah toko menaikkan harga 25%, lalu memberi diskon 20% dari harga baru. Dibanding harga awal, harga akhir ...", image: "",
         options: ["naik 5%", "tetap sama", "turun 5%", "naik 10%", "turun 10%"], answer: 1,
         pembahasan: "Harga akhir $= 1{,}25 \\times 0{,}80 = 1{,}00$ dari harga awal, jadi tidak berubah." },
-      // ----- Pemahaman Bacaan & Menulis -----
-      { id: uid(), packageId: sbmptnId, subject: "Pemahaman Bacaan & Menulis", subtopic: "Kalimat Efektif", difficulty: 2,
+      // ----- Pemahaman Bacaan dan Menulis -----
+      { id: uid(), packageId: sbmptnId, subject: "Pemahaman Bacaan dan Menulis", subtopic: "Kalimat Efektif", difficulty: 2,
         text: "Kalimat berikut yang paling efektif adalah ...", image: "",
         options: [
           "Para hadirin sekalian dimohon untuk berdiri.",
@@ -1994,7 +1997,7 @@ function renderHome() {
       el("h3", {}, p.name),
       el("div", { class: "pkg-meta" }, meta),
       subs.length ? el("div", { class: "pkg-meta" }, subs.map(s =>
-        el("span", { class: "tag" }, p.mode === "sections" ? `${s} · ${p.sectionMinutes[s] || DEFAULT_SECTION_MIN}m` : s))) : null,
+        el("span", { class: "tag" }, p.mode === "sections" ? `${s} · ${TSRules.fmtMin(p.sectionMinutes[s] || DEFAULT_SECTION_MIN)}m` : s))) : null,
       el("div", { class: "btn-row mt-auto" }, [
         el("button", { class: "btn dark", onclick: () => startExam(p.id), disabled: n === 0 || hasPausedExam() ? "" : null,
           title: hasPausedExam() ? "Selesaikan atau batalkan tryout yang tertunda dulu" : null },
@@ -2102,7 +2105,7 @@ function buildPackageSettings(pkg) {
     const rows = subs.length
       ? subs.map(s => el("div", { class: "option-row" }, [
           el("span", { style: "flex:1;font-weight:600" }, s),
-          el("input", { type: "number", min: "1", style: "max-width:120px", "data-subj": s, value: pkg.sectionMinutes[s] || DEFAULT_SECTION_MIN }),
+          el("input", { type: "number", min: "1", step: "0.5", style: "max-width:120px", "data-subj": s, value: pkg.sectionMinutes[s] || DEFAULT_SECTION_MIN }),
           el("span", { style: "color:var(--ui-ink-soft);font-size:13px" }, "menit"),
         ]))
       : [el("div", { class: "note" }, "Tambahkan soal dengan mata uji dulu — durasi tiap mata uji akan muncul di sini.")];
@@ -2136,7 +2139,7 @@ function buildPackageSettings(pkg) {
         pkg.program = progSel.value;
         if (pkg.mode === "global") pkg.durationMin = Math.max(1, parseInt($("#pkgDur").value) || pkg.durationMin);
         else document.querySelectorAll("[data-subj]").forEach(inp => {
-          pkg.sectionMinutes[inp.getAttribute("data-subj")] = Math.max(1, parseInt(inp.value) || DEFAULT_SECTION_MIN);
+          pkg.sectionMinutes[inp.getAttribute("data-subj")] = Math.max(1, Math.round((parseFloat(inp.value) || DEFAULT_SECTION_MIN) * 2) / 2);
         });
         pkg.shuffleQuestions = shufQ.checked;
         pkg.shuffleOptions = shufO.checked;
@@ -3146,7 +3149,7 @@ function renderExam() {
     sideChildren.push(el("div", { class: "divider" }));
     sideChildren.push(el("div", { style: "font-size:13px;display:grid;gap:4px" },
       s.sections.map((sc, i) => el("div", { style: "color:" + (i === s.si ? "var(--ui-ink)" : "var(--ui-ink-soft)") + ";font-weight:" + (i === s.si ? "700" : "400") },
-        `${i < s.si ? "✓" : i === s.si ? "▶" : "🔒"} ${sc.subject} (${sc.minutes}m)`))));
+        `${i < s.si ? "✓" : i === s.si ? "▶" : "🔒"} ${sc.subject} (${TSRules.fmtMin(sc.minutes)}m)`))));
   }
   sideChildren.push(el("div", { class: "divider" }));
   sideChildren.push(el("button", { class: "btn dark w-full", onclick: confirmFinishSection },
@@ -4274,7 +4277,7 @@ function simulateSubject(subject) {
   const per = bp ? bp.minutes * 60 / bp.n : 60;
   const minutes = Math.max(1, Math.round(n * per / 60));
   const pick = pool.slice().sort((a, b) => srsPriority(b.id) - srsPriority(a.id)).slice(0, n);
-  confirmModal(`Simulasi ${subject}`, `${n} soal, ${minutes} menit${bp && n < bp.n ? ` (ujian asli: ${bp.n} soal, ${bp.minutes} menit — bank belum cukup)` : ""}. Waktu berjalan seperti ujian; pembahasan di akhir.`,
+  confirmModal(`Simulasi ${subject}`, `${n} soal, ${minutes} menit${bp && n < bp.n ? ` (ujian asli: ${bp.n} soal, ${TSRules.fmtMin(bp.minutes)} menit — bank belum cukup)` : ""}. Waktu berjalan seperti ujian; pembahasan di akhir.`,
     () => beginCustomExam({ id: "sim:" + subject, name: `Simulasi ${subject}`, subject, qs: pick, minutes }), "Mulai simulasi", { variant: "primary" });
 }
 function isWrittenExpression(q) { return /\{\{[A-E]\|/.test(String(q.text || "")); }
@@ -4345,7 +4348,7 @@ function renderPractice() {
       () => startPractice("drill", { title: "Drill kecepatan" })));
     cfg.blueprint.forEach(b => {
       const have = roomQs.filter(q => q.subject === b.subject).length;
-      if (have) special.push(modeRow("🧪", `Simulasi ${b.subject}`, `Satu subtes dengan waktu seperti ujian (${b.n} soal · ${b.minutes} menit di ujian asli).`, null, () => simulateSubject(b.subject)));
+      if (have) special.push(modeRow("🧪", `Simulasi ${b.subject}`, `Satu subtes dengan waktu seperti ujian (${b.n} soal · ${TSRules.fmtMin(b.minutes)} menit di ujian asli).`, null, () => simulateSubject(b.subject)));
     });
   }
   const weN = roomQs.filter(isWrittenExpression).length;

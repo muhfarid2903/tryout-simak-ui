@@ -1,0 +1,2870 @@
+{
+  "packages": [
+    {
+      "id": "bank-snbt-01",
+      "name": "UTBK-SNBT — Simulasi 1 (lengkap, 160 soal)",
+      "program": "SBMPTN",
+      "mode": "sections",
+      "durationMin": 195,
+      "sectionMinutes": {
+        "Penalaran Umum": 30,
+        "Pengetahuan dan Pemahaman Umum": 15,
+        "Pemahaman Bacaan dan Menulis": 25,
+        "Pengetahuan Kuantitatif": 20,
+        "Literasi dalam Bahasa Indonesia": 42.5,
+        "Literasi dalam Bahasa Inggris": 20,
+        "Penalaran Matematika": 42.5
+      },
+      "sectionOrder": [
+        "Penalaran Umum",
+        "Pengetahuan dan Pemahaman Umum",
+        "Pemahaman Bacaan dan Menulis",
+        "Pengetahuan Kuantitatif",
+        "Literasi dalam Bahasa Indonesia",
+        "Literasi dalam Bahasa Inggris",
+        "Penalaran Matematika"
+      ],
+      "shuffleQuestions": false,
+      "shuffleOptions": true,
+      "bankRev": 1,
+      "passages": [
+        {
+          "id": "snbt1-pu1",
+          "title": "Tidur dan Ingatan",
+          "text": "Sebuah tim peneliti meminta 120 mahasiswa menghafal 40 pasangan kata pada sore hari. Mahasiswa dibagi secara acak menjadi dua kelompok sama besar. Kelompok pertama tidur malam seperti biasa (7–8 jam), sedangkan kelompok kedua hanya boleh tidur 4 jam. Keesokan paginya, kelompok pertama rata-rata mengingat 31 pasangan kata, sedangkan kelompok kedua rata-rata mengingat 22 pasangan kata. Pada tes awal sebelum perlakuan, kemampuan menghafal kedua kelompok tidak berbeda. Peneliti juga mencatat bahwa mahasiswa yang tidur cukup melaporkan suasana hati yang lebih baik."
+        },
+        {
+          "id": "snbt1-pu2",
+          "title": "Jalur Sepeda Kota",
+          "text": "Pemerintah Kota X membangun 25 km jalur sepeda terproteksi pada tahun 2022. Data penyewaan sepeda menunjukkan rata-rata 1.800 perjalanan per hari pada 2021 dan 3.100 perjalanan per hari pada 2023. Pada periode yang sama, harga bahan bakar naik 18% dan tarif parkir di pusat kota naik dua kali lipat. Survei terhadap 500 pengguna sepeda menemukan bahwa 62% responden mulai bersepeda setelah jalur terproteksi dibuka, dan alasan yang paling banyak disebut adalah 'merasa lebih aman'."
+        },
+        {
+          "id": "snbt1-pu3",
+          "title": "Uji Pupuk",
+          "text": "Seorang petani menguji tiga jenis pupuk (P, Q, R) pada petak-petak sawah berukuran sama. Hasil panen (ton per hektare) selama tiga musim:\n\nMusim 1: tanpa pupuk 4,0 · P 5,2 · Q 5,0 · R 4,6\nMusim 2: tanpa pupuk 3,8 · P 5,0 · Q 5,1 · R 4,5\nMusim 3: tanpa pupuk 4,1 · P 5,3 · Q 5,2 · R 4,8\n\nMusim 2 dilaporkan lebih kering daripada dua musim lainnya."
+        },
+        {
+          "id": "snbt1-ppu1",
+          "title": "Sampah Makanan",
+          "text": "(1) Indonesia termasuk negara penghasil sampah makanan terbesar di Asia Tenggara. (2) Sampah itu tidak hanya berasal dari sisa piring di rumah tangga, tetapi juga dari rantai pasok: hasil panen yang rusak saat diangkut, sayur yang tidak laku karena bentuknya kurang menarik, hingga makanan siap saji yang tidak terjual. (3) Ketika membusuk di tempat pembuangan akhir, sampah makanan menghasilkan metana, gas rumah kaca yang daya pemanasnya jauh lebih kuat daripada karbon dioksida. (4) Karena itu, mengurangi sampah makanan sekaligus berarti menekan emisi.\n\n(5) Sejumlah kota mulai menguji program bank pangan yang menyalurkan makanan layak konsumsi dari hotel dan pasar swalayan kepada warga yang membutuhkan. (6) Program semacam ini menghadapi kendala logistik, terutama rantai dingin untuk makanan yang mudah basi. (7) Meskipun begitu, para pegiatnya menilai bahwa hambatan terbesar justru terletak pada kebiasaan: banyak orang masih menganggap membeli atau memasak berlebih sebagai tanda kemurahan hati."
+        },
+        {
+          "id": "snbt1-ppu2",
+          "title": "Bahasa Daerah",
+          "text": "(1) Badan Bahasa mencatat lebih dari 700 bahasa daerah di Indonesia, tetapi sebagian di antaranya kini terancam punah. (2) Bahasa dikatakan terancam bila tidak lagi diwariskan kepada anak-anak, meskipun masih dituturkan oleh generasi tua. (3) Urbanisasi, perkawinan antaretnis, dan anggapan bahwa bahasa daerah kurang bergengsi mempercepat proses itu. (4) Upaya revitalisasi dilakukan melalui muatan lokal di sekolah, festival tunas bahasa ibu, dan dokumentasi kosakata. (5) Namun, para ahli mengingatkan bahwa sekolah tidak dapat menggantikan peran keluarga; bahasa yang hanya dipelajari di kelas cenderung berhenti sebagai mata pelajaran, bukan menjadi bahasa sehari-hari."
+        },
+        {
+          "id": "snbt1-ppu3",
+          "title": "Atap Hijau",
+          "text": "(1) Atap hijau, yaitu atap bangunan yang ditanami vegetasi, makin sering dibicarakan sebagai solusi kota yang panas. (2) Lapisan tanah dan tanaman menyerap sebagian panas matahari sehingga suhu di ruangan bawahnya lebih rendah. (3) Atap hijau juga menahan air hujan beberapa saat sebelum dialirkan ke saluran, sehingga mengurangi beban drainase saat hujan deras. (4) Di sisi lain, biaya pemasangannya lebih mahal daripada atap biasa karena struktur bangunan harus mampu menahan beban tanah basah. (5) Bangunan lama sering kali harus diperkuat lebih dulu. (6) Oleh sebab itu, sejumlah kota menawarkan insentif pajak bagi pemilik gedung yang memasang atap hijau."
+        },
+        {
+          "id": "snbt1-ppu4",
+          "title": "Belajar Spasi",
+          "text": "(1) Banyak siswa belajar dengan cara 'kebut semalam' menjelang ujian. (2) Cara itu memang dapat membantu mengingat materi dalam waktu singkat, tetapi ingatan tersebut cepat memudar. (3) Penelitian psikologi kognitif menunjukkan bahwa belajar berjarak — mempelajari materi yang sama dalam beberapa sesi pendek yang dipisahkan jeda — menghasilkan ingatan yang lebih tahan lama. (4) Jeda memaksa otak memanggil kembali informasi yang mulai terlupa, dan upaya memanggil kembali itulah yang memperkuat jejak ingatan. (5) Teknik ini makin efektif bila dipadukan dengan latihan menjawab soal, bukan sekadar membaca ulang catatan."
+        },
+        {
+          "id": "snbt1-pbm1",
+          "title": "Teks 1",
+          "text": "(1) Pemerintah daerah meluncurkan aplikasi pengaduan layanan publik pada awal tahun ini. (2) Melalui aplikasi tersebut, warga dapat melaporkan jalan rusak, lampu penerangan mati, hingga keterlambatan layanan administrasi kependudukan. (3) Setiap laporan akan di teruskan kepada dinas yang berwenang dalam waktu paling lambat 1 x 24 jam. (4) Dalam tiga bulan pertama, tercatat lebih dari 12.000 laporan yang masuk. (5) Sebagian besar laporan berkaitan dengan infrastruktur jalan. (6) Hal ini menunjukan bahwa partisipasi warga cukup tinggi. (7) Akan tetapi, warga juga mengeluhkan bahwa status laporan jarang diperbarui sehingga mereka tidak mengetahui apakah masalahnya sudah ditangani."
+        },
+        {
+          "id": "snbt1-pbm2",
+          "title": "Teks 2",
+          "text": "(1) Kopi merupakan salah satu komoditi ekspor unggulan Indonesia. (2) Hampir seluruh kebun kopi dikelola oleh petani kecil dengan luas lahan rata-rata kurang dari satu hektare. (3) Produktivitas kebun rakyat tergolong rendah karena banyak pohon sudah tua dan jarang dipangkas. (4) ... (5) Di beberapa daerah, petani yang mengikuti program peremajaan berhasil meningkatkan hasil panen hingga dua kali lipat. (6) Selain itu, pengolahan pascapanen yang baik membuat harga jual biji kopi meningkat. (7) Para petani berharap pemerintah memperluas program tersebut ke daerah daerah lain."
+        },
+        {
+          "id": "snbt1-pbm3",
+          "title": "Teks 3",
+          "text": "(1) Perpustakaan desa di Kecamatan Sukamaju kini ramai dikunjungi anak-anak setiap sore. (2) Perubahan itu terjadi setelah pengelola menambah koleksi buku cerita bergambar dan mengadakan kegiatan mendongeng setiap Sabtu. (3) Kegiatan itu dipandu oleh relawan mahasiswa dari universitas negeri di kota terdekat. (4) Sebagian besar warga desa itu bekerja sebagai petani padi dan pedagang. (5) Kepala Desa Sukamaju berharap kegiatan semacam ini dapat meningkatkan minat baca anak-anak. (6) Ia juga berencana mengajukan anggaran untuk membeli komputer, sehingga perpustakaan dapat menyediakan layanan internet bagi warga."
+        },
+        {
+          "id": "snbt1-pbm4",
+          "title": "Teks 4",
+          "text": "(1) Kendaraan listrik dinilai lebih ramah lingkungan daripada kendaraan berbahan bakar minyak. (2) Akan tetapi, manfaat itu bergantung pada sumber listrik yang digunakan untuk mengisi dayanya. (3) Jika listriknya masih dihasilkan dari batu bara, pengurangan emisinya tidak sebesar yang dibayangkan. (4) Dengan kata lain, peralihan ke kendaraan listrik perlu diiringi peningkatan pembangkit energi terbarukan. (5) Selain itu, pemerintah juga perlu menyiapkan stasiun pengisian daya yang cukup di jalur jalur utama."
+        },
+        {
+          "id": "snbt1-pm1",
+          "title": "Tarif Ojek Daring",
+          "text": "Sebuah aplikasi ojek daring menetapkan tarif sebagai berikut.\n• Tarif dasar Rp10.000 untuk 4 km pertama.\n• Setiap kilometer berikutnya dikenai Rp2.500 per km.\n• Pada jam sibuk (pukul 16.00–19.00), total tarif dikalikan 1,2.\nJarak perjalanan selalu dibulatkan ke kilometer bulat terdekat."
+        },
+        {
+          "id": "snbt1-pm2",
+          "title": "Tangki Air",
+          "text": "Keluarga Pak Hadi memasang tangki air berbentuk tabung dengan diameter 1,4 m dan tinggi 1,5 m di atap rumahnya. Tangki diisi dari sumur menggunakan pompa berdebit 35 liter per menit. Keluarga itu memakai rata-rata 165 liter air per hari. (Gunakan π = 22/7; 1 m³ = 1.000 liter.)"
+        },
+        {
+          "id": "snbt1-pm3",
+          "title": "Promo Toko Buku",
+          "text": "Sebuah toko buku menawarkan dua promo yang tidak dapat digabung:\n• Promo I: beli 3 buku, gratis 1 buku yang harganya paling murah di antara ketiganya.\n• Promo II: diskon 25% untuk semua buku.\nPemegang kartu anggota mendapat tambahan diskon 10% dari harga setelah promo. Harga yang tercantum di rak sudah termasuk PPN 11%."
+        },
+        {
+          "id": "snbt1-pm4",
+          "title": "Nilai Ulangan",
+          "text": "Tabel berikut menunjukkan sebaran nilai ulangan matematika 30 siswa kelas XI.\n\nNilai   | 60 | 70 | 80 | 90 | 100\nFrekuensi |  4 |  8 | 10 |  6 |  2"
+        },
+        {
+          "id": "snbt1-lbi1",
+          "title": "Mikroplastik di Sungai",
+          "text": "(1) Mikroplastik adalah partikel plastik berukuran kurang dari 5 milimeter. Partikel ini berasal dari dua sumber: plastik yang sengaja dibuat kecil, seperti butiran dalam produk pembersih wajah, dan pecahan plastik besar yang terurai oleh sinar matahari, gesekan, dan arus air.\n\n(2) Sebuah penelitian di tiga sungai besar di Pulau Jawa menemukan mikroplastik pada seluruh sampel air yang diambil. Konsentrasi tertinggi terdapat di bagian hilir yang dekat dengan permukiman padat, sedangkan konsentrasi terendah terdapat di bagian hulu. Jenis yang paling banyak ditemukan adalah serat, yang diduga berasal dari limbah cucian pakaian berbahan sintetis.\n\n(3) Temuan ini mengkhawatirkan karena mikroplastik dapat tertelan oleh ikan dan biota air lain, lalu berpindah ke manusia melalui rantai makanan. Dampaknya terhadap kesehatan manusia memang belum sepenuhnya dipahami, tetapi para peneliti menemukan bahwa permukaan mikroplastik dapat mengikat logam berat dan zat kimia berbahaya lain.\n\n(4) Para peneliti merekomendasikan dua langkah. Pertama, pengelolaan sampah di permukiman sepanjang sungai harus diperbaiki agar plastik tidak masuk ke badan air. Kedua, instalasi pengolahan air limbah perlu dilengkapi saringan yang mampu menahan serat halus. Menurut mereka, larangan butiran plastik dalam kosmetik tidak cukup karena porsi terbesar justru berasal dari sumber lain."
+        },
+        {
+          "id": "snbt1-lbi2",
+          "title": "Kerja Jarak Jauh",
+          "text": "(1) Survei terhadap 1.200 pekerja kantoran di lima kota besar menunjukkan bahwa 64% responden ingin tetap bekerja dari rumah minimal dua hari per minggu. Alasan yang paling sering disebut adalah penghematan waktu perjalanan, yang rata-rata mencapai dua jam per hari.\n\n(2) Namun, pandangan perusahaan berbeda-beda. Perusahaan teknologi cenderung mempertahankan pola kerja hibrida, sedangkan perusahaan perbankan dan manufaktur lebih banyak meminta karyawan kembali ke kantor penuh. Alasan yang dikemukakan antara lain keamanan data, koordinasi tim, dan pembinaan karyawan baru.\n\n(3) Data produktivitas juga belum memberikan jawaban tunggal. Pekerjaan yang menuntut konsentrasi panjang, seperti menulis laporan atau memprogram, cenderung lebih produktif dikerjakan di rumah. Sebaliknya, pekerjaan yang menuntut diskusi spontan dan pembelajaran langsung dari rekan senior cenderung lebih efektif di kantor.\n\n(4) Karena itu, sejumlah pakar menyarankan agar kebijakan tempat kerja ditentukan berdasarkan jenis tugas, bukan diseragamkan untuk seluruh karyawan."
+        },
+        {
+          "id": "snbt1-lbi3",
+          "title": "Kutipan Cerpen: Jam Dinding",
+          "text": "(1) Jam dinding di ruang tamu itu sudah berhenti sejak Bapak pergi. Jarumnya tertahan di angka empat lewat sepuluh, seolah ikut menolak percaya. Ibu tidak pernah memintaku mengganti baterainya, dan aku tidak pernah menawarkan diri.\n\n(2) Setiap sore, Ibu tetap duduk di kursi rotan dekat jendela, menyulam taplak yang tak kunjung selesai. Sesekali ia menengok ke arah jam, lalu kembali menunduk. 'Sudah jam berapa, Nak?' tanyanya. Aku selalu menjawab dengan melihat ponselku, dan Ibu selalu mengangguk pelan, seakan jawabanku tidak terlalu penting.\n\n(3) Pagi ini aku membeli baterai baru. Kuletakkan di meja, di samping gelas teh Ibu, tanpa berkata apa-apa. Sore harinya, ketika pulang, kudengar bunyi yang sudah lama hilang dari rumah kami: tik, tik, tik. Ibu masih di kursi rotannya. Taplak itu kini terlipat rapi di pangkuannya, selesai."
+        },
+        {
+          "id": "snbt1-lbi4",
+          "title": "Pinjaman Daring",
+          "text": "(1) Kemudahan mengajukan pinjaman melalui aplikasi membuat layanan pinjaman daring cepat populer. Cukup dengan foto KTP dan swafoto, dana dapat cair dalam hitungan menit. Bagi pekerja informal yang sulit mengakses bank, layanan ini menjadi jalan keluar untuk kebutuhan mendesak.\n\n(2) Masalahnya, tidak semua penyedia terdaftar dan diawasi Otoritas Jasa Keuangan (OJK). Penyedia ilegal kerap mengenakan bunga dan denda yang sangat tinggi serta menagih dengan cara intimidatif, termasuk menyebarkan data pribadi peminjam kepada kontak di ponselnya.\n\n(3) Literasi keuangan menjadi kunci. Sebelum meminjam, masyarakat perlu memeriksa status izin penyedia, menghitung total biaya pinjaman — bukan hanya bunga harian — dan memastikan cicilan tidak melebihi sepertiga penghasilan bulanan. Pinjaman sebaiknya digunakan untuk kebutuhan produktif atau darurat, bukan untuk gaya hidup."
+        },
+        {
+          "id": "snbt1-lbi5",
+          "title": "Sagu, Pangan Lokal yang Terlupakan",
+          "text": "(1) Sebelum beras menjadi makanan pokok hampir di seluruh Indonesia, masyarakat di Maluku dan Papua telah lama mengandalkan sagu. Pohon sagu tumbuh alami di rawa dan lahan basah, tidak memerlukan pupuk, dan satu batangnya dapat menghasilkan ratusan kilogram pati.\n\n(2) Program penyeragaman pangan pada masa lalu mendorong konsumsi beras hingga ke daerah yang secara tradisional tidak menanam padi. Akibatnya, sebagian generasi muda di wilayah timur kini menganggap sagu sebagai makanan 'kampung' yang kurang bergengsi.\n\n(3) Padahal, di tengah perubahan iklim, sagu justru menawarkan ketahanan. Tanaman ini tahan terhadap genangan dan tidak bersaing dengan lahan sawah. Beberapa usaha rintisan kini mengolah pati sagu menjadi mi, roti, dan makanan ringan agar lebih diterima konsumen perkotaan."
+        },
+        {
+          "id": "snbt1-lbe1",
+          "title": "Coral Restoration",
+          "text": "(1) Coral reefs cover less than one percent of the ocean floor, yet they support about a quarter of all marine species. In recent decades, rising sea temperatures have caused repeated mass bleaching events, in which stressed corals expel the algae that live in their tissues and give them both color and food. If the water does not cool down quickly, the bleached corals starve and die.\n\n(2) To slow the loss, scientists and local communities have begun to 'garden' corals. Small fragments are grown on underwater frames until they are large enough to be transplanted onto damaged reefs. Some projects go a step further by selecting fragments from colonies that survived previous heat waves, hoping that these tougher corals will pass on their resilience.\n\n(3) Critics point out that restoration is slow and expensive, and that even the largest projects cover only a few hectares. Supporters agree, but argue that restoration buys time: it keeps reef ecosystems alive while the world works on the only long-term solution, which is cutting greenhouse gas emissions.",
+          "lang": "en"
+        },
+        {
+          "id": "snbt1-lbe2",
+          "title": "The Gig Economy",
+          "text": "(1) Ride-hailing drivers, food couriers, and freelance designers are all part of what is called the gig economy, in which people earn money through short-term tasks arranged by digital platforms rather than through permanent jobs. For many workers, the main attraction is flexibility: they can choose when and how much to work.\n\n(2) However, flexibility comes at a price. Gig workers are usually classified as 'partners' rather than employees, so they often lack health insurance, paid leave, and pension contributions. Their income can also change suddenly when a platform adjusts its pricing formula, and they have little power to negotiate.\n\n(3) Several countries are now experimenting with a middle path. Instead of treating gig workers as full employees, they require platforms to contribute to accident insurance and to explain clearly how pay is calculated. Whether this approach will protect workers without destroying the flexibility they value remains to be seen.",
+          "lang": "en"
+        },
+        {
+          "id": "snbt1-lbe3",
+          "title": "The Bilingual Brain",
+          "text": "(1) For much of the twentieth century, many parents and teachers believed that learning two languages at once would confuse young children and delay their development. Early studies seemed to confirm this, but they often compared children from very different social backgrounds, making the results unreliable.\n\n(2) More careful research has painted a different picture. Bilingual children may start with a slightly smaller vocabulary in each language, but their total vocabulary across both languages is similar to that of monolingual children. Some studies also suggest that switching between languages trains the brain's ability to focus on relevant information and ignore distractions.\n\n(3) Researchers caution, though, that these advantages are modest and do not appear in every study. The clearest benefit of bilingualism, they argue, is not a sharper brain but the obvious one: the ability to communicate with more people and to take part in more than one culture.",
+          "lang": "en"
+        },
+        {
+          "id": "snbt1-lbe4",
+          "title": "Spices and Empires",
+          "text": "(1) Five centuries ago, nutmeg and cloves grew naturally in only a few small islands in what is now the Maluku province of Indonesia. Because these spices were used in food, medicine, and perfume, they were worth more than their weight in gold by the time they reached European markets after passing through many traders.\n\n(2) European powers sailed east to cut out these middlemen. In the seventeenth century, the Dutch East India Company tried to control the entire supply, using force against island communities and destroying trees outside the areas it governed in order to keep prices high.\n\n(3) The monopoly did not last. Seedlings were eventually smuggled out and planted in other tropical colonies, and prices fell. Today, historians see the spice trade as an early example of a global supply chain — and as a reminder of the human cost that can lie behind valuable goods.",
+          "lang": "en"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Induktif",
+      "difficulty": 2,
+      "text": "Simpulan yang PALING tepat berdasarkan hasil penelitian tersebut adalah ...",
+      "options": [
+        "Tidur 7–8 jam menjamin seseorang mengingat seluruh materi.",
+        "Semakin lama seseorang tidur, semakin banyak kata yang dapat diingatnya.",
+        "Tidur 4 jam menyebabkan suasana hati memburuk pada semua orang.",
+        "Mahasiswa kelompok kedua memang lebih lemah dalam menghafal sejak awal.",
+        "Kurang tidur setelah belajar dapat menurunkan kemampuan mengingat materi yang baru dipelajari."
+      ],
+      "answer": "E",
+      "pembahasan": "Kedua kelompok setara di awal dan dibagi acak; perbedaannya hanya lama tidur, dan ingatan kelompok yang kurang tidur lebih rendah. Opsi 'semakin lama semakin banyak' melampaui data (hanya dua tingkat durasi), dan opsi lain bertentangan atau berlebihan.",
+      "passageId": "snbt1-pu1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Induktif",
+      "difficulty": 3,
+      "text": "Manakah informasi berikut yang PALING MEMPERKUAT simpulan bahwa tidur berperan dalam memperkuat ingatan?",
+      "options": [
+        "Sebagian mahasiswa kelompok pertama mengaku sulit tidur pada malam itu.",
+        "Mahasiswa kelompok kedua lebih sering minum kopi pada pagi hari tes.",
+        "Pasangan kata yang dihafalkan berasal dari bahasa asing.",
+        "Pada penelitian lanjutan, kelompok yang tidur siang 90 menit setelah belajar mengingat lebih banyak daripada kelompok yang tetap terjaga.",
+        "Tes dilakukan di ruangan yang sama untuk kedua kelompok."
+      ],
+      "answer": "D",
+      "pembahasan": "Temuan serupa pada kondisi lain (tidur siang vs terjaga) menunjukkan pola yang konsisten, sehingga memperkuat peran tidur. Kopi justru membuka penjelasan lain; kesulitan tidur di kelompok pertama memperlemah.",
+      "passageId": "snbt1-pu1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Induktif",
+      "difficulty": 3,
+      "text": "Manakah informasi berikut yang PALING MEMPERLEMAH simpulan penelitian tersebut?",
+      "options": [
+        "Kelompok kedua mengikuti tes pada pukul 05.00, sedangkan kelompok pertama pada pukul 09.00.",
+        "Peneliti mengulang penelitian dengan 200 mahasiswa dan memperoleh hasil serupa.",
+        "Kedua kelompok terdiri atas jumlah laki-laki dan perempuan yang sama.",
+        "Pasangan kata yang digunakan sama untuk kedua kelompok.",
+        "Seluruh mahasiswa belum pernah melihat pasangan kata itu sebelumnya."
+      ],
+      "answer": "A",
+      "pembahasan": "Bila waktu tes berbeda jauh, rendahnya skor kelompok kedua bisa disebabkan rasa kantuk saat tes, bukan karena proses mengingat semalam. Opsi lain justru membuat perbandingan lebih adil atau memperkuat simpulan.",
+      "passageId": "snbt1-pu1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Induktif",
+      "difficulty": 2,
+      "text": "Berdasarkan informasi tersebut, pernyataan yang PALING mungkin benar adalah ...",
+      "options": [
+        "Kenaikan penggunaan sepeda semata-mata disebabkan oleh jalur sepeda.",
+        "Harga bahan bakar tidak berpengaruh terhadap pilihan moda transportasi.",
+        "Kenaikan penggunaan sepeda dipengaruhi oleh lebih dari satu faktor.",
+        "Jumlah perjalanan sepeda pada 2023 dua kali lipat dibanding 2021.",
+        "Sebagian besar warga Kota X kini bersepeda setiap hari."
+      ],
+      "answer": "C",
+      "pembahasan": "Selain jalur sepeda, harga bahan bakar dan tarif parkir juga berubah, sehingga kenaikan paling mungkin akibat beberapa faktor. 3.100 bukan dua kali 1.800, dan data tidak menyatakan sebagian besar warga bersepeda.",
+      "passageId": "snbt1-pu2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Induktif",
+      "difficulty": 2,
+      "text": "Persentase kenaikan rata-rata perjalanan sepeda per hari dari 2021 ke 2023 paling dekat dengan ...",
+      "options": [
+        "42%",
+        "18%",
+        "130%",
+        "58%",
+        "72%"
+      ],
+      "answer": "E",
+      "pembahasan": "(3.100 − 1.800) / 1.800 = 1.300 / 1.800 ≈ 0,722 → sekitar 72%.",
+      "passageId": "snbt1-pu2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Induktif",
+      "difficulty": 3,
+      "text": "Jika survei hanya dilakukan di sekitar jalur sepeda terproteksi, hal itu menunjukkan bahwa ...",
+      "options": [
+        "pengguna sepeda di luar jalur itu tidak merasa aman",
+        "jumlah responden terlalu besar",
+        "harga bahan bakar tidak naik",
+        "temuan 62% mungkin tidak mewakili seluruh pengguna sepeda di kota itu",
+        "jalur sepeda pasti menjadi penyebab utama kenaikan"
+      ],
+      "answer": "D",
+      "pembahasan": "Sampel yang hanya diambil di sekitar jalur terproteksi cenderung memuat orang yang memang memakai jalur itu, sehingga berpotensi bias dan tidak mewakili semua pengguna.",
+      "passageId": "snbt1-pu2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Induktif",
+      "difficulty": 2,
+      "text": "Manakah pernyataan yang merupakan FAKTA berdasarkan teks?",
+      "options": [
+        "Rata-rata perjalanan sepeda per hari pada 2023 adalah 3.100.",
+        "Kenaikan tarif parkir tidak adil bagi pemilik mobil.",
+        "Jalur sepeda terproteksi adalah kebijakan terbaik Kota X.",
+        "Warga akan terus beralih ke sepeda pada tahun-tahun berikutnya.",
+        "Semua pengguna sepeda merasa lebih aman."
+      ],
+      "answer": "A",
+      "pembahasan": "Angka 3.100 perjalanan per hari tercantum dalam data. Opsi lain adalah penilaian, ramalan, atau generalisasi berlebihan.",
+      "passageId": "snbt1-pu2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Induktif",
+      "difficulty": 2,
+      "text": "Berdasarkan data tersebut, simpulan yang PALING tepat adalah ...",
+      "options": [
+        "Ketiga pupuk meningkatkan hasil panen dibandingkan tanpa pupuk pada setiap musim.",
+        "Pupuk R tidak berpengaruh terhadap hasil panen.",
+        "Musim kering meningkatkan hasil panen.",
+        "Pupuk P selalu memberikan hasil tertinggi.",
+        "Pupuk Q paling cocok untuk semua jenis tanah."
+      ],
+      "answer": "A",
+      "pembahasan": "Pada setiap musim, hasil dengan pupuk P, Q, dan R selalu lebih tinggi daripada tanpa pupuk. Pada musim 2, Q (5,1) lebih tinggi daripada P (5,0), jadi P tidak selalu tertinggi.",
+      "passageId": "snbt1-pu3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Induktif",
+      "difficulty": 3,
+      "text": "Jika pada musim 4 kondisi cuaca kering seperti musim 2, hasil panen yang PALING mungkin adalah ...",
+      "options": [
+        "Pupuk P memberikan hasil 6 ton/ha.",
+        "Pupuk Q memberikan hasil sedikit lebih tinggi daripada pupuk P.",
+        "Semua pupuk memberikan hasil yang sama.",
+        "Petak tanpa pupuk memberikan hasil di atas 5 ton/ha.",
+        "Pupuk R memberikan hasil tertinggi."
+      ],
+      "answer": "B",
+      "pembahasan": "Satu-satunya musim kering (musim 2) menunjukkan Q sedikit di atas P; pola itu paling mungkin berulang pada kondisi serupa. Opsi lain tidak didukung data.",
+      "passageId": "snbt1-pu3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Induktif",
+      "difficulty": 2,
+      "text": "Rata-rata hasil panen dengan pupuk R selama tiga musim adalah ...",
+      "options": [
+        "4,70 ton/ha",
+        "4,60 ton/ha",
+        "5,17 ton/ha",
+        "4,80 ton/ha",
+        "4,63 ton/ha"
+      ],
+      "answer": "E",
+      "pembahasan": "(4,6 + 4,5 + 4,8) / 3 = 13,9 / 3 ≈ 4,63 ton/ha.",
+      "passageId": "snbt1-pu3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Deduktif",
+      "difficulty": 1,
+      "text": "Semua peserta pelatihan menerima sertifikat. Sebagian penerima sertifikat adalah guru.\n\nSimpulan yang PASTI benar adalah ...",
+      "options": [
+        "Semua guru adalah peserta pelatihan.",
+        "Sebagian peserta pelatihan adalah guru.",
+        "Tidak ada guru yang menjadi peserta pelatihan.",
+        "Tidak dapat dipastikan ada peserta pelatihan yang guru.",
+        "Semua penerima sertifikat adalah peserta pelatihan."
+      ],
+      "answer": "D",
+      "pembahasan": "Guru yang menerima sertifikat bisa saja berasal dari luar peserta pelatihan. Jadi hubungan peserta pelatihan dengan guru tidak dapat dipastikan."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Deduktif",
+      "difficulty": 2,
+      "text": "Jika hari hujan, pertandingan dipindah ke gedung olahraga. Jika pertandingan dipindah ke gedung olahraga, penonton dibatasi 300 orang. Pada hari Sabtu, penonton tidak dibatasi 300 orang.\n\nSimpulan yang tepat adalah ...",
+      "options": [
+        "Penonton lebih dari 300 orang.",
+        "Pada hari Sabtu hujan.",
+        "Pertandingan dipindah ke gedung olahraga.",
+        "Pada hari Sabtu tidak hujan.",
+        "Pertandingan dibatalkan."
+      ],
+      "answer": "D",
+      "pembahasan": "p → q → r dan ¬r, maka ¬q dan ¬p: tidak hujan. Tidak dibatasi 300 bukan berarti penontonnya pasti lebih dari 300."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Deduktif",
+      "difficulty": 2,
+      "text": "Setiap mahasiswa yang lulus mata kuliah statistik boleh mengambil mata kuliah ekonometrika. Dimas tidak boleh mengambil mata kuliah ekonometrika.\n\nSimpulan yang PASTI benar adalah ...",
+      "options": [
+        "Dimas belum lulus mata kuliah statistik atau Dimas bukan mahasiswa.",
+        "Dimas mahasiswa yang malas.",
+        "Dimas lulus mata kuliah statistik.",
+        "Dimas mengulang mata kuliah ekonometrika.",
+        "Dimas tidak pernah mengambil mata kuliah statistik."
+      ],
+      "answer": "A",
+      "pembahasan": "Kontraposisi: jika tidak boleh mengambil ekonometrika, maka bukan (mahasiswa yang lulus statistik), yaitu bukan mahasiswa atau belum lulus statistik. 'Tidak pernah mengambil' terlalu kuat."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Deduktif",
+      "difficulty": 3,
+      "text": "Tidak ada produk impor yang dijual di koperasi. Semua produk di toko A adalah produk impor.\n\nSimpulan yang PASTI benar adalah ...",
+      "options": [
+        "Sebagian produk koperasi berasal dari toko A.",
+        "Sebagian produk impor dijual di koperasi.",
+        "Toko A tidak menjual produk lokal, tetapi koperasi menjualnya.",
+        "Tidak ada produk di toko A yang dijual di koperasi.",
+        "Semua produk koperasi adalah produk lokal dari toko A."
+      ],
+      "answer": "D",
+      "pembahasan": "Semua produk toko A impor dan tidak ada produk impor dijual di koperasi, sehingga tidak ada produk toko A di koperasi. Opsi terakhir menambahkan klaim bahwa koperasi menjual produk lokal, yang tidak disebut."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Deduktif",
+      "difficulty": 3,
+      "text": "Lima mahasiswa — Ayu, Bima, Cakra, Dewi, dan Eko — mempresentasikan tugas berurutan dari urutan 1 sampai 5, satu orang per urutan, dengan ketentuan:\n(1) Bima tampil sebelum Dewi.\n(2) Cakra tidak tampil pertama.\n(3) Eko tampil tepat setelah Ayu.\n(4) Dewi tidak tampil terakhir.\n\nJika Ayu tampil pertama, Dewi tampil pada urutan ...",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": "D",
+      "pembahasan": "Ayu 1 dan Eko 2. Bima harus sebelum Dewi dan Dewi tidak terakhir, sehingga Bima 3, Dewi 4, Cakra 5. Susunan yang memenuhi syarat soal: Ayu–Eko–Bima–Dewi–Cakra.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Deduktif",
+      "difficulty": 3,
+      "text": "Lima mahasiswa — Ayu, Bima, Cakra, Dewi, dan Eko — mempresentasikan tugas berurutan dari urutan 1 sampai 5, satu orang per urutan, dengan ketentuan:\n(1) Bima tampil sebelum Dewi.\n(2) Cakra tidak tampil pertama.\n(3) Eko tampil tepat setelah Ayu.\n(4) Dewi tidak tampil terakhir.\n\nPernyataan yang PASTI benar adalah ...",
+      "options": [
+        "Cakra tampil terakhir.",
+        "Dewi tampil pada urutan 4.",
+        "Ayu tampil pertama.",
+        "Eko tampil pada urutan 2.",
+        "Bima tampil pada urutan 1 atau 3."
+      ],
+      "answer": "E",
+      "pembahasan": "Urutan 1 tidak bisa Cakra (ketentuan 2), Dewi (harus setelah Bima), atau Eko (harus tepat setelah Ayu). Jadi urutan 1 adalah Bima, atau Ayu yang diikuti Eko lalu Bima di urutan 3. Susunan yang memenuhi semua ketentuan: Ayu–Eko–Bima–Dewi–Cakra; Bima–Ayu–Eko–Dewi–Cakra; Bima–Cakra–Dewi–Ayu–Eko; Bima–Dewi–Ayu–Eko–Cakra; Bima–Dewi–Cakra–Ayu–Eko."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Deduktif",
+      "difficulty": 2,
+      "text": "Lima mahasiswa — Ayu, Bima, Cakra, Dewi, dan Eko — mempresentasikan tugas berurutan dari urutan 1 sampai 5, satu orang per urutan, dengan ketentuan:\n(1) Bima tampil sebelum Dewi.\n(2) Cakra tidak tampil pertama.\n(3) Eko tampil tepat setelah Ayu.\n(4) Dewi tidak tampil terakhir.\n\nUrutan presentasi berikut yang MUNGKIN adalah ...",
+      "options": [
+        "Bima, Dewi, Eko, Ayu, Cakra",
+        "Cakra, Bima, Dewi, Ayu, Eko",
+        "Bima, Ayu, Eko, Dewi, Cakra",
+        "Ayu, Bima, Eko, Dewi, Cakra",
+        "Ayu, Eko, Bima, Cakra, Dewi"
+      ],
+      "answer": "C",
+      "pembahasan": "Periksa tiap opsi terhadap keempat ketentuan: Eko harus tepat setelah Ayu, Cakra tidak pertama, Dewi setelah Bima dan tidak terakhir. Susunan yang memenuhi semua ketentuan: Ayu–Eko–Bima–Dewi–Cakra; Bima–Ayu–Eko–Dewi–Cakra; Bima–Cakra–Dewi–Ayu–Eko; Bima–Dewi–Ayu–Eko–Cakra; Bima–Dewi–Cakra–Ayu–Eko."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Deduktif",
+      "difficulty": 3,
+      "text": "Lima mahasiswa — Ayu, Bima, Cakra, Dewi, dan Eko — mempresentasikan tugas berurutan dari urutan 1 sampai 5, satu orang per urutan, dengan ketentuan:\n(1) Bima tampil sebelum Dewi.\n(2) Cakra tidak tampil pertama.\n(3) Eko tampil tepat setelah Ayu.\n(4) Dewi tidak tampil terakhir.\n\nJika Cakra tampil pada urutan 2, mahasiswa yang tampil terakhir adalah ...",
+      "options": [
+        "Cakra",
+        "Eko",
+        "Bima",
+        "Dewi",
+        "Ayu"
+      ],
+      "answer": "B",
+      "pembahasan": "Urutan 1 harus Bima (Ayu tidak bisa karena Eko harus tepat setelahnya di urutan 2). Dewi tidak terakhir, jadi pasangan Ayu–Eko di 4–5. Susunan yang memenuhi syarat soal: Bima–Cakra–Dewi–Ayu–Eko."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Deduktif",
+      "difficulty": 3,
+      "text": "Lima mahasiswa — Ayu, Bima, Cakra, Dewi, dan Eko — mempresentasikan tugas berurutan dari urutan 1 sampai 5, satu orang per urutan, dengan ketentuan:\n(1) Bima tampil sebelum Dewi.\n(2) Cakra tidak tampil pertama.\n(3) Eko tampil tepat setelah Ayu.\n(4) Dewi tidak tampil terakhir.\n\nBanyak susunan urutan presentasi yang memenuhi semua ketentuan adalah ...",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": "D",
+      "pembahasan": "Daftar semua susunan yang mungkin. Susunan yang memenuhi semua ketentuan: Ayu–Eko–Bima–Dewi–Cakra; Bima–Ayu–Eko–Dewi–Cakra; Bima–Cakra–Dewi–Ayu–Eko; Bima–Dewi–Ayu–Eko–Cakra; Bima–Dewi–Cakra–Ayu–Eko.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Deduktif",
+      "difficulty": 2,
+      "text": "Negasi dari pernyataan \"Semua kendaraan umum wajib lulus uji emisi dan memiliki izin trayek\" adalah ...",
+      "options": [
+        "Ada kendaraan umum yang tidak wajib lulus uji emisi dan tidak wajib memiliki izin trayek.",
+        "Ada kendaraan umum yang tidak wajib lulus uji emisi atau tidak wajib memiliki izin trayek.",
+        "Semua kendaraan umum wajib lulus uji emisi atau memiliki izin trayek.",
+        "Semua kendaraan umum tidak wajib lulus uji emisi dan tidak wajib memiliki izin trayek.",
+        "Tidak ada kendaraan umum yang wajib lulus uji emisi."
+      ],
+      "answer": "B",
+      "pembahasan": "¬(∀x: p ∧ q) ≡ ∃x: ¬p ∨ ¬q — 'semua' menjadi 'ada', dan 'dan' menjadi 'atau'."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Kuantitatif",
+      "difficulty": 2,
+      "text": "2, 6, 3, 9, 6, 18, 15, ...",
+      "options": [
+        "30",
+        "36",
+        "45",
+        "54",
+        "63"
+      ],
+      "answer": "C",
+      "pembahasan": "Pola bergantian × 3 lalu − 3: 2×3 = 6, 6−3 = 3, 3×3 = 9, 9−3 = 6, 6×3 = 18, 18−3 = 15, lalu 15×3 = 45.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Kuantitatif",
+      "difficulty": 2,
+      "text": "1, 4, 3, 9, 5, 16, 7, ..., ...",
+      "options": [
+        "25 dan 9",
+        "24 dan 8",
+        "25 dan 11",
+        "36 dan 9",
+        "21 dan 9"
+      ],
+      "answer": "A",
+      "pembahasan": "Dua deret berselang-seling: suku ganjil 1, 3, 5, 7, 9 (bilangan ganjil); suku genap 4, 9, 16, 25 (kuadrat 2, 3, 4, 5). Berikutnya 25 lalu 9."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Kuantitatif",
+      "difficulty": 2,
+      "text": "C, F, J, O, ...",
+      "options": [
+        "S",
+        "U",
+        "T",
+        "V",
+        "W"
+      ],
+      "answer": "B",
+      "pembahasan": "Selisih posisi huruf +3, +4, +5, lalu +6: O (15) + 6 = U (21)."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Kuantitatif",
+      "difficulty": 3,
+      "text": "3, 4, 8, 17, 33, ...",
+      "options": [
+        "50",
+        "57",
+        "58",
+        "66",
+        "67"
+      ],
+      "answer": "C",
+      "pembahasan": "Selisihnya 1, 4, 9, 16, lalu 25 (bilangan kuadrat): 33 + 25 = 58.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Kuantitatif",
+      "difficulty": 2,
+      "text": "Jika a ⊕ b = 2a + 3b, nilai (1 ⊕ 2) ⊕ 3 adalah ...",
+      "options": [
+        "15",
+        "19",
+        "21",
+        "24",
+        "25"
+      ],
+      "answer": "E",
+      "pembahasan": "1 ⊕ 2 = 2 + 6 = 8. Lalu 8 ⊕ 3 = 16 + 9 = 25.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Kuantitatif",
+      "difficulty": 2,
+      "text": "Rata-rata nilai 4 siswa adalah 70. Nilai seorang siswa ke-5 adalah 80.\n\nP = rata-rata nilai kelima siswa\nQ = 72\n\nHubungan P dan Q yang tepat adalah ...",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas",
+        "P = 2Q"
+      ],
+      "answer": "C",
+      "pembahasan": "Total 4 siswa = 280; ditambah 80 = 360; rata-rata 5 siswa = 72. Jadi P = Q.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Kuantitatif",
+      "difficulty": 3,
+      "text": "x dan y bilangan bulat positif dengan x + y = 10.\n\nP = xy\nQ = 25\n\nHubungan P dan Q yang tepat adalah ...",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas",
+        "P = 2Q"
+      ],
+      "answer": "D",
+      "pembahasan": "Untuk x + y tetap, xy maksimum saat x = y = 5, yaitu 25. Jadi xy ≤ 25: bisa sama (x = 5) atau lebih kecil. Informasi tidak cukup untuk memastikan.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Kuantitatif",
+      "difficulty": 2,
+      "text": "Sebuah toko memberi diskon 20% untuk semua barang, lalu tambahan diskon 10% untuk anggota.\n\nP = besar diskon total yang diterima anggota\nQ = 30%\n\nHubungan P dan Q yang tepat adalah ...",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas",
+        "P = 2Q"
+      ],
+      "answer": "B",
+      "pembahasan": "Harga akhir = 0,8 × 0,9 = 0,72 dari harga awal → diskon total 28%. Jadi P < Q.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Kuantitatif",
+      "difficulty": 1,
+      "text": "Dalam sebuah kelas, 18 siswa mengikuti klub sains, 15 siswa mengikuti klub bahasa, dan 7 siswa mengikuti keduanya. Jika setiap siswa mengikuti minimal satu klub, banyak siswa di kelas itu adalah ...",
+      "options": [
+        "22",
+        "25",
+        "26",
+        "33",
+        "40"
+      ],
+      "answer": "C",
+      "pembahasan": "Prinsip inklusi-eksklusi: 18 + 15 − 7 = 26 siswa.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Umum",
+      "subtopic": "Penalaran Kuantitatif",
+      "difficulty": 3,
+      "text": "Sebuah jam menunjukkan pukul 03.00. Sudut terkecil antara jarum jam dan jarum menit 2 jam 30 menit kemudian adalah ...",
+      "options": [
+        "45°",
+        "15°",
+        "30°",
+        "0°",
+        "7,5°"
+      ],
+      "answer": "B",
+      "pembahasan": "Pukul 05.30: jarum menit di angka 6 (180°), jarum jam di antara 5 dan 6, yaitu 5 × 30° + 15° = 165°. Selisihnya 15°."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Ide Pokok & Simpulan",
+      "difficulty": 2,
+      "text": "Gagasan utama paragraf pertama adalah ...",
+      "options": [
+        "metana lebih berbahaya daripada karbon dioksida",
+        "sampah makanan berasal dari banyak tahap dan berdampak pada emisi gas rumah kaca",
+        "hasil panen sering rusak saat diangkut",
+        "rumah tangga adalah satu-satunya sumber sampah makanan",
+        "Indonesia penghasil sampah makanan terbesar di dunia"
+      ],
+      "answer": "B",
+      "pembahasan": "Paragraf 1 membahas asal sampah makanan (kalimat 1–2) dan dampaknya terhadap emisi (kalimat 3–4). Opsi lain hanya rincian atau keliru (teks menyebut Asia Tenggara, bukan dunia).",
+      "passageId": "snbt1-ppu1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Makna Kata dalam Konteks",
+      "difficulty": 2,
+      "text": "Kata “rantai pasok” pada kalimat (2) bermakna ...",
+      "options": [
+        "jaringan transportasi antarkota",
+        "kumpulan pedagang di pasar tradisional",
+        "rangkaian tahap yang dilalui bahan pangan dari produsen hingga konsumen",
+        "persediaan makanan di gudang pemerintah",
+        "sistem pembayaran antara petani dan pembeli"
+      ],
+      "answer": "C",
+      "pembahasan": "Contoh yang menyertainya (panen diangkut, sayur tidak laku, makanan siap saji tidak terjual) menunjukkan tahap-tahap perjalanan pangan dari hulu ke hilir.",
+      "passageId": "snbt1-ppu1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Hubungan Antarkalimat",
+      "difficulty": 2,
+      "text": "Hubungan isi kalimat (3) dan kalimat (4) adalah ...",
+      "options": [
+        "urutan waktu",
+        "penambahan contoh",
+        "pertentangan",
+        "perbandingan",
+        "sebab–akibat"
+      ],
+      "answer": "E",
+      "pembahasan": "Kalimat (3) menjelaskan bahwa sampah makanan menghasilkan metana; kalimat (4) menarik akibatnya ('Karena itu') — mengurangi sampah berarti menekan emisi.",
+      "passageId": "snbt1-ppu1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Kata Rujukan & Konjungsi",
+      "difficulty": 2,
+      "text": "Frasa “Meskipun begitu” pada kalimat (7) merujuk pada ...",
+      "options": [
+        "kebiasaan memasak berlebih",
+        "hotel dan pasar swalayan yang menyumbang makanan",
+        "kendala logistik rantai dingin yang dihadapi program bank pangan",
+        "warga yang membutuhkan makanan",
+        "emisi metana dari tempat pembuangan akhir"
+      ],
+      "answer": "C",
+      "pembahasan": "'Begitu' merujuk isi kalimat sebelumnya, kalimat (6): kendala logistik, terutama rantai dingin.",
+      "passageId": "snbt1-ppu1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Ide Pokok & Simpulan",
+      "difficulty": 3,
+      "text": "Simpulan yang sesuai dengan isi teks adalah ...",
+      "options": [
+        "Program bank pangan telah berhasil menghapus sampah makanan di kota-kota besar.",
+        "Memasak berlebih tidak berkaitan dengan sampah makanan.",
+        "Hotel dan pasar swalayan adalah penyebab utama sampah makanan.",
+        "Upaya mengurangi sampah makanan memerlukan perubahan kebiasaan, bukan hanya perbaikan logistik.",
+        "Masalah rantai dingin tidak mungkin diatasi."
+      ],
+      "answer": "D",
+      "pembahasan": "Kalimat (7) menegaskan hambatan terbesar adalah kebiasaan, setelah kalimat (6) menyebut kendala logistik. Opsi lain tidak didukung teks.",
+      "passageId": "snbt1-ppu1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Makna Kata dalam Konteks",
+      "difficulty": 2,
+      "text": "Makna kata “revitalisasi” pada kalimat (4) adalah ...",
+      "options": [
+        "kegiatan memperindah",
+        "kegiatan merekam suara",
+        "upaya membuat aturan baru",
+        "proses penerjemahan",
+        "upaya menghidupkan kembali"
+      ],
+      "answer": "E",
+      "pembahasan": "Revitalisasi berarti proses, cara, perbuatan menghidupkan atau menggiatkan kembali — di sini menghidupkan kembali bahasa daerah.",
+      "passageId": "snbt1-ppu2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Ide Pokok & Simpulan",
+      "difficulty": 2,
+      "text": "Berdasarkan kalimat (2), sebuah bahasa PALING tepat dikategorikan terancam jika ...",
+      "options": [
+        "bahasa itu tidak memiliki aksara",
+        "anak-anak di komunitasnya tidak lagi mempelajarinya dari orang tua",
+        "penuturnya kurang dari 700 orang",
+        "bahasa itu tidak diajarkan di sekolah",
+        "bahasa itu hanya digunakan di desa"
+      ],
+      "answer": "B",
+      "pembahasan": "Kriteria pada kalimat (2): tidak lagi diwariskan kepada anak-anak, walaupun generasi tua masih memakainya.",
+      "passageId": "snbt1-ppu2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Hubungan Antarkalimat",
+      "difficulty": 3,
+      "text": "Fungsi kalimat (5) terhadap kalimat (4) adalah ...",
+      "options": [
+        "menyimpulkan bahwa revitalisasi gagal",
+        "menjelaskan penyebab bahasa terancam punah",
+        "mengulang isi kalimat (4) dengan kata lain",
+        "memberi catatan keterbatasan terhadap upaya yang disebut pada kalimat (4)",
+        "memberikan contoh tambahan upaya revitalisasi"
+      ],
+      "answer": "D",
+      "pembahasan": "Kalimat (5) diawali 'Namun' dan menunjukkan keterbatasan peran sekolah (salah satu upaya pada kalimat 4). Teks tidak menyimpulkan revitalisasi gagal.",
+      "passageId": "snbt1-ppu2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Jenis & Makna Frasa",
+      "difficulty": 2,
+      "text": "Frasa “perkawinan antaretnis” pada kalimat (3) termasuk frasa ...",
+      "options": [
+        "nomina",
+        "adverbia",
+        "verba",
+        "preposisional",
+        "adjektiva"
+      ],
+      "answer": "A",
+      "pembahasan": "Intinya 'perkawinan' (kata benda) dengan atribut 'antaretnis', sehingga frasa nomina.",
+      "passageId": "snbt1-ppu2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Ide Pokok & Simpulan",
+      "difficulty": 3,
+      "text": "Pernyataan yang TIDAK sesuai dengan isi teks adalah ...",
+      "options": [
+        "Sebagian bahasa daerah di Indonesia terancam punah.",
+        "Muatan lokal di sekolah dinilai cukup untuk menjamin kelestarian bahasa daerah.",
+        "Peran keluarga penting dalam pewarisan bahasa.",
+        "Dokumentasi kosakata termasuk upaya revitalisasi.",
+        "Anggapan kurang bergengsi mempercepat ancaman terhadap bahasa daerah."
+      ],
+      "answer": "B",
+      "pembahasan": "Kalimat (5) justru menyatakan sekolah tidak dapat menggantikan peran keluarga, jadi muatan lokal saja tidak cukup.",
+      "passageId": "snbt1-ppu2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Ide Pokok & Simpulan",
+      "difficulty": 2,
+      "text": "Judul yang PALING tepat untuk teks tersebut adalah ...",
+      "options": [
+        "Insentif Pajak untuk Gedung Baru",
+        "Manfaat dan Tantangan Atap Hijau",
+        "Bahaya Banjir di Perkotaan",
+        "Cara Menanam Sayur di Atap",
+        "Sejarah Arsitektur Hijau"
+      ],
+      "answer": "B",
+      "pembahasan": "Teks membahas manfaat (kalimat 2–3) dan kendala biaya/struktur (kalimat 4–5) serta solusinya (kalimat 6). Judul harus mewakili keseluruhan isi.",
+      "passageId": "snbt1-ppu3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Hubungan Antarkalimat",
+      "difficulty": 2,
+      "text": "Kalimat yang berisi pertentangan terhadap kalimat-kalimat sebelumnya adalah kalimat ...",
+      "options": [
+        "(2)",
+        "(3)",
+        "(4)",
+        "(5)",
+        "(6)"
+      ],
+      "answer": "C",
+      "pembahasan": "Frasa 'Di sisi lain' pada kalimat (4) memulai pembahasan kekurangan setelah kalimat (2)–(3) menjelaskan manfaat.",
+      "passageId": "snbt1-ppu3",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Makna Kata dalam Konteks",
+      "difficulty": 2,
+      "text": "Kata “insentif” pada kalimat (6) dapat diganti dengan ...",
+      "options": [
+        "penghargaan berupa piagam",
+        "perangsang berupa keringanan",
+        "kewajiban",
+        "hukuman",
+        "pinjaman"
+      ],
+      "answer": "B",
+      "pembahasan": "Insentif adalah tambahan penghasilan atau keringanan yang diberikan untuk mendorong (merangsang) suatu tindakan — di sini keringanan pajak.",
+      "passageId": "snbt1-ppu3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Kata Rujukan & Konjungsi",
+      "difficulty": 2,
+      "text": "Kata “Oleh sebab itu” pada kalimat (6) menunjukkan bahwa insentif pajak diberikan karena ...",
+      "options": [
+        "biaya pemasangan dan penguatan bangunan cukup mahal",
+        "drainase kota sering tersumbat",
+        "atap hijau menyerap panas",
+        "bangunan lama tidak boleh dipasangi atap hijau",
+        "pemilik gedung menolak atap hijau"
+      ],
+      "answer": "A",
+      "pembahasan": "Insentif mengurangi beban biaya yang dijelaskan pada kalimat (4) dan (5).",
+      "passageId": "snbt1-ppu3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Ide Pokok & Simpulan",
+      "difficulty": 3,
+      "text": "Pernyataan berikut yang dapat disimpulkan dari teks adalah ...",
+      "options": [
+        "Semua kota telah mewajibkan atap hijau.",
+        "Atap hijau hanya cocok untuk bangunan baru.",
+        "Atap hijau dapat membantu mengurangi genangan saat hujan deras.",
+        "Biaya atap hijau lebih murah dalam jangka pendek.",
+        "Atap hijau membuat suhu ruangan di bawahnya lebih panas."
+      ],
+      "answer": "C",
+      "pembahasan": "Kalimat (3): air hujan ditahan sehingga beban drainase berkurang. Bangunan lama dapat dipasangi setelah diperkuat, jadi 'hanya bangunan baru' keliru.",
+      "passageId": "snbt1-ppu3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Ide Pokok & Simpulan",
+      "difficulty": 2,
+      "text": "Kalimat utama teks tersebut terdapat pada kalimat ...",
+      "options": [
+        "(1)",
+        "(2)",
+        "(3)",
+        "(4)",
+        "(5)"
+      ],
+      "answer": "C",
+      "pembahasan": "Kalimat (3) memuat gagasan pokok (belajar berjarak menghasilkan ingatan lebih tahan lama); kalimat (4)–(5) menjelaskannya, sedangkan (1)–(2) pengantar.",
+      "passageId": "snbt1-ppu4",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Makna Kata dalam Konteks",
+      "difficulty": 2,
+      "text": "Makna “jejak ingatan” pada kalimat (4) adalah ...",
+      "options": [
+        "kebiasaan belajar seseorang",
+        "nilai ujian sebelumnya",
+        "catatan pelajaran di buku",
+        "rekaman informasi yang tersimpan di otak",
+        "bekas luka di kepala"
+      ],
+      "answer": "D",
+      "pembahasan": "Dalam konteks psikologi kognitif, jejak ingatan berarti informasi yang tersimpan di otak dan dapat dipanggil kembali.",
+      "passageId": "snbt1-ppu4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Kata Rujukan & Konjungsi",
+      "difficulty": 2,
+      "text": "Kata “itulah” pada kalimat (4) merujuk pada ...",
+      "options": [
+        "latihan menjawab soal",
+        "catatan pelajaran",
+        "jeda antarsesi belajar",
+        "upaya memanggil kembali informasi yang mulai terlupa",
+        "kebut semalam"
+      ],
+      "answer": "D",
+      "pembahasan": "'Upaya memanggil kembali itulah' — kata itu merujuk upaya mengingat kembali informasi yang mulai terlupa.",
+      "passageId": "snbt1-ppu4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Ide Pokok & Simpulan",
+      "difficulty": 3,
+      "text": "Berdasarkan teks, siswa yang ingin mengingat materi untuk ujian akhir semester sebaiknya ...",
+      "options": [
+        "mempelajari semua materi dalam satu sesi panjang",
+        "membaca ulang catatan sebanyak mungkin pada malam sebelum ujian",
+        "hanya belajar materi yang paling sulit",
+        "mengerjakan latihan soal materi yang sama dalam beberapa sesi pendek selama beberapa minggu",
+        "menghindari jeda agar tidak lupa"
+      ],
+      "answer": "D",
+      "pembahasan": "Teks menganjurkan sesi pendek berjarak (kalimat 3) dipadukan dengan latihan soal (kalimat 5).",
+      "passageId": "snbt1-ppu4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan dan Pemahaman Umum",
+      "subtopic": "Jenis & Makna Frasa",
+      "difficulty": 2,
+      "text": "Kata “berjarak” pada kalimat (3) memiliki makna imbuhan ber- yang sama dengan kata ...",
+      "options": [
+        "bertemu",
+        "berlari",
+        "bertingkat",
+        "berjualan",
+        "bersepeda"
+      ],
+      "answer": "C",
+      "pembahasan": "Ber- pada 'berjarak' berarti 'mempunyai' (jarak), sama dengan 'bertingkat' (mempunyai tingkat). Bersepeda = menggunakan; berlari/bertemu/berjualan = melakukan.",
+      "passageId": "snbt1-ppu4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Ejaan & Tanda Baca",
+      "difficulty": 2,
+      "text": "Penulisan kata yang TIDAK tepat terdapat pada kalimat (3), yaitu ...",
+      "options": [
+        "“Setiap” seharusnya “Tiap-tiap”",
+        "“berwenang” seharusnya “ber-wenang”",
+        "“di teruskan” seharusnya “diteruskan”",
+        "“paling lambat” seharusnya “paling-lambat”",
+        "“dinas” seharusnya “Dinas”"
+      ],
+      "answer": "C",
+      "pembahasan": "Di- sebagai awalan pembentuk verba pasif ditulis serangkai dengan kata dasarnya: diteruskan.",
+      "passageId": "snbt1-pbm1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Kata Baku",
+      "difficulty": 2,
+      "text": "Kata yang tidak baku pada kalimat (6) adalah ...",
+      "options": [
+        "warga",
+        "menunjukan",
+        "partisipasi",
+        "tinggi",
+        "cukup"
+      ],
+      "answer": "B",
+      "pembahasan": "Kata dasar 'tunjuk' + me-kan → menunjukkan (dua huruf k).",
+      "passageId": "snbt1-pbm1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Kalimat Efektif",
+      "difficulty": 3,
+      "text": "Kalimat yang PALING tepat untuk menggantikan kalimat (4) agar lebih efektif adalah ...",
+      "options": [
+        "Dalam tiga bulan pertama, banyak laporan yang masuk sekitar lebih dari 12.000.",
+        "Dalam tiga bulan pertama sebanyak lebih dari 12.000 laporan yang masuk.",
+        "Dalam tiga bulan pertama, telah tercatat lebih dari 12.000 laporan yang telah masuk.",
+        "Dalam tiga bulan pertama, tercatat ada lebih dari 12.000 laporan-laporan yang masuk.",
+        "Dalam tiga bulan pertama, lebih dari 12.000 laporan masuk."
+      ],
+      "answer": "E",
+      "pembahasan": "Kalimat efektif hemat kata: tanpa pengulangan makna (laporan-laporan setelah numeralia, 'sekitar lebih dari', 'telah … telah') dan unsur kalimatnya lengkap (opsi terakhir tidak memiliki predikat yang jelas).",
+      "passageId": "snbt1-pbm1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Konjungsi & Kohesi",
+      "difficulty": 2,
+      "text": "Kata “Akan tetapi” pada kalimat (7) dapat diganti dengan kata ... tanpa mengubah makna.",
+      "options": [
+        "Oleh karena itu,",
+        "Misalnya,",
+        "Selain itu,",
+        "Dengan demikian,",
+        "Namun,"
+      ],
+      "answer": "E",
+      "pembahasan": "Kalimat (7) mempertentangkan keluhan dengan partisipasi yang tinggi; konjungsi antarkalimat pertentangan yang setara adalah 'Namun,'.",
+      "passageId": "snbt1-pbm1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Struktur Kalimat",
+      "difficulty": 2,
+      "text": "Fungsi frasa “lebih dari 12.000 laporan” pada kalimat (4) adalah ...",
+      "options": [
+        "keterangan",
+        "pelengkap",
+        "subjek",
+        "objek",
+        "predikat"
+      ],
+      "answer": "C",
+      "pembahasan": "Kalimat (4) berstruktur K (Dalam tiga bulan pertama) – P (tercatat) – S (lebih dari 12.000 laporan yang masuk). Yang dibicarakan adalah laporan, jadi subjek.",
+      "passageId": "snbt1-pbm1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Kata Baku",
+      "difficulty": 2,
+      "text": "Kata yang tidak baku dalam teks tersebut adalah ...",
+      "options": [
+        "hektare",
+        "produktivitas",
+        "peremajaan",
+        "pascapanen",
+        "komoditi"
+      ],
+      "answer": "E",
+      "pembahasan": "Bentuk baku menurut KBBI adalah 'komoditas'. 'Hektare', 'produktivitas', 'pascapanen', dan 'peremajaan' sudah baku.",
+      "passageId": "snbt1-pbm2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Melengkapi Paragraf",
+      "difficulty": 3,
+      "text": "Kalimat yang PALING tepat untuk mengisi bagian (4) adalah ...",
+      "options": [
+        "Peremajaan pohon dan pemangkasan rutin dapat menjadi jalan keluar.",
+        "Kopi Indonesia dikenal di banyak negara.",
+        "Petani kecil juga menanam sayuran.",
+        "Harga kopi dunia sering naik turun.",
+        "Kebun kopi banyak terdapat di dataran tinggi."
+      ],
+      "answer": "A",
+      "pembahasan": "Kalimat (4) harus menjembatani masalah pada (3) — pohon tua dan jarang dipangkas — dengan hasil program peremajaan pada (5).",
+      "passageId": "snbt1-pbm2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Ejaan & Tanda Baca",
+      "difficulty": 2,
+      "text": "Penulisan yang TIDAK tepat terdapat pada kalimat (7), yaitu ...",
+      "options": [
+        "“memperluas” seharusnya “memper luas”",
+        "“pemerintah” seharusnya “Pemerintah”",
+        "“daerah daerah” seharusnya “daerah-daerah”",
+        "“Para petani” seharusnya “Para-petani”",
+        "“tersebut” seharusnya “ter sebut”"
+      ],
+      "answer": "C",
+      "pembahasan": "Bentuk ulang ditulis dengan tanda hubung: daerah-daerah.",
+      "passageId": "snbt1-pbm2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Konjungsi & Kohesi",
+      "difficulty": 2,
+      "text": "Hubungan kalimat (6) dengan kalimat (5) adalah ...",
+      "options": [
+        "pengecualian",
+        "penambahan",
+        "sebab–akibat",
+        "perbandingan",
+        "pertentangan"
+      ],
+      "answer": "B",
+      "pembahasan": "'Selain itu' menambahkan manfaat lain (harga jual naik) setelah manfaat peremajaan (hasil panen naik).",
+      "passageId": "snbt1-pbm2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Kalimat Efektif",
+      "difficulty": 3,
+      "text": "Perbaikan yang tepat untuk kalimat (2) adalah ...",
+      "options": [
+        "Hampir seluruh daripada kebun kopi dikelola oleh petani kecil.",
+        "Hampir seluruh kebun kopi dikelola oleh petani kecil yang mana luas lahannya rata-rata kurang dari satu hektare.",
+        "Hampir seluruh kebun kopi dikelolakan oleh petani kecil.",
+        "Kalimat (2) sudah tepat.",
+        "Hampir seluruh kebun kopi dikelola oleh para petani-petani kecil."
+      ],
+      "answer": "D",
+      "pembahasan": "Kalimat (2) sudah efektif. Opsi lain memuat pemborosan ('para … -petani'), 'yang mana' sebagai penghubung yang tidak tepat, 'daripada' yang salah tempat, atau bentuk 'dikelolakan' yang tidak baku.",
+      "passageId": "snbt1-pbm2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Ejaan & Tanda Baca",
+      "difficulty": 3,
+      "text": "Penggunaan tanda baca yang TIDAK tepat terdapat pada kalimat ...",
+      "options": [
+        "(1)",
+        "(2)",
+        "(3)",
+        "(5)",
+        "(6)"
+      ],
+      "answer": "E",
+      "pembahasan": "Pada kalimat (6), konjungsi 'sehingga' dalam kalimat majemuk bertingkat tidak didahului tanda koma bila anak kalimat mengikuti induk kalimat.",
+      "passageId": "snbt1-pbm3",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Kalimat Sumbang",
+      "difficulty": 3,
+      "text": "Kalimat yang TIDAK padu dengan gagasan utama teks adalah kalimat ...",
+      "options": [
+        "(1)",
+        "(2)",
+        "(3)",
+        "(4)",
+        "(5)"
+      ],
+      "answer": "D",
+      "pembahasan": "Gagasan utama: perpustakaan desa makin ramai karena koleksi dan kegiatan baca. Kalimat (4) tentang pekerjaan warga desa tidak berkaitan dengan gagasan itu.",
+      "passageId": "snbt1-pbm3",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Ejaan & Tanda Baca",
+      "difficulty": 2,
+      "text": "Penulisan huruf kapital pada frasa “Kepala Desa Sukamaju” di kalimat (5) sudah tepat karena ...",
+      "options": [
+        "nama jabatan itu diikuti nama tempat tertentu",
+        "frasa itu merupakan singkatan",
+        "frasa itu merupakan nama lembaga resmi",
+        "frasa itu terletak di awal kalimat",
+        "semua nama jabatan selalu ditulis dengan huruf kapital"
+      ],
+      "answer": "A",
+      "pembahasan": "Nama jabatan ditulis kapital bila diikuti nama orang, instansi, atau tempat tertentu (Kepala Desa Sukamaju). 'Semua nama jabatan selalu kapital' keliru — mis. 'Ia ingin menjadi kepala desa'.",
+      "passageId": "snbt1-pbm3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Struktur Kalimat",
+      "difficulty": 2,
+      "text": "Predikat kalimat (3) adalah ...",
+      "options": [
+        "Kegiatan itu",
+        "di kota terdekat",
+        "oleh relawan mahasiswa",
+        "dari universitas negeri",
+        "dipandu"
+      ],
+      "answer": "E",
+      "pembahasan": "Kalimat pasif: S (Kegiatan itu) – P (dipandu) – Pel/Ket pelaku (oleh relawan mahasiswa) – K (dari universitas …).",
+      "passageId": "snbt1-pbm3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Kata Baku",
+      "difficulty": 2,
+      "text": "Kata berimbuhan berikut yang dibentuk dengan TEPAT seperti kata “mendongeng” pada kalimat (2) adalah ...",
+      "options": [
+        "menyontoh",
+        "merubah",
+        "mensukseskan",
+        "pengrusakan",
+        "mengubah"
+      ],
+      "answer": "E",
+      "pembahasan": "Kata dasar 'ubah' + meN- → mengubah. Bentuk lain keliru: merubah (dasar 'ubah', bukan 'rubah'), menyontoh (seharusnya mencontoh), pengrusakan (perusakan), mensukseskan (menyukseskan — s luluh).",
+      "passageId": "snbt1-pbm3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Konjungsi & Kohesi",
+      "difficulty": 2,
+      "text": "Frasa “Dengan kata lain” pada kalimat (4) berfungsi untuk ...",
+      "options": [
+        "menambahkan contoh",
+        "menyatakan syarat",
+        "menyatakan urutan waktu",
+        "menyatakan pertentangan",
+        "menyatakan kembali gagasan sebelumnya dalam bentuk simpulan"
+      ],
+      "answer": "E",
+      "pembahasan": "'Dengan kata lain' merumuskan ulang isi kalimat (2)–(3) menjadi simpulan: peralihan perlu diiringi energi terbarukan.",
+      "passageId": "snbt1-pbm4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Kalimat Efektif",
+      "difficulty": 3,
+      "text": "Kata yang sebaiknya dihilangkan dari kalimat (5) agar efektif adalah ...",
+      "options": [
+        "cukup",
+        "perlu",
+        "utama",
+        "juga",
+        "pemerintah"
+      ],
+      "answer": "D",
+      "pembahasan": "'Selain itu' sudah menyatakan penambahan, sehingga 'juga' berlebihan (pleonasme).",
+      "passageId": "snbt1-pbm4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Ejaan & Tanda Baca",
+      "difficulty": 2,
+      "text": "Penulisan yang TIDAK tepat pada kalimat (5) adalah ...",
+      "options": [
+        "“pemerintah” seharusnya “Pemerintah”",
+        "“jalur jalur” seharusnya “jalur-jalur”",
+        "“pengisian daya” seharusnya “pengisiandaya”",
+        "“stasiun” seharusnya “setasiun”",
+        "“Selain itu,” seharusnya “Selain itu”"
+      ],
+      "answer": "B",
+      "pembahasan": "Kata ulang ditulis dengan tanda hubung: jalur-jalur. Koma setelah ungkapan penghubung antarkalimat 'Selain itu' sudah tepat; 'stasiun' sudah baku.",
+      "passageId": "snbt1-pbm4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Struktur Kalimat",
+      "difficulty": 3,
+      "text": "Kalimat (3) merupakan kalimat majemuk ...",
+      "options": [
+        "campuran",
+        "bertingkat dengan anak kalimat yang menyatakan tujuan",
+        "setara yang menyatakan pertentangan",
+        "bertingkat dengan anak kalimat yang menyatakan syarat",
+        "setara yang menyatakan penambahan"
+      ],
+      "answer": "D",
+      "pembahasan": "Kalimat (3) diawali 'Jika' — anak kalimat syarat — lalu induk kalimat 'pengurangan emisinya tidak sebesar yang dibayangkan'.",
+      "passageId": "snbt1-pbm4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pemahaman Bacaan dan Menulis",
+      "subtopic": "Melengkapi Paragraf",
+      "difficulty": 3,
+      "text": "Kalimat yang PALING tepat ditambahkan setelah kalimat (5) sebagai penutup paragraf adalah ...",
+      "options": [
+        "Harga kendaraan listrik masih tergolong mahal.",
+        "Banyak orang menyukai desain kendaraan listrik.",
+        "Kendaraan listrik pertama kali dibuat pada abad ke-19.",
+        "Batu bara banyak ditambang di Kalimantan.",
+        "Tanpa kedua langkah itu, manfaat kendaraan listrik bagi lingkungan tidak akan optimal."
+      ],
+      "answer": "E",
+      "pembahasan": "Penutup yang padu merangkum dua syarat yang dibahas (energi terbarukan dan stasiun pengisian) dan mengaitkannya dengan gagasan utama.",
+      "passageId": "snbt1-pbm4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Aljabar",
+      "difficulty": 1,
+      "text": "Jika 2x − 3 = 7, nilai 3x + 1 adalah ...",
+      "options": [
+        "10",
+        "13",
+        "15",
+        "16",
+        "22"
+      ],
+      "answer": "D",
+      "pembahasan": "2x = 10 → x = 5, sehingga 3x + 1 = 16.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Persamaan Kuadrat",
+      "difficulty": 2,
+      "text": "Akar-akar persamaan x² − 5x + 6 = 0 adalah p dan q. Nilai p² + q² adalah ...",
+      "options": [
+        "11",
+        "13",
+        "19",
+        "25",
+        "37"
+      ],
+      "answer": "B",
+      "pembahasan": "p + q = 5 dan pq = 6. p² + q² = (p + q)² − 2pq = 25 − 12 = 13.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Fungsi",
+      "difficulty": 2,
+      "text": "Diketahui f(x) = 2x + 3 dan g(x) = x² − 1. Nilai (f ∘ g)(2) adalah ...",
+      "options": [
+        "7",
+        "9",
+        "15",
+        "24",
+        "48"
+      ],
+      "answer": "B",
+      "pembahasan": "(f ∘ g)(2) = f(g(2)) = f(3) = 2·3 + 3 = 9.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Sistem Persamaan",
+      "difficulty": 1,
+      "text": "Jika x + y = 12 dan x − y = 4, nilai xy adalah ...",
+      "options": [
+        "20",
+        "24",
+        "32",
+        "36",
+        "48"
+      ],
+      "answer": "C",
+      "pembahasan": "Dijumlahkan: 2x = 16 → x = 8, y = 4. xy = 32.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Eksponen",
+      "difficulty": 2,
+      "text": "Jika 2ˣ⁺¹ = 32, nilai 3ˣ⁻² adalah ...",
+      "options": [
+        "1",
+        "3",
+        "9",
+        "27",
+        "81"
+      ],
+      "answer": "C",
+      "pembahasan": "2ˣ⁺¹ = 2⁵ → x = 4. 3⁴⁻² = 3² = 9.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Statistika",
+      "difficulty": 2,
+      "text": "Rata-rata lima bilangan adalah 12. Setelah ditambah satu bilangan, rata-ratanya menjadi 13. Bilangan yang ditambahkan adalah ...",
+      "options": [
+        "17",
+        "18",
+        "19",
+        "25",
+        "28"
+      ],
+      "answer": "B",
+      "pembahasan": "Jumlah awal 5 × 12 = 60, jumlah baru 6 × 13 = 78. Bilangan baru = 78 − 60 = 18.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Statistika",
+      "difficulty": 1,
+      "text": "Median data 3, 7, 2, 9, 5, 8 adalah ...",
+      "options": [
+        "6",
+        "5,67",
+        "7",
+        "5,5",
+        "5"
+      ],
+      "answer": "A",
+      "pembahasan": "Urutkan: 2, 3, 5, 7, 8, 9. Median = (5 + 7) / 2 = 6."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Peluang",
+      "difficulty": 2,
+      "text": "Dua dadu dilempar bersamaan. Peluang muncul jumlah mata dadu 8 adalah ...",
+      "options": [
+        "1/6",
+        "7/36",
+        "1/9",
+        "1/12",
+        "5/36"
+      ],
+      "answer": "E",
+      "pembahasan": "Pasangan berjumlah 8: (2,6), (3,5), (4,4), (5,3), (6,2) → 5 dari 36."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Kaidah Pencacahan",
+      "difficulty": 2,
+      "text": "Dari 7 siswa akan dipilih 3 orang untuk mewakili sekolah dalam lomba (tanpa jabatan). Banyak cara memilih adalah ...",
+      "options": [
+        "21",
+        "35",
+        "42",
+        "210",
+        "343"
+      ],
+      "answer": "B",
+      "pembahasan": "Urutan tidak diperhatikan: C(7,3) = 7·6·5 / (3·2·1) = 35. (210 adalah permutasi.)",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Geometri",
+      "difficulty": 1,
+      "text": "Sebuah segitiga siku-siku memiliki panjang sisi siku-siku 6 cm dan 8 cm. Keliling segitiga itu adalah ...",
+      "options": [
+        "24 cm",
+        "20 cm",
+        "48 cm",
+        "14 cm",
+        "28 cm"
+      ],
+      "answer": "A",
+      "pembahasan": "Sisi miring = √(36 + 64) = 10. Keliling = 6 + 8 + 10 = 24 cm."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Geometri",
+      "difficulty": 2,
+      "text": "Luas sebuah lingkaran 154 cm² (π = 22/7). Keliling lingkaran itu adalah ...",
+      "options": [
+        "44 cm",
+        "88 cm",
+        "49 cm",
+        "22 cm",
+        "14 cm"
+      ],
+      "answer": "A",
+      "pembahasan": "πr² = 154 → r² = 49 → r = 7. Keliling = 2 × 22/7 × 7 = 44 cm."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Geometri Analitik",
+      "difficulty": 2,
+      "text": "Garis yang melalui titik (1, 2) dan (3, 8) memotong sumbu-y di titik ...",
+      "options": [
+        "(0, 1)",
+        "(0, 2)",
+        "(0, −1)",
+        "(0, −3)",
+        "(1/3, 0)"
+      ],
+      "answer": "C",
+      "pembahasan": "Gradien = (8 − 2)/(3 − 1) = 3. y = 3x + c, melalui (1, 2) → c = −1. Titik potong sumbu-y (0, −1)."
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Pertidaksamaan",
+      "difficulty": 2,
+      "text": "Banyak bilangan bulat positif x yang memenuhi 3x − 5 < 2x + 4 adalah ...",
+      "options": [
+        "4",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "answer": "C",
+      "pembahasan": "3x − 2x < 4 + 5 → x < 9. Bilangan bulat positif: 1, 2, …, 8 → 8 bilangan.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Bilangan",
+      "difficulty": 1,
+      "text": "Nilai 30% dari 40% dari 500 adalah ...",
+      "options": [
+        "60",
+        "120",
+        "150",
+        "200",
+        "350"
+      ],
+      "answer": "A",
+      "pembahasan": "40% × 500 = 200; 30% × 200 = 60.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Perbandingan Kuantitatif",
+      "difficulty": 2,
+      "text": "P = 2¹⁰\nQ = 10³\n\nHubungan P dan Q yang tepat adalah ...",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas",
+        "P = 2Q"
+      ],
+      "answer": "A",
+      "pembahasan": "2¹⁰ = 1.024 dan 10³ = 1.000. Jadi P > Q.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Perbandingan Kuantitatif",
+      "difficulty": 3,
+      "text": "Diketahui x² = 16.\n\nP = x\nQ = 4\n\nHubungan P dan Q yang tepat adalah ...",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas",
+        "P = 2Q"
+      ],
+      "answer": "D",
+      "pembahasan": "x bisa 4 atau −4. Jika x = 4 maka P = Q; jika x = −4 maka P < Q. Informasi tidak cukup.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Perbandingan Kuantitatif",
+      "difficulty": 2,
+      "text": "P = 0,25 × 0,8\nQ = 1/5\n\nHubungan P dan Q yang tepat adalah ...",
+      "options": [
+        "P > Q",
+        "P < Q",
+        "P = Q",
+        "Informasi yang diberikan tidak cukup untuk memutuskan salah satu dari tiga pilihan di atas",
+        "P = 2Q"
+      ],
+      "answer": "C",
+      "pembahasan": "0,25 × 0,8 = 0,2 = 1/5. Jadi P = Q.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Kecukupan Data",
+      "difficulty": 2,
+      "text": "Berapakah nilai x?\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.\n\n(1) x² = 9\n(2) x > 0",
+      "options": [
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+        "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+        "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+        "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+      ],
+      "answer": "C",
+      "pembahasan": "(1) saja: x = 3 atau −3, belum pasti. (2) saja: x positif, nilainya tak diketahui. Bersama: x = 3. Jadi kedua pernyataan bersama-sama cukup.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Kecukupan Data",
+      "difficulty": 2,
+      "text": "Berapakah nilai a + b?\n\nPutuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut.\n\n(1) 2a + 2b = 14\n(2) a − b = 1",
+      "options": [
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.",
+        "Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.",
+        "DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.",
+        "Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.",
+        "Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan."
+      ],
+      "answer": "A",
+      "pembahasan": "(1) saja: a + b = 7, cukup. (2) saja: banyak pasangan (a, b) yang selisihnya 1, sehingga a + b tidak tunggal. Jadi pernyataan (1) saja cukup.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Pengetahuan Kuantitatif",
+      "subtopic": "Barisan & Deret",
+      "difficulty": 2,
+      "text": "Suku ke-3 dan suku ke-7 suatu barisan aritmetika berturut-turut 11 dan 27. Suku ke-10 barisan itu adalah ...",
+      "options": [
+        "35",
+        "39",
+        "40",
+        "43",
+        "47"
+      ],
+      "answer": "B",
+      "pembahasan": "U7 − U3 = 4b = 16 → b = 4; a = 11 − 2·4 = 3. U10 = 3 + 9·4 = 39.",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Ide Pokok",
+      "difficulty": 2,
+      "text": "Gagasan utama paragraf (2) adalah ...",
+      "options": [
+        "Penelitian dilakukan di tiga pulau besar di Indonesia.",
+        "Sungai di Pulau Jawa adalah sungai paling tercemar di dunia.",
+        "Mikroplastik ditemukan di seluruh sampel sungai dengan konsentrasi tertinggi di hilir dekat permukiman.",
+        "Serat sintetis berasal dari pabrik tekstil di hulu sungai.",
+        "Bagian hulu sungai bebas dari mikroplastik."
+      ],
+      "answer": "C",
+      "pembahasan": "Paragraf (2) memaparkan temuan: mikroplastik ada di semua sampel, terbanyak di hilir dekat permukiman. Hulu memiliki konsentrasi terendah, bukan bebas.",
+      "passageId": "snbt1-lbi1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Informasi Tersurat",
+      "difficulty": 1,
+      "text": "Berdasarkan teks, jenis mikroplastik yang paling banyak ditemukan diduga berasal dari ...",
+      "options": [
+        "kantong plastik belanja",
+        "limbah cucian pakaian sintetis",
+        "botol minuman",
+        "butiran produk pembersih wajah",
+        "jaring nelayan"
+      ],
+      "answer": "B",
+      "pembahasan": "Paragraf (2): jenis terbanyak adalah serat yang diduga berasal dari limbah cucian pakaian sintetis.",
+      "passageId": "snbt1-lbi1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Inferensi",
+      "difficulty": 3,
+      "text": "Pernyataan yang PALING sesuai dengan paragraf (4) adalah ...",
+      "options": [
+        "Larangan butiran plastik dalam kosmetik perlu disertai langkah lain yang menyasar sumber terbesar.",
+        "Sampah permukiman tidak berkaitan dengan mikroplastik.",
+        "Instalasi pengolahan air limbah sudah mampu menahan serat halus.",
+        "Mikroplastik terutama berasal dari kosmetik.",
+        "Larangan butiran plastik dalam kosmetik sebaiknya dicabut."
+      ],
+      "answer": "A",
+      "pembahasan": "Peneliti tidak menolak larangan itu, tetapi menilainya 'tidak cukup' karena porsi terbesar berasal dari sumber lain.",
+      "passageId": "snbt1-lbi1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Makna Kata",
+      "difficulty": 2,
+      "text": "Kata “biota” pada paragraf (3) bermakna ...",
+      "options": [
+        "sampah organik",
+        "bakteri penyakit",
+        "zat kimia di perairan",
+        "makhluk hidup di suatu wilayah",
+        "tumbuhan air"
+      ],
+      "answer": "D",
+      "pembahasan": "Biota adalah keseluruhan flora dan fauna (makhluk hidup) di suatu wilayah; 'ikan dan biota air lain' menegaskan maknanya.",
+      "passageId": "snbt1-lbi1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Sikap & Tujuan Penulis",
+      "difficulty": 2,
+      "text": "Sikap peneliti terhadap dampak mikroplastik bagi kesehatan manusia adalah ...",
+      "options": [
+        "yakin sepenuhnya bahwa mikroplastik menyebabkan penyakit",
+        "yakin bahwa mikroplastik tidak berbahaya",
+        "waspada, tetapi mengakui pengetahuan yang ada belum lengkap",
+        "acuh tak acuh",
+        "menyalahkan industri kosmetik"
+      ],
+      "answer": "C",
+      "pembahasan": "Paragraf (3): dampak 'belum sepenuhnya dipahami', tetapi ada temuan yang mengkhawatirkan (mengikat logam berat).",
+      "passageId": "snbt1-lbi1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Hubungan Antarparagraf",
+      "difficulty": 2,
+      "text": "Hubungan paragraf (3) dengan paragraf (2) adalah ...",
+      "options": [
+        "paragraf (3) memberikan contoh lokasi penelitian lain",
+        "paragraf (3) menjelaskan metode penelitian",
+        "paragraf (3) merangkum seluruh teks",
+        "paragraf (3) membantah temuan pada paragraf (2)",
+        "paragraf (3) menjelaskan mengapa temuan pada paragraf (2) patut dikhawatirkan"
+      ],
+      "answer": "E",
+      "pembahasan": "Paragraf (3) diawali 'Temuan ini mengkhawatirkan karena ...' — menjelaskan arti penting temuan paragraf (2).",
+      "passageId": "snbt1-lbi1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Ide Pokok",
+      "difficulty": 2,
+      "text": "Topik teks tersebut adalah ...",
+      "options": [
+        "perbedaan pandangan dan bukti tentang pola kerja dari rumah",
+        "keamanan data di perusahaan perbankan",
+        "kemacetan di lima kota besar",
+        "cara meningkatkan produktivitas karyawan baru",
+        "keunggulan perusahaan teknologi"
+      ],
+      "answer": "A",
+      "pembahasan": "Seluruh paragraf membahas kerja dari rumah: keinginan pekerja, sikap perusahaan, data produktivitas, dan saran pakar.",
+      "passageId": "snbt1-lbi2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Informasi Tersurat",
+      "difficulty": 1,
+      "text": "Berdasarkan teks, alasan utama pekerja ingin tetap bekerja dari rumah adalah ...",
+      "options": [
+        "menghemat waktu perjalanan",
+        "koordinasi tim",
+        "keamanan data",
+        "gaji yang lebih tinggi",
+        "pembinaan karyawan baru"
+      ],
+      "answer": "A",
+      "pembahasan": "Paragraf (1): alasan yang paling sering disebut adalah penghematan waktu perjalanan.",
+      "passageId": "snbt1-lbi2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Inferensi",
+      "difficulty": 3,
+      "text": "Berdasarkan paragraf (3), seorang karyawan baru di bagian pemasaran yang perlu banyak belajar dari seniornya PALING tepat ...",
+      "options": [
+        "hanya bekerja pada malam hari",
+        "menulis laporan di kantor dan berdiskusi dari rumah",
+        "bekerja dari rumah agar menghemat waktu",
+        "bekerja penuh dari rumah",
+        "lebih sering bekerja di kantor pada masa awal kerjanya"
+      ],
+      "answer": "E",
+      "pembahasan": "Pembelajaran langsung dari rekan senior 'cenderung lebih efektif di kantor'.",
+      "passageId": "snbt1-lbi2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Fakta & Opini",
+      "difficulty": 2,
+      "text": "Pernyataan berikut yang merupakan OPINI dalam teks adalah ...",
+      "options": [
+        "Rata-rata waktu perjalanan mencapai dua jam per hari.",
+        "Kebijakan tempat kerja sebaiknya ditentukan berdasarkan jenis tugas.",
+        "64% responden ingin bekerja dari rumah minimal dua hari per minggu.",
+        "Survei melibatkan 1.200 pekerja kantoran.",
+        "Survei dilakukan di lima kota besar."
+      ],
+      "answer": "B",
+      "pembahasan": "Saran pakar pada paragraf (4) adalah pendapat; pernyataan lain adalah data hasil survei.",
+      "passageId": "snbt1-lbi2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Makna Kata",
+      "difficulty": 2,
+      "text": "Istilah “pola kerja hibrida” pada paragraf (2) maksudnya ...",
+      "options": [
+        "bekerja dengan mesin dan manusia",
+        "bekerja paruh waktu",
+        "bekerja di dua perusahaan sekaligus",
+        "gabungan bekerja dari kantor dan dari rumah",
+        "bekerja secara bergiliran siang dan malam"
+      ],
+      "answer": "D",
+      "pembahasan": "Hibrida berarti gabungan; dalam konteks ini perpaduan bekerja di kantor dan dari rumah, berlawanan dengan 'kembali ke kantor penuh'.",
+      "passageId": "snbt1-lbi2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Hubungan Antarparagraf",
+      "difficulty": 2,
+      "text": "Paragraf (4) berfungsi sebagai ...",
+      "options": [
+        "simpulan berupa saran yang didasarkan pada paragraf-paragraf sebelumnya",
+        "pengantar masalah",
+        "bantahan terhadap paragraf (1)",
+        "rincian data survei",
+        "contoh perusahaan yang berhasil"
+      ],
+      "answer": "A",
+      "pembahasan": "'Karena itu' menandai simpulan; isinya saran pakar berdasarkan temuan bahwa produktivitas bergantung pada jenis tugas.",
+      "passageId": "snbt1-lbi2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Unsur Intrinsik",
+      "difficulty": 2,
+      "text": "Sudut pandang yang digunakan dalam kutipan cerpen tersebut adalah ...",
+      "options": [
+        "orang pertama pelaku sampingan",
+        "orang kedua",
+        "orang ketiga serba tahu",
+        "orang ketiga terbatas",
+        "orang pertama pelaku utama"
+      ],
+      "answer": "E",
+      "pembahasan": "Pencerita memakai 'aku' dan terlibat langsung dalam peristiwa (membeli baterai), sehingga orang pertama pelaku utama.",
+      "passageId": "snbt1-lbi3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Makna Tersirat",
+      "difficulty": 3,
+      "text": "Jam dinding yang berhenti dalam cerita PALING tepat dimaknai sebagai ...",
+      "options": [
+        "kemalasan tokoh aku",
+        "kemiskinan keluarga",
+        "kedukaan keluarga yang belum mampu melepas kepergian Bapak",
+        "kerusakan rumah yang tidak dirawat",
+        "kebiasaan Ibu menyulam"
+      ],
+      "answer": "C",
+      "pembahasan": "Jam berhenti 'sejak Bapak pergi' dan 'seolah ikut menolak percaya' — simbol waktu yang membeku karena duka.",
+      "passageId": "snbt1-lbi3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Makna Tersirat",
+      "difficulty": 3,
+      "text": "Taplak yang selesai disulam pada paragraf (3) menunjukkan bahwa ...",
+      "options": [
+        "Ibu marah kepada tokoh aku",
+        "tokoh aku membantu menyulam",
+        "Ibu tidak menyukai bunyi jam",
+        "Ibu mulai menerima kenyataan dan melanjutkan hidup",
+        "Ibu akan menjual taplak itu"
+      ],
+      "answer": "D",
+      "pembahasan": "Jam kembali berbunyi (Ibu memasang baterai) dan sulaman yang lama tak selesai kini rampung — tanda Ibu siap melangkah lagi.",
+      "passageId": "snbt1-lbi3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Unsur Intrinsik",
+      "difficulty": 2,
+      "text": "Watak Ibu yang tergambar dalam kutipan tersebut adalah ...",
+      "options": [
+        "cerewet dan suka memerintah",
+        "pemarah dan keras kepala",
+        "pendiam dan memendam perasaan",
+        "pelupa dan ceroboh",
+        "periang dan suka bercanda"
+      ],
+      "answer": "C",
+      "pembahasan": "Ibu tidak meminta jam diperbaiki, hanya menengok jam lalu menunduk, dan mengangguk pelan — menunjukkan sifat pendiam yang memendam duka.",
+      "passageId": "snbt1-lbi3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Unsur Intrinsik",
+      "difficulty": 2,
+      "text": "Majas yang terdapat pada kalimat 'Jarumnya tertahan di angka empat lewat sepuluh, seolah ikut menolak percaya' adalah ...",
+      "options": [
+        "metafora",
+        "personifikasi",
+        "litotes",
+        "ironi",
+        "hiperbola"
+      ],
+      "answer": "B",
+      "pembahasan": "Jarum jam (benda mati) digambarkan seolah dapat 'menolak percaya' seperti manusia.",
+      "passageId": "snbt1-lbi3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Inferensi",
+      "difficulty": 3,
+      "text": "Tindakan tokoh aku meletakkan baterai tanpa berkata apa-apa menunjukkan bahwa ia ...",
+      "options": [
+        "lupa memasang baterai",
+        "tidak peduli pada Ibu",
+        "memberi Ibu kesempatan memutuskan sendiri kapan siap",
+        "sedang bertengkar dengan Ibu",
+        "ingin Ibu membelikan jam baru"
+      ],
+      "answer": "C",
+      "pembahasan": "Ia tidak memasang sendiri dan tidak mendesak — sikap menghormati proses berduka Ibu; Ibulah yang akhirnya memasangnya.",
+      "passageId": "snbt1-lbi3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Ide Pokok",
+      "difficulty": 2,
+      "text": "Gagasan utama teks tersebut adalah ...",
+      "options": [
+        "Pinjaman daring bermanfaat, tetapi memerlukan kehati-hatian dan literasi keuangan.",
+        "Semua pinjaman daring adalah ilegal.",
+        "OJK menyebarkan data pribadi peminjam.",
+        "Pinjaman daring hanya untuk gaya hidup.",
+        "Bank tidak melayani pekerja informal."
+      ],
+      "answer": "A",
+      "pembahasan": "Teks menyebut manfaat (paragraf 1), risiko penyedia ilegal (paragraf 2), dan perlunya literasi keuangan (paragraf 3).",
+      "passageId": "snbt1-lbi4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Informasi Tersurat",
+      "difficulty": 1,
+      "text": "Menurut teks, batas cicilan yang dianjurkan adalah ...",
+      "options": [
+        "sesuai keinginan peminjam",
+        "tidak lebih dari penghasilan harian",
+        "sama dengan bunga harian",
+        "tidak lebih dari separuh penghasilan bulanan",
+        "tidak lebih dari sepertiga penghasilan bulanan"
+      ],
+      "answer": "E",
+      "pembahasan": "Paragraf (3): cicilan tidak melebihi sepertiga penghasilan bulanan.",
+      "passageId": "snbt1-lbi4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Penerapan",
+      "difficulty": 3,
+      "text": "Pak Joko berpenghasilan Rp4.500.000 per bulan. Berdasarkan anjuran dalam teks, cicilan bulanan maksimum yang wajar baginya adalah ...",
+      "options": [
+        "Rp2.250.000",
+        "Rp1.500.000",
+        "Rp450.000",
+        "Rp3.000.000",
+        "Rp900.000"
+      ],
+      "answer": "B",
+      "pembahasan": "Sepertiga dari Rp4.500.000 = Rp1.500.000.",
+      "passageId": "snbt1-lbi4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Makna Kata",
+      "difficulty": 2,
+      "text": "Kata “intimidatif” pada paragraf (2) bermakna ...",
+      "options": [
+        "bersifat menakut-nakuti",
+        "bersifat rahasia",
+        "bersifat ramah",
+        "bersifat resmi",
+        "bersifat tergesa-gesa"
+      ],
+      "answer": "A",
+      "pembahasan": "Intimidatif berarti bersifat intimidasi, yaitu menakut-nakuti atau mengancam — sesuai contoh penyebaran data pribadi.",
+      "passageId": "snbt1-lbi4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Inferensi",
+      "difficulty": 2,
+      "text": "Kalimat 'menghitung total biaya pinjaman — bukan hanya bunga harian' menyiratkan bahwa ...",
+      "options": [
+        "pinjaman daring tidak mengenakan bunga",
+        "bunga harian yang tampak kecil dapat menyesatkan bila tidak dihitung keseluruhannya",
+        "total biaya pinjaman tidak penting",
+        "bunga harian selalu lebih besar daripada denda",
+        "bunga harian dilarang oleh OJK"
+      ],
+      "answer": "B",
+      "pembahasan": "Penulis mengingatkan agar tidak terkecoh oleh angka bunga harian yang tampak kecil; biaya total (bunga, denda, biaya layanan) bisa besar.",
+      "passageId": "snbt1-lbi4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Sikap & Tujuan Penulis",
+      "difficulty": 2,
+      "text": "Tujuan penulis menulis teks tersebut adalah ...",
+      "options": [
+        "melarang masyarakat meminjam uang",
+        "mempromosikan aplikasi pinjaman tertentu",
+        "mengedukasi masyarakat agar bijak menggunakan pinjaman daring",
+        "menjelaskan sejarah OJK",
+        "mengkritik pekerja informal"
+      ],
+      "answer": "C",
+      "pembahasan": "Teks memaparkan manfaat dan risiko lalu memberi panduan praktis — bersifat edukatif.",
+      "passageId": "snbt1-lbi4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Ide Pokok",
+      "difficulty": 2,
+      "text": "Gagasan utama paragraf (3) adalah ...",
+      "options": [
+        "Mi dan roti hanya dapat dibuat dari gandum.",
+        "Sagu berpotensi menjadi pangan tahan iklim dan mulai diolah menjadi produk modern.",
+        "Sagu tidak tahan terhadap genangan.",
+        "Konsumen perkotaan menolak sagu.",
+        "Sagu bersaing dengan lahan sawah."
+      ],
+      "answer": "B",
+      "pembahasan": "Paragraf (3) menekankan ketahanan sagu terhadap perubahan iklim dan upaya pengolahan modern.",
+      "passageId": "snbt1-lbi5"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Informasi Tersurat",
+      "difficulty": 1,
+      "text": "Berdasarkan teks, keunggulan pohon sagu adalah ...",
+      "options": [
+        "tumbuh alami di lahan basah tanpa memerlukan pupuk",
+        "tumbuh di pegunungan tinggi",
+        "dapat dipanen setiap bulan",
+        "membutuhkan banyak pupuk",
+        "hanya tumbuh di lahan kering"
+      ],
+      "answer": "A",
+      "pembahasan": "Paragraf (1): tumbuh alami di rawa dan lahan basah, tidak memerlukan pupuk.",
+      "passageId": "snbt1-lbi5"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Sebab-Akibat",
+      "difficulty": 2,
+      "text": "Menurut teks, sagu dianggap kurang bergengsi oleh sebagian generasi muda karena ...",
+      "options": [
+        "sagu tidak bergizi",
+        "sagu hanya tumbuh di luar negeri",
+        "program penyeragaman pangan masa lalu mendorong konsumsi beras",
+        "sagu sulit diolah",
+        "harga sagu lebih mahal daripada beras"
+      ],
+      "answer": "C",
+      "pembahasan": "Paragraf (2): penyeragaman pangan → konsumsi beras meluas → sagu dianggap makanan 'kampung'.",
+      "passageId": "snbt1-lbi5"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Makna Kata",
+      "difficulty": 2,
+      "text": "Kata “pati” pada paragraf (1) dapat diganti dengan ...",
+      "options": [
+        "inti sari cerita",
+        "getah pohon",
+        "tepung (karbohidrat) dari batang tanaman",
+        "serat kayu",
+        "kematian"
+      ],
+      "answer": "C",
+      "pembahasan": "Dalam konteks sagu, pati adalah tepung karbohidrat yang diekstrak dari batang. Makna lain 'pati' (mis. inti/sari) tidak sesuai konteks.",
+      "passageId": "snbt1-lbi5"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Sikap & Tujuan Penulis",
+      "difficulty": 2,
+      "text": "Sikap penulis terhadap sagu adalah ...",
+      "options": [
+        "meremehkan sagu sebagai makanan kampung",
+        "netral tanpa pendapat",
+        "menganggap beras harus dihapus",
+        "menolak sagu sebagai makanan pokok",
+        "mendukung pemanfaatannya kembali sebagai pangan"
+      ],
+      "answer": "E",
+      "pembahasan": "Kata 'Padahal' dan uraian keunggulan sagu menunjukkan penulis mendukung sagu; ia tidak menyerukan penghapusan beras.",
+      "passageId": "snbt1-lbi5"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Indonesia",
+      "subtopic": "Hubungan Antarparagraf",
+      "difficulty": 3,
+      "text": "Hubungan paragraf (2) dan (3) adalah ...",
+      "options": [
+        "paragraf (3) merupakan akibat dari paragraf (2)",
+        "keduanya tidak berhubungan",
+        "paragraf (3) menyanggah anggapan yang dijelaskan pada paragraf (2)",
+        "paragraf (3) mengulang paragraf (2)",
+        "paragraf (3) memberikan contoh dari paragraf (2)"
+      ],
+      "answer": "C",
+      "pembahasan": "Paragraf (2) memaparkan anggapan bahwa sagu kurang bergengsi; paragraf (3) diawali 'Padahal' dan menunjukkan keunggulan sagu.",
+      "passageId": "snbt1-lbi5"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Main Idea",
+      "difficulty": 2,
+      "text": "What is the passage mainly about?",
+      "options": [
+        "Why coral reefs cover only one percent of the ocean",
+        "The economic value of coral tourism",
+        "How algae produce food for fish",
+        "Efforts to restore coral reefs damaged by warming seas and their limitations",
+        "The history of coral reef research"
+      ],
+      "answer": "D",
+      "pembahasan": "The passage explains bleaching (1), coral gardening (2), and the debate over its limits (3).",
+      "passageId": "snbt1-lbe1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Vocabulary",
+      "difficulty": 2,
+      "text": "The word “expel” in paragraph 1 is closest in meaning to ...",
+      "options": [
+        "absorb",
+        "protect",
+        "feed",
+        "color",
+        "push out"
+      ],
+      "answer": "E",
+      "pembahasan": "Stressed corals expel — push out — the algae living in their tissues.",
+      "passageId": "snbt1-lbe1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to paragraph 2, why are some fragments selected from colonies that survived earlier heat waves?",
+      "options": [
+        "They grow faster on frames.",
+        "They may be more resistant to future high temperatures.",
+        "They are cheaper to collect.",
+        "They are more colorful.",
+        "They contain more algae."
+      ],
+      "answer": "B",
+      "pembahasan": "Scientists hope these 'tougher corals will pass on their resilience' to heat.",
+      "passageId": "snbt1-lbe1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Inference",
+      "difficulty": 3,
+      "text": "It can be inferred that supporters of restoration believe that ...",
+      "options": [
+        "critics are wrong about the cost",
+        "greenhouse gases do not affect coral reefs",
+        "restoration alone cannot save reefs unless emissions are reduced",
+        "restoration is cheap and fast",
+        "large projects can restore entire oceans"
+      ],
+      "answer": "C",
+      "pembahasan": "Supporters 'agree' with the criticism and call emissions cuts 'the only long-term solution'; restoration only 'buys time'.",
+      "passageId": "snbt1-lbe1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Reference",
+      "difficulty": 2,
+      "text": "The word “it” in paragraph 3 (“it keeps reef ecosystems alive”) refers to ...",
+      "options": [
+        "the world",
+        "the long-term solution",
+        "restoration",
+        "greenhouse gas",
+        "time"
+      ],
+      "answer": "C",
+      "pembahasan": "'Restoration buys time: it keeps reef ecosystems alive' — 'it' refers back to restoration.",
+      "passageId": "snbt1-lbe1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Main Idea",
+      "difficulty": 2,
+      "text": "The passage mainly discusses ...",
+      "options": [
+        "how to become a ride-hailing driver",
+        "why permanent jobs are disappearing",
+        "the benefits and drawbacks of gig work and possible policy responses",
+        "the salaries of freelance designers",
+        "the history of digital platforms"
+      ],
+      "answer": "C",
+      "pembahasan": "Paragraph 1: flexibility; paragraph 2: lack of protection; paragraph 3: policy experiments.",
+      "passageId": "snbt1-lbe2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to paragraph 2, gig workers often lack ...",
+      "options": [
+        "access to platforms",
+        "paid leave",
+        "short-term tasks",
+        "flexibility",
+        "customers"
+      ],
+      "answer": "B",
+      "pembahasan": "Paragraph 2 lists health insurance, paid leave, and pension contributions as things they often lack.",
+      "passageId": "snbt1-lbe2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Vocabulary",
+      "difficulty": 2,
+      "text": "The phrase “comes at a price” in paragraph 2 means ...",
+      "options": [
+        "is very expensive to buy",
+        "is offered for free",
+        "increases income",
+        "has disadvantages",
+        "is sold online"
+      ],
+      "answer": "D",
+      "pembahasan": "Figurative: flexibility brings costs or disadvantages (no insurance, unstable income).",
+      "passageId": "snbt1-lbe2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Author's Attitude",
+      "difficulty": 3,
+      "text": "The author's attitude toward the 'middle path' in paragraph 3 can best be described as ...",
+      "options": [
+        "completely enthusiastic",
+        "strongly opposed",
+        "cautious, because its results are still uncertain",
+        "angry",
+        "indifferent"
+      ],
+      "answer": "C",
+      "pembahasan": "'Remains to be seen' signals that the author is waiting for evidence — neither rejecting nor fully endorsing it.",
+      "passageId": "snbt1-lbe2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Inference",
+      "difficulty": 3,
+      "text": "Which statement would the author most likely agree with?",
+      "options": [
+        "Policies for gig workers should balance protection and flexibility.",
+        "Gig work offers no benefits.",
+        "Pricing formulas never change.",
+        "Gig workers should all become permanent employees.",
+        "Platforms should never be regulated."
+      ],
+      "answer": "A",
+      "pembahasan": "The author presents both the value of flexibility and the need for protection, and wonders whether policies can achieve both.",
+      "passageId": "snbt1-lbe2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Detail",
+      "difficulty": 2,
+      "text": "Why were early studies on bilingual children unreliable?",
+      "options": [
+        "They measured vocabulary in both languages.",
+        "They were conducted in one language.",
+        "They only studied adults.",
+        "They compared children from very different social backgrounds.",
+        "They used too many children."
+      ],
+      "answer": "D",
+      "pembahasan": "Paragraph 1: the studies 'often compared children from very different social backgrounds'.",
+      "passageId": "snbt1-lbe3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Inference",
+      "difficulty": 3,
+      "text": "Based on paragraph 2, a bilingual child's vocabulary in one language ...",
+      "options": [
+        "is always larger than a monolingual child's",
+        "never catches up with monolingual children",
+        "is identical in both languages",
+        "is unrelated to language learning",
+        "may be smaller at first, but the combined vocabulary is comparable"
+      ],
+      "answer": "E",
+      "pembahasan": "Smaller vocabulary 'in each language' but similar 'total vocabulary across both languages'.",
+      "passageId": "snbt1-lbe3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Vocabulary",
+      "difficulty": 2,
+      "text": "The word “modest” in paragraph 3 is closest in meaning to ...",
+      "options": [
+        "ordinary-looking",
+        "small",
+        "cheap",
+        "humble",
+        "shy"
+      ],
+      "answer": "B",
+      "pembahasan": "Here 'modest' describes the size of the advantages — small or limited, not personal humility.",
+      "passageId": "snbt1-lbe3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Purpose",
+      "difficulty": 3,
+      "text": "The author mentions “the obvious one” in paragraph 3 in order to ...",
+      "options": [
+        "argue that bilingualism is harmful",
+        "introduce a new study",
+        "criticize researchers",
+        "prove that bilingual people are smarter",
+        "emphasize that the main benefit of bilingualism is practical communication"
+      ],
+      "answer": "E",
+      "pembahasan": "The author contrasts uncertain cognitive gains with the clear practical benefit — communicating across languages and cultures.",
+      "passageId": "snbt1-lbe3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Main Idea",
+      "difficulty": 2,
+      "text": "Which title best fits the passage?",
+      "options": [
+        "How to Increase a Child's Vocabulary",
+        "Social Backgrounds of Children",
+        "Why Children Should Learn Only One Language",
+        "Rethinking the Effects of Growing Up Bilingual",
+        "The History of Language Teaching"
+      ],
+      "answer": "D",
+      "pembahasan": "The passage moves from old beliefs to newer, more careful findings about bilingual children.",
+      "passageId": "snbt1-lbe3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Detail",
+      "difficulty": 1,
+      "text": "According to paragraph 1, why were nutmeg and cloves so expensive in Europe?",
+      "options": [
+        "They were used only by kings.",
+        "They grew in few places and passed through many traders.",
+        "They were grown in Europe.",
+        "They were made from gold.",
+        "They were banned by the Dutch."
+      ],
+      "answer": "B",
+      "pembahasan": "Paragraph 1: limited growing area and many traders between Maluku and Europe raised the price.",
+      "passageId": "snbt1-lbe4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Vocabulary",
+      "difficulty": 2,
+      "text": "The word “middlemen” in paragraph 2 refers to ...",
+      "options": [
+        "European kings",
+        "island farmers",
+        "traders between the producers and the final buyers",
+        "ship captains",
+        "spice consumers"
+      ],
+      "answer": "C",
+      "pembahasan": "Europeans sailed east to buy directly, bypassing the many traders between Maluku and Europe.",
+      "passageId": "snbt1-lbe4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Inference",
+      "difficulty": 3,
+      "text": "Why did the company destroy trees outside the areas it governed?",
+      "options": [
+        "To plant rice instead",
+        "To build ports",
+        "Because the trees were diseased",
+        "To limit supply so that prices stayed high",
+        "Because local communities requested it"
+      ],
+      "answer": "D",
+      "pembahasan": "Paragraph 2: 'in order to keep prices high' — controlling supply.",
+      "passageId": "snbt1-lbe4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Main Idea",
+      "difficulty": 2,
+      "text": "Paragraph 3 mainly explains ...",
+      "options": [
+        "how to grow nutmeg",
+        "how the monopoly ended and how historians view the spice trade",
+        "the founding of the Dutch East India Company",
+        "why spices are healthy",
+        "modern spice prices in Europe"
+      ],
+      "answer": "B",
+      "pembahasan": "It describes the end of the monopoly (smuggled seedlings) and the historians' interpretation.",
+      "passageId": "snbt1-lbe4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Literasi dalam Bahasa Inggris",
+      "subtopic": "Author's Attitude",
+      "difficulty": 3,
+      "text": "The phrase “the human cost that can lie behind valuable goods” suggests that the author ...",
+      "options": [
+        "thinks the spice trade was harmless",
+        "is mainly interested in perfume",
+        "admires the company's business strategy",
+        "believes spices are no longer valuable",
+        "wants readers to consider the suffering involved in trade"
+      ],
+      "answer": "E",
+      "pembahasan": "The author highlights the violence against island communities and reminds readers of its human cost.",
+      "passageId": "snbt1-lbe4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Aritmetika Sosial",
+      "difficulty": 1,
+      "text": "Tarif perjalanan sejauh 10 km di luar jam sibuk adalah ...",
+      "options": [
+        "Rp30.000",
+        "Rp25.000",
+        "Rp15.000",
+        "Rp20.000",
+        "Rp35.000"
+      ],
+      "answer": "B",
+      "pembahasan": "Rp10.000 + 6 × Rp2.500 = Rp25.000.",
+      "passageId": "snbt1-pm1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Aritmetika Sosial",
+      "difficulty": 2,
+      "text": "Tarif perjalanan sejauh 10 km pada pukul 17.30 adalah ...",
+      "options": [
+        "Rp25.000",
+        "Rp27.000",
+        "Rp36.000",
+        "Rp30.000",
+        "Rp32.500"
+      ],
+      "answer": "D",
+      "pembahasan": "Pukul 17.30 termasuk jam sibuk: 1,2 × Rp25.000 = Rp30.000.",
+      "passageId": "snbt1-pm1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Pertidaksamaan Kontekstual",
+      "difficulty": 2,
+      "text": "Dina hanya memiliki Rp20.000 dan bepergian di luar jam sibuk. Jarak terjauh yang dapat ia tempuh adalah ...",
+      "options": [
+        "6 km",
+        "4 km",
+        "12 km",
+        "10 km",
+        "8 km"
+      ],
+      "answer": "E",
+      "pembahasan": "10.000 + 2.500(d − 4) ≤ 20.000 → d − 4 ≤ 4 → d ≤ 8 km.",
+      "passageId": "snbt1-pm1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Aritmetika Sosial",
+      "difficulty": 2,
+      "text": "Rani pergi ke kantor (6 km) pukul 07.00 dan pulang melalui rute yang sama pukul 17.00. Total ongkosnya adalah ...",
+      "options": [
+        "Rp15.000",
+        "Rp31.000",
+        "Rp36.000",
+        "Rp33.000",
+        "Rp30.000"
+      ],
+      "answer": "D",
+      "pembahasan": "Pergi: 10.000 + 2 × 2.500 = Rp15.000. Pulang (jam sibuk): 1,2 × 15.000 = Rp18.000. Total Rp33.000.",
+      "passageId": "snbt1-pm1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Model Fungsi",
+      "difficulty": 3,
+      "text": "Untuk jarak d km (d ≥ 4) di luar jam sibuk, tarif T(d) dalam rupiah dapat dinyatakan dengan ...",
+      "options": [
+        "T(d) = 10.000d − 2.500",
+        "T(d) = 2.500d",
+        "T(d) = 2.500(d + 4)",
+        "T(d) = 12.500d",
+        "T(d) = 10.000 + 2.500d"
+      ],
+      "answer": "B",
+      "pembahasan": "T(d) = 10.000 + 2.500(d − 4) = 10.000 + 2.500d − 10.000 = 2.500d.",
+      "passageId": "snbt1-pm1"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Bangun Ruang",
+      "difficulty": 2,
+      "text": "Kapasitas tangki tersebut adalah ...",
+      "options": [
+        "4.620 liter",
+        "3.300 liter",
+        "2.310 liter",
+        "2.100 liter",
+        "9.240 liter"
+      ],
+      "answer": "C",
+      "pembahasan": "V = π r² t = 22/7 × 0,7² × 1,5 = 2,31 m³ = 2.310 liter.",
+      "passageId": "snbt1-pm2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Laju & Debit",
+      "difficulty": 2,
+      "text": "Waktu yang diperlukan pompa untuk mengisi tangki dari kosong hingga penuh adalah ...",
+      "options": [
+        "56 menit",
+        "76 menit",
+        "66 menit",
+        "70 menit",
+        "60 menit"
+      ],
+      "answer": "C",
+      "pembahasan": "2.310 ÷ 35 = 66 menit.",
+      "passageId": "snbt1-pm2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Laju & Debit",
+      "difficulty": 2,
+      "text": "Jika tangki penuh dan tidak diisi lagi, air dalam tangki cukup untuk kebutuhan keluarga itu selama ...",
+      "options": [
+        "16 hari",
+        "15 hari",
+        "10 hari",
+        "12 hari",
+        "14 hari"
+      ],
+      "answer": "E",
+      "pembahasan": "2.310 ÷ 165 = 14 hari.",
+      "passageId": "snbt1-pm2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Bangun Ruang",
+      "difficulty": 2,
+      "text": "Jika tangki terisi 60% dari kapasitasnya, tinggi permukaan air dari dasar tangki adalah ...",
+      "options": [
+        "75 cm",
+        "100 cm",
+        "60 cm",
+        "84 cm",
+        "90 cm"
+      ],
+      "answer": "E",
+      "pembahasan": "Pada tabung tegak, volume sebanding dengan tinggi: 60% × 150 cm = 90 cm.",
+      "passageId": "snbt1-pm2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Bangun Ruang",
+      "difficulty": 3,
+      "text": "Pak Hadi berencana mengganti tangki dengan tabung setinggi sama tetapi diameternya dua kali lipat. Kapasitas tangki baru adalah ...",
+      "options": [
+        "4.620 liter",
+        "9.240 liter",
+        "18.480 liter",
+        "2.310 liter",
+        "6.930 liter"
+      ],
+      "answer": "B",
+      "pembahasan": "Volume sebanding dengan r²: diameter 2× → volume 4× → 4 × 2.310 = 9.240 liter.",
+      "passageId": "snbt1-pm2"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Aritmetika Sosial",
+      "difficulty": 1,
+      "text": "Tia membeli 3 buku yang masing-masing berharga Rp80.000 dengan Promo I. Ia membayar ...",
+      "options": [
+        "Rp160.000",
+        "Rp240.000",
+        "Rp180.000",
+        "Rp200.000",
+        "Rp120.000"
+      ],
+      "answer": "A",
+      "pembahasan": "Satu buku gratis: 2 × 80.000 = Rp160.000.",
+      "passageId": "snbt1-pm3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Aritmetika Sosial",
+      "difficulty": 2,
+      "text": "Untuk 3 buku seharga Rp80.000 per buku, selisih pembayaran Promo II dibandingkan Promo I adalah ...",
+      "options": [
+        "Promo II lebih mahal Rp20.000",
+        "Promo II lebih mahal Rp60.000",
+        "Keduanya sama",
+        "Promo II lebih murah Rp60.000",
+        "Promo II lebih murah Rp20.000"
+      ],
+      "answer": "A",
+      "pembahasan": "Promo I: Rp160.000. Promo II: 75% × 240.000 = Rp180.000. Promo II lebih mahal Rp20.000.",
+      "passageId": "snbt1-pm3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Penalaran Kuantitatif",
+      "difficulty": 3,
+      "text": "Budi membeli 3 buku seharga Rp60.000, Rp80.000, dan Rp100.000. Pernyataan yang benar adalah ...",
+      "options": [
+        "Kedua promo menghasilkan pembayaran yang sama.",
+        "Promo I lebih murah Rp60.000.",
+        "Promo II lebih murah Rp45.000.",
+        "Promo II lebih murah Rp15.000.",
+        "Promo I lebih murah Rp15.000."
+      ],
+      "answer": "A",
+      "pembahasan": "Promo I: buku termurah (60.000) gratis → Rp180.000. Promo II: 75% × 240.000 = Rp180.000. Sama.",
+      "passageId": "snbt1-pm3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Persen Bertingkat",
+      "difficulty": 2,
+      "text": "Bagi pemegang kartu anggota yang memilih Promo II, besar diskon total dari harga rak adalah ...",
+      "options": [
+        "30%",
+        "32,5%",
+        "25%",
+        "27,5%",
+        "35%"
+      ],
+      "answer": "B",
+      "pembahasan": "Harga akhir = 0,75 × 0,90 = 0,675 dari harga rak → diskon total 32,5% (bukan 25% + 10%).",
+      "passageId": "snbt1-pm3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Persen Bertingkat",
+      "difficulty": 2,
+      "text": "Sebuah buku tercantum seharga Rp88.800 (sudah termasuk PPN 11%). Harga buku sebelum PPN adalah ...",
+      "options": [
+        "Rp98.568",
+        "Rp79.032",
+        "Rp80.000",
+        "Rp78.000",
+        "Rp77.800"
+      ],
+      "answer": "C",
+      "pembahasan": "Harga sebelum PPN = 88.800 ÷ 1,11 = Rp80.000. (88.800 − 11% × 88.800 bukan cara yang benar.)",
+      "passageId": "snbt1-pm3"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Statistika Kontekstual",
+      "difficulty": 2,
+      "text": "Rata-rata nilai ulangan kelas itu adalah ...",
+      "options": [
+        "75",
+        "76",
+        "78",
+        "80",
+        "82"
+      ],
+      "answer": "C",
+      "pembahasan": "Jumlah nilai = 240 + 560 + 800 + 540 + 200 = 2.340. Rata-rata = 2.340 ÷ 30 = 78.",
+      "passageId": "snbt1-pm4",
+      "noShuffle": true
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Statistika Kontekstual",
+      "difficulty": 1,
+      "text": "Persentase siswa yang memperoleh nilai minimal 80 adalah ...",
+      "options": [
+        "33,3%",
+        "26,7%",
+        "40%",
+        "66,7%",
+        "60%"
+      ],
+      "answer": "E",
+      "pembahasan": "Nilai 80, 90, 100: 10 + 6 + 2 = 18 siswa. 18/30 = 60%.",
+      "passageId": "snbt1-pm4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Statistika Kontekstual",
+      "difficulty": 3,
+      "text": "Dua siswa yang mendapat nilai 60 mengikuti remedial sehingga nilainya menjadi 75. Rata-rata kelas yang baru adalah ...",
+      "options": [
+        "78",
+        "79",
+        "78,5",
+        "79,5",
+        "80"
+      ],
+      "answer": "B",
+      "pembahasan": "Jumlah nilai bertambah 2 × 15 = 30 → 2.370. Rata-rata = 2.370 ÷ 30 = 79.",
+      "passageId": "snbt1-pm4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Peluang Kontekstual",
+      "difficulty": 2,
+      "text": "Seorang siswa dipilih secara acak. Peluang siswa itu memperoleh nilai di atas 80 adalah ...",
+      "options": [
+        "4/15",
+        "3/5",
+        "1/3",
+        "1/5",
+        "2/15"
+      ],
+      "answer": "A",
+      "pembahasan": "Nilai di atas 80: 90 dan 100 → 6 + 2 = 8 siswa. Peluang = 8/30 = 4/15.",
+      "passageId": "snbt1-pm4"
+    },
+    {
+      "packageId": "bank-snbt-01",
+      "subject": "Penalaran Matematika",
+      "subtopic": "Statistika Kontekstual",
+      "difficulty": 2,
+      "text": "Median nilai ulangan kelas itu adalah ...",
+      "options": [
+        "70",
+        "75",
+        "78",
+        "80",
+        "85"
+      ],
+      "answer": "D",
+      "pembahasan": "Data ke-15 dan ke-16 berada pada nilai 80 (frekuensi kumulatif: 4, 12, 22). Median = 80.",
+      "passageId": "snbt1-pm4",
+      "noShuffle": true
+    }
+  ]
+}

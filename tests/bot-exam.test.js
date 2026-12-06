@@ -304,3 +304,29 @@ test("TPA Simulasi OTO 1: 250 soal format OTO (90/40, 100/90, 60/50), gambar & b
   assert.equal(r.correct, 250); assert.equal(r.scaled.total, 800);
   assert.deepEqual(Object.values(r.scaled.parts), [80, 80, 80]);
 });
+
+test("UTBK-SNBT Simulasi 1: 160 soal / 195 menit, 7 subtes berurutan, tanpa nilai minus, bacaan utuh", () => {
+  const pkg = content.packages.find(p => p.id === "bank-snbt-01");
+  const qs = content.questions.filter(q => q.packageId === pkg.id);
+  assert.equal(qs.length, 160); assert.equal(pkg.durationMin, 195); assert.equal(pkg.program, "SBMPTN");
+  const L = new Learner(content, {}, clock);
+  L.setProgram("SBMPTN");
+  assert.ok(L.examPackages().some(x => x.pkg.id === "bank-snbt-01"));
+  const exam = L.buildExam(pkg, 1_700_000_000_000);
+  const bp = TSRules.roomExam("SBMPTN").blueprint;
+  assert.deepEqual(exam.sections.map(s => [s.subject, s.qids.length, s.minutes]), bp.map(b => [b.subject, b.n, b.minutes]));
+  assert.equal(exam.sections[0].endsAt - 1_700_000_000_000, 30 * 60000);
+  // soal satu bacaan tidak terpecah di urutan sesi
+  const order = exam.sections.flatMap(s => s.qids.map(id => L.byId.get(id).passageId || null));
+  const seen = new Set(); let last = null;
+  order.forEach(pid => { if (pid && pid !== last) { assert.ok(!seen.has(pid), "bacaan terpecah: " + pid); seen.add(pid); } last = pid; });
+  assert.equal(seen.size, pkg.passages.length);
+  // tanpa nilai minus: salah semua = 0, bukan negatif
+  assert.deepEqual(L.scoringFor(pkg), TSRules.normScoring({ correct: 1, wrong: 0, empty: 0 }));
+  exam.sections.forEach(sec => { sec.answers = sec.qids.map((id, i) => (sec.orders[i].indexOf(L.byId.get(id).answer) + 1) % 5); });
+  const wrong = L.examResult(exam);
+  assert.equal(wrong.correct, 0); assert.ok(wrong.score >= 0, "skor tidak negatif: " + wrong.score);
+  exam.sections.forEach(sec => { sec.answers = sec.qids.map((id, i) => sec.orders[i].indexOf(L.byId.get(id).answer)); });
+  assert.equal(L.examResult(exam).correct, 160);
+  assert.equal(TSRules.fmtMin(42.5), "42,5"); assert.equal(TSRules.fmtMin(40), "40");
+});

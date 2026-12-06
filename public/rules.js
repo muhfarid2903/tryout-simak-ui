@@ -177,6 +177,8 @@
   }
 
   /* ---------- Tempo ---------- */
+  // Menit untuk tampilan: 42.5 → "42,5" (SNBT punya subtes 42,5 menit), 40 → "40".
+  function fmtMin(m) { const v = Math.round((Number(m) || 0) * 10) / 10; return String(v).replace(".", ","); }
   // Target detik per soal dari blueprint ruangan: { subject, n, minutes }.
   function paceTargetSec(blueprint, subject) {
     const b = (blueprint || []).find(x => x.subject === subject);
@@ -216,6 +218,21 @@
         { subject: "Listening Comprehension", n: 50, minutes: 35 },
         { subject: "Structure & Written Expression", n: 40, minutes: 25 },
         { subject: "Reading Comprehension", n: 50, minutes: 55 },
+      ],
+    },
+    // UTBK-SNBT (ruangan "SBMPTN"): penilaian IRT tanpa nilai minus — di sini dihitung benar = 1, salah/kosong = 0.
+    // Komposisi SNBT 2024: 160 soal, 195 menit. Tanpa skala: konversi IRT resmi tidak bisa ditiru dari jumlah benar.
+    "SBMPTN": {
+      options: 5,
+      scoring: { correct: 1, wrong: 0, empty: 0 },
+      blueprint: [
+        { subject: "Penalaran Umum", n: 30, minutes: 30 },
+        { subject: "Pengetahuan dan Pemahaman Umum", n: 20, minutes: 15 },
+        { subject: "Pemahaman Bacaan dan Menulis", n: 20, minutes: 25 },
+        { subject: "Pengetahuan Kuantitatif", n: 20, minutes: 20 },
+        { subject: "Literasi dalam Bahasa Indonesia", n: 30, minutes: 42.5 },
+        { subject: "Literasi dalam Bahasa Inggris", n: 20, minutes: 20 },
+        { subject: "Penalaran Matematika", n: 20, minutes: 42.5 },
       ],
     },
   };
@@ -338,7 +355,7 @@
     OPT_KEYS, DEFAULT_SCORING, normScoring, scoreOf, maxScoreOf, hasPenalty, pctFromAccuracy, wilson,
     scaleRange, pctToScale, scaleToPct, toScale, isSectioned,
     hasFixedOrderOptions, shouldShuffle, stripAnswerLetter,
-    numericValue, validateQuestion, paceTargetSec, scoreEstimate,
+    numericValue, validateQuestion, paceTargetSec, fmtMin, scoreEstimate,
   };
   globalThis.TSRules = TSRules;
 })();

@@ -4,7 +4,7 @@
 // jawaban di Telegram langsung tercermin di web — dan sebaliknya.
 import crypto from "crypto";
 import { TelegramApi, startPolling } from "./telegram.js";
-import { Learner, makeClock, normalizeContent, OPT_KEYS } from "./core.js";
+import { Learner, makeClock, normalizeContent, OPT_KEYS, TSRules } from "./core.js";
 import { esc, plain, splitPlain, visibleLength } from "./text.js";
 import * as V from "./views.js";
 import * as X from "./exam-views.js";
@@ -448,7 +448,7 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
       next.endsAt = now + next.minutes * 60000; // sesi berikutnya mulai saat habis waktu terdeteksi (seperti web)
       exam.view = null;
       if (exam.msgId) { await editMarkup(ctx.chatId, exam.msgId, NO_KB); exam.msgId = null; }
-      await send(ctx.chatId, `⏰ <b>Waktu sesi ${esc(sec.subject)} habis.</b> Lanjut ke sesi ${exam.si + 1}/${exam.sections.length}: <b>${esc(next.subject)}</b> — ${next.qids.length} soal, ${next.minutes} menit.`);
+      await send(ctx.chatId, `⏰ <b>Waktu sesi ${esc(sec.subject)} habis.</b> Lanjut ke sesi ${exam.si + 1}/${exam.sections.length}: <b>${esc(next.subject)}</b> — ${next.qids.length} soal, ${TSRules.fmtMin(next.minutes)} menit.`);
       changed = true;
     }
     if (changed) await showExamCard(ctx, exam, { fresh: true });
@@ -460,7 +460,7 @@ export async function startTelegramBot({ pool, token, tz = "Asia/Jakarta", webUr
     const next = exam.sections[exam.si];
     next.endsAt = Date.now() + next.minutes * 60000;
     if (exam.msgId) await editMarkup(ctx.chatId, exam.msgId, NO_KB);
-    await send(ctx.chatId, `▶️ <b>Sesi ${exam.si + 1}/${exam.sections.length}: ${esc(next.subject)}</b> — ${next.qids.length} soal, ${next.minutes} menit. Waktu mulai berjalan.`);
+    await send(ctx.chatId, `▶️ <b>Sesi ${exam.si + 1}/${exam.sections.length}: ${esc(next.subject)}</b> — ${next.qids.length} soal, ${TSRules.fmtMin(next.minutes)} menit. Waktu mulai berjalan.`);
     exam.msgId = null;
     await showExamCard(ctx, exam, { fresh: true });
   }
