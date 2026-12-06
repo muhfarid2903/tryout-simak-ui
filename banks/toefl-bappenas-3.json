@@ -2,17 +2,18 @@
   "packages": [
     {
       "id": "bank-toefl-bappenas-05",
-      "name": "TOEFL Bappenas — Simulasi ITP 1 (Structure & Reading, 90 soal)",
+      "name": "TOEFL Bappenas — Simulasi ITP 1 (lengkap, 140 soal)",
       "program": "TOEFL Bappenas",
       "mode": "sections",
-      "durationMin": 80,
+      "durationMin": 115,
       "sectionMinutes": {
+        "Listening Comprehension": 35,
         "Structure & Written Expression": 25,
         "Reading Comprehension": 55
       },
       "shuffleQuestions": false,
       "shuffleOptions": true,
-      "bankRev": 1,
+      "bankRev": 2,
       "passages": [
         {
           "id": "monsoon",
@@ -43,7 +44,67 @@
           "title": "The Power of Defaults",
           "lang": "en",
           "text": "Traditional economic theory assumes that people make choices by carefully\nweighing costs and benefits. In practice, however, many decisions are shaped\nby factors that this model ignores. One of the most powerful is the default,\nthe option that takes effect automatically if a person does nothing.\n     A well-known example comes from retirement savings. In many companies,\nemployees who wished to save part of their salary in a retirement plan once\nhad to fill out a form to join. Studies found that fewer than half of new\nworkers did so, even though the plan offered clear advantages. When some firms\nchanged the rule so that new employees were enrolled automatically unless they\nchose to leave the plan, participation rose dramatically, in some cases to\nabout ninety percent. The choices available had not changed at all; only the\ndefault had.\n     Researchers offer several explanations for this behavior. Making an\nactive decision requires time and effort, and people tend to postpone tasks\nthat seem complicated. Many also interpret the default as a recommendation,\nassuming that whoever designed the system chose the most sensible option. In\naddition, people often value what they already have more highly than an\nequivalent thing they do not have, so switching away from the default can feel\nlike a loss.\n     The power of defaults raises difficult questions. Governments and\nbusinesses can use them to encourage choices that benefit individuals, such as\nsaving money or donating organs. Yet the same technique can be used to steer\npeople toward options that mainly benefit the designer, such as subscriptions\nthat renew automatically. For this reason, some scholars argue that defaults\nshould be transparent and easy to change, so that people remain free to choose\nfor themselves."
+        },
+        {
+          "id": "l-b1",
+          "title": "Conversation 1",
+          "lang": "en",
+          "text": "(narrator) Questions 31 through 34. Listen to a conversation between two students.\n(woman) Hi, Arif. I saw the notice that the library is hiring student assistants. Are you going to apply?\n(man) I'm thinking about it. The schedule is flexible, and I could use the extra money for my books. But I'm worried it might take too much time away from studying.\n(woman) Actually, I worked there last year. Most of the shifts are only three hours, and you can choose evenings or weekends.\n(man) That sounds manageable. What kind of work did you do?\n(woman) Mostly returning books to the shelves and helping people find articles in the online databases. During quiet periods, you're even allowed to do your own reading at the desk.\n(man) Really? That would be perfect. Do you know when the deadline is?\n(woman) Applications are due this Friday. You'll need a short letter and a recommendation from one of your lecturers.\n(man) Then I'd better ask Doctor Santoso today. She knows my work well.\n(narrator) Now answer the questions.\n(narrator) What are the speakers mainly discussing?\n(narrator) Why is the man hesitant to apply?\n(narrator) According to the woman, what can assistants do during quiet periods?\n(narrator) What will the man probably do next?",
+          "audio": {
+            "src": "/audio/toefl/itp1/b1.mp3",
+            "durationSec": 85,
+            "transcript": "(narrator) Questions 31 through 34. Listen to a conversation between two students.\n(woman) Hi, Arif. I saw the notice that the library is hiring student assistants. Are you going to apply?\n(man) I'm thinking about it. The schedule is flexible, and I could use the extra money for my books. [[But I'm worried it might take too much time away from studying.]]\n(woman) Actually, I worked there last year. Most of the shifts are only three hours, and you can choose evenings or weekends.\n(man) That sounds manageable. What kind of work did you do?\n(woman) Mostly returning books to the shelves and helping people find articles in the online databases. [[During quiet periods, you're even allowed to do your own reading at the desk.]]\n(man) Really? That would be perfect. Do you know when the deadline is?\n(woman) Applications are due this Friday. You'll need a short letter and a recommendation from one of your lecturers.\n(man) [[Then I'd better ask Doctor Santoso today.]] She knows my work well.\n(narrator) Now answer the questions.\n(narrator) What are the speakers mainly discussing?\n(narrator) Why is the man hesitant to apply?\n(narrator) According to the woman, what can assistants do during quiet periods?\n(narrator) What will the man probably do next?"
+          }
+        },
+        {
+          "id": "l-b2",
+          "title": "Conversation 2",
+          "lang": "en",
+          "text": "(narrator) Questions 35 through 38. Listen to a conversation between two neighbors.\n(man) Sari, what are all these bags by your door?\n(woman) Oh, those are for the waste bank in our neighborhood. Every Sunday, residents bring plastic bottles, paper, and cans, and the waste bank weighs them and records the value in a savings book.\n(man) So you actually earn money from your trash?\n(woman) A little. Last month I earned about forty thousand rupiah, which isn't much, but it adds up over a year. Some families use their savings to pay school fees.\n(man) What happens to the materials after they're collected?\n(woman) They're sold to recycling companies. The plastic is shredded and made into new products, like bags and even park benches.\n(man) That's a clever system. Does anyone check that the items are clean?\n(woman) Yes. Everything has to be washed and sorted before it's accepted, otherwise the companies won't buy it.\n(man) I should tell my neighbors about this. We don't have anything like it on our street.\n(narrator) Now answer the questions.\n(narrator) What is the conversation mainly about?\n(narrator) How much did the woman earn last month?\n(narrator) What must residents do before their items are accepted?\n(narrator) What does the man imply about his own street?",
+          "audio": {
+            "src": "/audio/toefl/itp1/b2.mp3",
+            "durationSec": 89,
+            "transcript": "(narrator) Questions 35 through 38. Listen to a conversation between two neighbors.\n(man) Sari, what are all these bags by your door?\n(woman) Oh, those are for the waste bank in our neighborhood. Every Sunday, residents bring plastic bottles, paper, and cans, and the waste bank weighs them and records the value in a savings book.\n(man) So you actually earn money from your trash?\n(woman) A little. [[Last month I earned about forty thousand rupiah]], which isn't much, but it adds up over a year. Some families use their savings to pay school fees.\n(man) What happens to the materials after they're collected?\n(woman) They're sold to recycling companies. The plastic is shredded and made into new products, like bags and even park benches.\n(man) That's a clever system. Does anyone check that the items are clean?\n(woman) Yes. [[Everything has to be washed and sorted before it's accepted]], otherwise the companies won't buy it.\n(man) [[I should tell my neighbors about this. We don't have anything like it on our street.]]\n(narrator) Now answer the questions.\n(narrator) What is the conversation mainly about?\n(narrator) How much did the woman earn last month?\n(narrator) What must residents do before their items are accepted?\n(narrator) What does the man imply about his own street?"
+          }
+        },
+        {
+          "id": "l-c1",
+          "title": "Talk 1",
+          "lang": "en",
+          "text": "(narrator) Questions 39 through 42. Listen to part of a lecture in a biology class.\n(speaker) Good morning. Today we're going to look at one of the great puzzles of animal behavior: how sea turtles find their way across thousands of kilometers of open ocean.\nFemale sea turtles usually return to lay their eggs on the same beach where they themselves hatched, sometimes twenty or thirty years earlier. For a long time, scientists could not explain how they managed this. There are no landmarks in the middle of the ocean, and turtles cannot see the coast from far away.\nThe answer, it turns out, is largely magnetic. The earth's magnetic field varies slightly from place to place, both in strength and in the angle at which it meets the surface. Experiments have shown that young turtles can sense these differences. When hatchlings were placed in a tank where researchers recreated the magnetic conditions of different parts of the ocean, the turtles changed direction, as if they were trying to stay on their normal migration route.\nResearchers now believe that a turtle remembers the magnetic signature of its home beach, rather like an address. This ability has a practical consequence: artificial lights and steel structures near beaches may confuse nesting turtles. In our next class, we'll discuss what coastal communities are doing to protect nesting sites.\n(narrator) Now answer the questions.\n(narrator) What is the main topic of the talk?\n(narrator) According to the speaker, where do female sea turtles usually lay their eggs?\n(narrator) What did the experiment with hatchlings show?\n(narrator) What will the class probably discuss next time?",
+          "audio": {
+            "src": "/audio/toefl/itp1/c1.mp3",
+            "durationSec": 107,
+            "transcript": "(narrator) Questions 39 through 42. Listen to part of a lecture in a biology class.\n(speaker) Good morning. Today we're going to look at one of the great puzzles of animal behavior: how sea turtles find their way across thousands of kilometers of open ocean.\nFemale sea turtles usually return to lay their eggs on the same beach where they themselves hatched, sometimes twenty or thirty years earlier. For a long time, scientists could not explain how they managed this. There are no landmarks in the middle of the ocean, and turtles cannot see the coast from far away.\n[[The answer, it turns out, is largely magnetic.]] The earth's magnetic field varies slightly from place to place, both in strength and in the angle at which it meets the surface. Experiments have shown that young turtles can sense these differences. [[When hatchlings were placed in a tank where researchers recreated the magnetic conditions of different parts of the ocean, the turtles changed direction]], as if they were trying to stay on their normal migration route.\nResearchers now believe that a turtle remembers the magnetic signature of its home beach, rather like an address. This ability has a practical consequence: artificial lights and steel structures near beaches may confuse nesting turtles. [[In our next class, we'll discuss what coastal communities are doing to protect nesting sites.]]\n(narrator) Now answer the questions.\n(narrator) What is the main topic of the talk?\n(narrator) According to the speaker, where do female sea turtles usually lay their eggs?\n(narrator) What did the experiment with hatchlings show?\n(narrator) What will the class probably discuss next time?"
+          }
+        },
+        {
+          "id": "l-c2",
+          "title": "Talk 2",
+          "lang": "en",
+          "text": "(narrator) Questions 43 through 46. Listen to a talk in a history class.\n(speaker) In today's lecture, I want to explain why Indonesia, a country with more than seven hundred local languages, chose Indonesian as its national language.\nOn the twenty-eighth of October, nineteen twenty-eight, young delegates from across the archipelago met in Batavia, the city we now call Jakarta, at the Second Youth Congress. At the end of the meeting, they made a pledge, now known as the Youth Pledge, to uphold one motherland, one nation, and one unifying language: Indonesian.\nWhat surprises many people is that the delegates did not choose Javanese, even though Javanese had the largest number of native speakers. Instead, they chose a form of Malay. There were good reasons for this. Malay had been used for centuries as a language of trade in ports throughout the region, so people from many different backgrounds already understood it. Javanese, on the other hand, has a complex system of speech levels that depend on the social status of the speakers, which might have made it seem less suitable for a modern, democratic nation.\nChoosing Malay also meant that no single ethnic group would appear to dominate the others. After independence, the nineteen forty-five Constitution confirmed Indonesian as the official language of the state.\n(narrator) Now answer the questions.\n(narrator) What is the main purpose of the talk?\n(narrator) When was the Youth Pledge made?\n(narrator) According to the speaker, why was Malay a practical choice?\n(narrator) What does the speaker imply about choosing Javanese?",
+          "audio": {
+            "src": "/audio/toefl/itp1/c2.mp3",
+            "durationSec": 122,
+            "transcript": "(narrator) Questions 43 through 46. Listen to a talk in a history class.\n(speaker) In today's lecture, I want to explain why Indonesia, a country with more than seven hundred local languages, chose Indonesian as its national language.\n[[On the twenty-eighth of October, nineteen twenty-eight]], young delegates from across the archipelago met in Batavia, the city we now call Jakarta, at the Second Youth Congress. At the end of the meeting, they made a pledge, now known as the Youth Pledge, to uphold one motherland, one nation, and one unifying language: Indonesian.\nWhat surprises many people is that the delegates did not choose Javanese, even though Javanese had the largest number of native speakers. Instead, they chose a form of Malay. There were good reasons for this. [[Malay had been used for centuries as a language of trade in ports throughout the region, so people from many different backgrounds already understood it.]] Javanese, on the other hand, has a complex system of speech levels that depend on the social status of the speakers, which might have made it seem less suitable for a modern, democratic nation.\n[[Choosing Malay also meant that no single ethnic group would appear to dominate the others.]] After independence, the nineteen forty-five Constitution confirmed Indonesian as the official language of the state.\n(narrator) Now answer the questions.\n(narrator) What is the main purpose of the talk?\n(narrator) When was the Youth Pledge made?\n(narrator) According to the speaker, why was Malay a practical choice?\n(narrator) What does the speaker imply about choosing Javanese?"
+          }
+        },
+        {
+          "id": "l-c3",
+          "title": "Talk 3",
+          "lang": "en",
+          "text": "(narrator) Questions 47 through 50. Listen to a talk given to new students.\n(speaker) Welcome to the university's Writing Center. I'm going to take a few minutes to explain how our services work, since many new students aren't sure what we do.\nFirst of all, the Writing Center is not an editing service. Our tutors won't correct your paper for you. Instead, they'll help you learn to find and fix problems yourself. Each session lasts forty-five minutes, and you can book up to two sessions per week through the student portal. It's a good idea to bring the assignment instructions along with your draft, because tutors need to know what your lecturer expects.\nWe can help at any stage of the writing process, from choosing a topic to organizing your ideas to polishing your final draft. Many students wait until the night before a deadline, but the most useful sessions usually take place a week or more before the paper is due, when there's still time to make major changes.\nFinally, all of our services are free for registered students. If you'd like to see the center, our tutors will be giving short tours right after this session.\n(narrator) Now answer the questions.\n(narrator) What is the main purpose of the talk?\n(narrator) According to the speaker, what will tutors NOT do?\n(narrator) How many sessions can a student book per week?\n(narrator) According to the speaker, when are sessions most useful?",
+          "audio": {
+            "src": "/audio/toefl/itp1/c3.mp3",
+            "durationSec": 93,
+            "transcript": "(narrator) Questions 47 through 50. Listen to a talk given to new students.\n(speaker) Welcome to the university's Writing Center. I'm going to take a few minutes to explain how our services work, since many new students aren't sure what we do.\nFirst of all, the Writing Center is not an editing service. [[Our tutors won't correct your paper for you. Instead, they'll help you learn to find and fix problems yourself.]] [[Each session lasts forty-five minutes, and you can book up to two sessions per week]] through the student portal. It's a good idea to bring the assignment instructions along with your draft, because tutors need to know what your lecturer expects.\nWe can help at any stage of the writing process, from choosing a topic to organizing your ideas to polishing your final draft. Many students wait until the night before a deadline, but [[the most useful sessions usually take place a week or more before the paper is due]], when there's still time to make major changes.\nFinally, all of our services are free for registered students. If you'd like to see the center, our tutors will be giving short tours right after this session.\n(narrator) Now answer the questions.\n(narrator) What is the main purpose of the talk?\n(narrator) According to the speaker, what will tutors NOT do?\n(narrator) How many sessions can a student book per week?\n(narrator) According to the speaker, when are sessions most useful?"
+          }
         }
+      ],
+      "sectionOrder": [
+        "Listening Comprehension",
+        "Structure & Written Expression",
+        "Reading Comprehension"
       ]
     }
   ],
@@ -1474,6 +1535,926 @@
       "answer": "B",
       "pembahasan": "Awalan 'equi-' berarti sama: 'an equivalent thing' = benda yang setara/bernilai sama.",
       "passageId": "defaults"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Saran (Suggestion)",
+      "difficulty": 1,
+      "text": "What does the woman suggest the man do?",
+      "options": [
+        "Ask for help with his studies",
+        "Study for two more exams",
+        "Rest for a while",
+        "Take the exams next week"
+      ],
+      "answer": "C",
+      "pembahasan": "'Why don't you take a short break' = saran untuk beristirahat sebentar.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a01.mp3",
+        "durationSec": 15,
+        "transcript": "(man) I've been feeling tired all week, and I still have two exams to study for.\n(woman) Why don't you [[take a short break this afternoon]]? You'll study better after some rest.\n(narrator) What does the woman suggest the man do?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Makna Tersirat",
+      "difficulty": 1,
+      "text": "What does the man mean?",
+      "options": [
+        "He will go to Surabaya with his manager.",
+        "He cannot attend the conference.",
+        "The conference has been postponed.",
+        "He has not been invited."
+      ],
+      "answer": "B",
+      "pembahasan": "'I'd love to, but …' adalah penolakan halus: ia tidak bisa datang karena dibutuhkan di kantor.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a02.mp3",
+        "durationSec": 11,
+        "transcript": "(woman) Are you going to the conference in Surabaya next week?\n(man) [[I'd love to, but my manager needs me here]] until the end of the month.\n(narrator) What does the man mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Idiom",
+      "difficulty": 2,
+      "text": "What does the woman mean?",
+      "options": [
+        "Her presentation went smoothly.",
+        "She was late for her presentation.",
+        "She had technical problems.",
+        "Her presentation was canceled."
+      ],
+      "answer": "A",
+      "pembahasan": "Idiom 'go off without a hitch' = berjalan lancar tanpa hambatan.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a03.mp3",
+        "durationSec": 8,
+        "transcript": "(man) How did your presentation go this morning?\n(woman) [[It went off without a hitch.]]\n(narrator) What does the woman mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Lokasi",
+      "difficulty": 1,
+      "text": "Where does this conversation probably take place?",
+      "options": [
+        "At a restaurant",
+        "At a bank",
+        "At a library",
+        "At a post office"
+      ],
+      "answer": "B",
+      "pembahasan": "Kata kunci: deposit, check, savings account, teller → di bank.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a04.mp3",
+        "durationSec": 15,
+        "transcript": "(woman) I'd like to deposit this check and open a savings account.\n(man) Certainly. [[Please fill out this form and take a number. A teller will call you shortly.]]\n(narrator) Where does this conversation probably take place?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Persetujuan (So/Neither)",
+      "difficulty": 2,
+      "text": "What does the woman mean?",
+      "options": [
+        "She has not read the new rules.",
+        "She also thinks the rules are unfair.",
+        "She does not have a car.",
+        "She thinks the rules are fair."
+      ],
+      "answer": "B",
+      "pembahasan": "'Neither do I' menyetujui pernyataan negatif: ia juga menganggap aturannya tidak adil.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a05.mp3",
+        "durationSec": 8,
+        "transcript": "(man) I don't think the new parking rules are fair.\n(woman) [[Neither do I.]]\n(narrator) What does the woman mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Pengandaian (Conditional)",
+      "difficulty": 2,
+      "text": "What does the man mean?",
+      "options": [
+        "He bought the textbook last week.",
+        "He will borrow the woman's textbook.",
+        "He did not buy the textbook.",
+        "The textbook is not required."
+      ],
+      "answer": "C",
+      "pembahasan": "Conditional tipe 3 (If I had known …, I would have …) menyatakan hal yang tidak terjadi: ia tidak tahu buku itu wajib, jadi tidak membelinya.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a06.mp3",
+        "durationSec": 10,
+        "transcript": "(woman) Did you buy the textbook for the economics course?\n(man) [[If I had known it was required, I would have bought it.]]\n(narrator) What does the man mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Asumsi",
+      "difficulty": 2,
+      "text": "What had the man assumed?",
+      "options": [
+        "The professor had no office hours.",
+        "The professor's office hours were on Thursday.",
+        "The semester had already ended.",
+        "The woman was in the professor's class."
+      ],
+      "answer": "B",
+      "pembahasan": "Kalimat tanya 'on Thursday, right?' menunjukkan anggapan pria; wanita mengoreksinya (sekarang Selasa).",
+      "audio": {
+        "src": "/audio/toefl/itp1/a07.mp3",
+        "durationSec": 11,
+        "transcript": "(man) Professor Hasan's office hours are on Thursday, right?\n(woman) [[Actually, they were moved to Tuesday this semester.]]\n(narrator) What had the man assumed?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Hitungan",
+      "difficulty": 2,
+      "text": "How much does a student ticket cost?",
+      "options": [
+        "Twenty thousand rupiah",
+        "Fifty thousand rupiah",
+        "Thirty thousand rupiah",
+        "Forty thousand rupiah"
+      ],
+      "answer": "D",
+      "pembahasan": "Diskon 20% dari 50.000 = 10.000, jadi harga tiket pelajar 40.000 rupiah.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a08.mp3",
+        "durationSec": 13,
+        "transcript": "(woman) How much are the tickets to the concert?\n(man) [[They're fifty thousand rupiah each, but students get a twenty percent discount.]]\n(narrator) How much does a student ticket cost?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Tindakan Berikutnya",
+      "difficulty": 1,
+      "text": "What will the woman probably do next?",
+      "options": [
+        "Bring more paper",
+        "Repair the printer",
+        "Use a different lab",
+        "Print her paper at home"
+      ],
+      "answer": "A",
+      "pembahasan": "Ia akan mengambil kertas dari gudang perlengkapan.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a09.mp3",
+        "durationSec": 9,
+        "transcript": "(man) The printer in the lab is out of paper again.\n(woman) [[I'll get some from the supply room.]]\n(narrator) What will the woman probably do next?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Kausatif",
+      "difficulty": 2,
+      "text": "What does the man mean?",
+      "options": [
+        "He painted the car with a friend.",
+        "He bought a new car.",
+        "Someone else painted his car.",
+        "He works at a garage."
+      ],
+      "answer": "C",
+      "pembahasan": "Kausatif 'have something done' = menyuruh orang lain mengerjakannya.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a10.mp3",
+        "durationSec": 11,
+        "transcript": "(woman) Your car looks great. Did you paint it yourself?\n(man) [[No, I had it done at a garage near my house.]]\n(narrator) What does the man mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Negatif (Hardly)",
+      "difficulty": 2,
+      "text": "What does the woman mean?",
+      "options": [
+        "She has lost the report.",
+        "She has read very little of the report.",
+        "She finished the report quickly.",
+        "She does not need to read the report."
+      ],
+      "answer": "B",
+      "pembahasan": "'Hardly' bermakna hampir tidak: ia baru membaca sedikit sekali.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a11.mp3",
+        "durationSec": 10,
+        "transcript": "(man) Have you finished reading the report for tomorrow's meeting?\n(woman) [[I've hardly had time to look at it.]]\n(narrator) What does the woman mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Detail",
+      "difficulty": 1,
+      "text": "Why was the seminar moved?",
+      "options": [
+        "The seminar was rescheduled.",
+        "The hall is too small.",
+        "Room 204 is closer.",
+        "The hall is being painted."
+      ],
+      "answer": "D",
+      "pembahasan": "Alasannya disebut langsung: aula sedang dicat ulang.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a12.mp3",
+        "durationSec": 11,
+        "transcript": "(woman) Is the seminar going to be held in the main hall?\n(man) No, it's been moved to room two oh four, [[because the hall is being repainted.]]\n(narrator) Why was the seminar moved?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Idiom",
+      "difficulty": 2,
+      "text": "What does the woman suggest?",
+      "options": [
+        "Taking the job in Jakarta",
+        "Asking for a higher salary",
+        "Resting before work on Monday",
+        "Thinking about the decision overnight"
+      ],
+      "answer": "D",
+      "pembahasan": "Idiom 'sleep on it' = memikirkan keputusan semalaman sebelum menjawab.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a13.mp3",
+        "durationSec": 13,
+        "transcript": "(man) I can't decide whether to take the job in Jakarta or stay here.\n(woman) [[Why don't you sleep on it?]] You don't have to answer until Monday.\n(narrator) What does the woman suggest?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Makna Tersirat",
+      "difficulty": 2,
+      "text": "What can be inferred about the man?",
+      "options": [
+        "He does not know Rina.",
+        "He was unaware that Rina had entered the contest.",
+        "He also won a prize.",
+        "He helped Rina write her essay."
+      ],
+      "answer": "B",
+      "pembahasan": "Ia tidak tahu Rina ikut lomba, sehingga kabar kemenangan itu mengejutkannya.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a14.mp3",
+        "durationSec": 10,
+        "transcript": "(woman) Did you hear that Rina won the national essay contest?\n(man) Really? [[I didn't even know she had entered.]]\n(narrator) What can be inferred about the man?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Pengandaian (Wish)",
+      "difficulty": 2,
+      "text": "What does the woman mean?",
+      "options": [
+        "The train tickets were too expensive.",
+        "They have already booked the tickets.",
+        "They should have reserved the tickets sooner.",
+        "She does not want to take the train."
+      ],
+      "answer": "C",
+      "pembahasan": "'I wish we had booked' = penyesalan: seharusnya mereka memesan lebih awal.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a15.mp3",
+        "durationSec": 9,
+        "transcript": "(man) It's a shame we couldn't get tickets for the train.\n(woman) [[I wish we had booked them earlier.]]\n(narrator) What does the woman mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Makna Tersirat",
+      "difficulty": 1,
+      "text": "What does the man imply?",
+      "options": [
+        "He needs help carrying the boxes.",
+        "He lives on the fourth floor.",
+        "The boxes are empty.",
+        "He has already moved the boxes."
+      ],
+      "answer": "A",
+      "pembahasan": "'Too heavy … alone' menyiratkan ia butuh bantuan.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a16.mp3",
+        "durationSec": 10,
+        "transcript": "(woman) Are you going to carry all those boxes up to the fourth floor?\n(man) [[They're too heavy for me to manage alone.]]\n(narrator) What does the man imply?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Saran (Suggestion)",
+      "difficulty": 1,
+      "text": "What does the woman advise the man to do?",
+      "options": [
+        "Turn off his laptop",
+        "Buy a new laptop",
+        "Save copies of his files",
+        "Ignore the noise"
+      ],
+      "answer": "C",
+      "pembahasan": "'You'd better back up your files' = sebaiknya menyalin cadangan berkas.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a17.mp3",
+        "durationSec": 13,
+        "transcript": "(man) My laptop has been making a strange noise since yesterday.\n(woman) [[You'd better back up your files before it stops working.]]\n(narrator) What does the woman advise the man to do?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Tindakan Berikutnya",
+      "difficulty": 1,
+      "text": "What will the woman probably do?",
+      "options": [
+        "Take a different bus",
+        "Ask another driver",
+        "Wait for this bus to return",
+        "Walk to the airport"
+      ],
+      "answer": "A",
+      "pembahasan": "Bus ini tidak ke bandara; ia perlu naik bus nomor 12 di seberang jalan.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a18.mp3",
+        "durationSec": 13,
+        "transcript": "(woman) Excuse me, does this bus go to the airport?\n(man) [[No, you need bus number twelve. Its stop is just across the street.]]\n(narrator) What will the woman probably do?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Makna Tersirat",
+      "difficulty": 1,
+      "text": "What does the woman mean?",
+      "options": [
+        "She minds the noise outside.",
+        "The man may open the window.",
+        "She would prefer the window closed.",
+        "She feels cold."
+      ],
+      "answer": "B",
+      "pembahasan": "Jawaban 'Not at all' untuk 'Do you mind …?' berarti mengizinkan.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a19.mp3",
+        "durationSec": 9,
+        "transcript": "(man) Do you mind if I open the window?\n(woman) [[Not at all.]] It's quite warm in here.\n(narrator) What does the woman mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Persetujuan (So/Neither)",
+      "difficulty": 2,
+      "text": "What does the man mean?",
+      "options": [
+        "He did not take the final exam.",
+        "He failed the final exam.",
+        "The exam was not as hard as they expected.",
+        "The midterm was easier than the final."
+      ],
+      "answer": "C",
+      "pembahasan": "'So did I' = ia juga mengira sulit, tetapi ternyata lebih mudah.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a20.mp3",
+        "durationSec": 11,
+        "transcript": "(woman) I thought the final exam would be really difficult.\n(man) So did I, but [[it turned out to be easier than the midterm.]]\n(narrator) What does the man mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Idiom",
+      "difficulty": 2,
+      "text": "What does the woman mean?",
+      "options": [
+        "She is worried about the weather.",
+        "She just returned from a trip.",
+        "She feels slightly ill.",
+        "She is tired of her job."
+      ],
+      "answer": "C",
+      "pembahasan": "Idiom 'under the weather' = kurang enak badan.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a21.mp3",
+        "durationSec": 9,
+        "transcript": "(man) You don't look like yourself today.\n(woman) [[I'm a bit under the weather.]] I think I caught a cold.\n(narrator) What does the woman mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Pasif",
+      "difficulty": 2,
+      "text": "What does the man mean?",
+      "options": [
+        "The library is not open yet.",
+        "The library opened last week.",
+        "The books were delivered yesterday.",
+        "The library will not receive more books."
+      ],
+      "answer": "A",
+      "pembahasan": "'It will be (opened)' = belum dibuka; menunggu kiriman buku terakhir.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a22.mp3",
+        "durationSec": 11,
+        "transcript": "(woman) Has the new library been opened to the public yet?\n(man) [[It will be, once the last shipment of books has been delivered.]]\n(narrator) What does the man mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Makna Tersirat",
+      "difficulty": 2,
+      "text": "What does the woman imply?",
+      "options": [
+        "She drove the man to the interview.",
+        "The man's phone was broken.",
+        "The interview was canceled.",
+        "The man should have used his phone's map."
+      ],
+      "answer": "D",
+      "pembahasan": "'Could have used' = kritik halus: seharusnya ia memakai peta di ponselnya.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a23.mp3",
+        "durationSec": 11,
+        "transcript": "(man) I took the wrong exit and was forty minutes late for the interview.\n(woman) [[You could have used the map on your phone.]]\n(narrator) What does the woman imply?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Hitungan",
+      "difficulty": 2,
+      "text": "When does registration open?",
+      "options": [
+        "At nine",
+        "At eight",
+        "At eight thirty",
+        "At nine thirty"
+      ],
+      "answer": "C",
+      "pembahasan": "Pendaftaran dibuka setengah jam sebelum pukul 9.00, yaitu 8.30.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a24.mp3",
+        "durationSec": 10,
+        "transcript": "(woman) What time does the workshop start?\n(man) At nine, but [[registration opens half an hour earlier.]]\n(narrator) When does registration open?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Idiom",
+      "difficulty": 1,
+      "text": "What does the woman mean?",
+      "options": [
+        "She wants to join the cleanup.",
+        "She has already cleaned the beach.",
+        "She will count the volunteers.",
+        "She cannot come on Saturday."
+      ],
+      "answer": "A",
+      "pembahasan": "Idiom 'count me in' = ikutkan saya.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a25.mp3",
+        "durationSec": 9,
+        "transcript": "(man) We're organizing a beach cleanup on Saturday morning.\n(woman) [[Count me in!]]\n(narrator) What does the woman mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Negatif Ganda",
+      "difficulty": 3,
+      "text": "What does the man mean?",
+      "options": [
+        "The museum had a normal number of visitors.",
+        "The museum was closed.",
+        "There were no visitors at all.",
+        "The museum was extremely crowded."
+      ],
+      "answer": "A",
+      "pembahasan": "'Not unusually busy' = keramaian biasa saja, tidak lebih dari normal.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a26.mp3",
+        "durationSec": 8,
+        "transcript": "(woman) Was the museum crowded when you visited?\n(man) [[It wasn't unusually busy.]]\n(narrator) What does the man mean?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Hubungan Pembicara",
+      "difficulty": 1,
+      "text": "What is the probable relationship between the speakers?",
+      "options": [
+        "Waiter and customer",
+        "Teacher and student",
+        "Pharmacist and supplier",
+        "Doctor and patient"
+      ],
+      "answer": "D",
+      "pembahasan": "Resep, dosis obat, dan sapaan 'doctor' → dokter dan pasien.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a27.mp3",
+        "durationSec": 15,
+        "transcript": "(man) Take this prescription to the pharmacy, and take one tablet twice a day after meals.\n(woman) [[Thank you, doctor.]] Should I come back next week?\n(narrator) What is the probable relationship between the speakers?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Saran (Suggestion)",
+      "difficulty": 1,
+      "text": "What does the man suggest?",
+      "options": [
+        "Taking the test later",
+        "Moving closer to work",
+        "Joining an English club",
+        "Listening to podcasts while commuting"
+      ],
+      "answer": "D",
+      "pembahasan": "Pertanyaan 'Have you tried …?' berfungsi sebagai saran.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a28.mp3",
+        "durationSec": 11,
+        "transcript": "(woman) I need to improve my English listening before the test.\n(man) [[Have you tried listening to English podcasts on your way to work?]]\n(narrator) What does the man suggest?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Makna Tersirat",
+      "difficulty": 1,
+      "text": "What can be inferred about the woman?",
+      "options": [
+        "She is still searching for an apartment.",
+        "She has found a place to live.",
+        "She lives far from campus.",
+        "She is moving out of the city."
+      ],
+      "answer": "B",
+      "pembahasan": "Ia sudah menemukan apartemen dekat kampus.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a29.mp3",
+        "durationSec": 10,
+        "transcript": "(man) Are you still looking for an apartment?\n(woman) [[No, I finally found one close to campus.]]\n(narrator) What can be inferred about the woman?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part A · Detail",
+      "difficulty": 1,
+      "text": "Why does the man take the toll road?",
+      "options": [
+        "It is more scenic.",
+        "It is closer to his home.",
+        "It is cheaper.",
+        "It is much faster."
+      ],
+      "answer": "D",
+      "pembahasan": "Jalan tol lebih mahal tetapi menghemat hampir satu jam.",
+      "audio": {
+        "src": "/audio/toefl/itp1/a30.mp3",
+        "durationSec": 14,
+        "transcript": "(woman) Which route do you take to the office, the toll road or the city streets?\n(man) The toll road costs more, but [[it saves me nearly an hour.]]\n(narrator) Why does the man take the toll road?"
+      }
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part B · Topik",
+      "difficulty": 1,
+      "text": "What are the speakers mainly discussing?",
+      "options": [
+        "A lecture by Doctor Santoso",
+        "The price of textbooks",
+        "A research paper on online databases",
+        "A job at the campus library"
+      ],
+      "answer": "D",
+      "pembahasan": "Seluruh percakapan membahas lowongan asisten mahasiswa di perpustakaan kampus.",
+      "passageId": "l-b1"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part B · Detail",
+      "difficulty": 2,
+      "text": "Why is the man hesitant to apply?",
+      "options": [
+        "He dislikes working on weekends.",
+        "He has never used the library.",
+        "He worries the job will take time from his studies.",
+        "He does not need extra money."
+      ],
+      "answer": "C",
+      "pembahasan": "Ia khawatir pekerjaan itu menyita waktu belajarnya.",
+      "passageId": "l-b1"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part B · Detail",
+      "difficulty": 2,
+      "text": "According to the woman, what can assistants do during quiet periods?",
+      "options": [
+        "Leave work early",
+        "Use the computers for games",
+        "Read their own materials",
+        "Order new books"
+      ],
+      "answer": "C",
+      "pembahasan": "Saat sepi, asisten boleh membaca bacaannya sendiri di meja.",
+      "passageId": "l-b1"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part B · Inferensi",
+      "difficulty": 2,
+      "text": "What will the man probably do next?",
+      "options": [
+        "Call the woman on Friday",
+        "Visit the library this evening",
+        "Ask a lecturer for a recommendation",
+        "Submit his application today"
+      ],
+      "answer": "C",
+      "pembahasan": "Ia berkata akan meminta rekomendasi kepada Doctor Santoso hari ini.",
+      "passageId": "l-b1"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part B · Topik",
+      "difficulty": 1,
+      "text": "What is the conversation mainly about?",
+      "options": [
+        "A neighborhood program that pays residents for recyclable waste",
+        "The problem of litter in city parks",
+        "A new bank that offers student loans",
+        "How to build park benches"
+      ],
+      "answer": "A",
+      "pembahasan": "Percakapan membahas bank sampah yang menghargai sampah daur ulang warga.",
+      "passageId": "l-b2"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part B · Detail",
+      "difficulty": 2,
+      "text": "How much did the woman earn last month?",
+      "options": [
+        "About forty thousand rupiah",
+        "About four hundred thousand rupiah",
+        "About fourteen thousand rupiah",
+        "About four thousand rupiah"
+      ],
+      "answer": "A",
+      "pembahasan": "'Forty thousand' (40.000). Hati-hati dengan bunyi mirip 'fourteen'.",
+      "passageId": "l-b2"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part B · Detail",
+      "difficulty": 1,
+      "text": "What must residents do before their items are accepted?",
+      "options": [
+        "Weigh them at home",
+        "Wash and sort them",
+        "Sell them to a company",
+        "Put them in a savings book"
+      ],
+      "answer": "B",
+      "pembahasan": "Semua barang harus dicuci dan dipilah sebelum diterima.",
+      "passageId": "l-b2"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part B · Inferensi",
+      "difficulty": 2,
+      "text": "What does the man imply about his own street?",
+      "options": [
+        "It does not have a waste bank.",
+        "It has a larger waste bank.",
+        "Its residents pay school fees with their savings.",
+        "His neighbors already recycle."
+      ],
+      "answer": "A",
+      "pembahasan": "Ia berkata di jalannya belum ada program seperti itu.",
+      "passageId": "l-b2"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part C · Topik",
+      "difficulty": 1,
+      "text": "What is the main topic of the talk?",
+      "options": [
+        "The structure of the earth's core",
+        "Why sea turtles lay eggs on beaches",
+        "How to build an aquarium",
+        "How sea turtles navigate"
+      ],
+      "answer": "D",
+      "pembahasan": "Kuliah membahas cara penyu menemukan jalan melintasi samudra.",
+      "passageId": "l-c1"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part C · Detail",
+      "difficulty": 1,
+      "text": "According to the speaker, where do female sea turtles usually lay their eggs?",
+      "options": [
+        "On the nearest island",
+        "On the beach where they hatched",
+        "On beaches chosen by other turtles",
+        "In shallow coral reefs"
+      ],
+      "answer": "B",
+      "pembahasan": "Penyu betina kembali ke pantai tempat mereka sendiri menetas.",
+      "passageId": "l-c1"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part C · Detail",
+      "difficulty": 2,
+      "text": "What did the experiment with hatchlings show?",
+      "options": [
+        "Turtles cannot swim in tanks.",
+        "Turtles prefer warm water.",
+        "Turtles respond to changes in magnetic conditions.",
+        "Turtles follow the light of the moon."
+      ],
+      "answer": "C",
+      "pembahasan": "Tukik berubah arah saat kondisi magnetik di kolam diubah.",
+      "passageId": "l-c1"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part C · Inferensi",
+      "difficulty": 1,
+      "text": "What will the class probably discuss next time?",
+      "options": [
+        "The life span of sea turtles",
+        "How to raise turtles at home",
+        "Efforts to protect nesting beaches",
+        "Magnetic fields on other planets"
+      ],
+      "answer": "C",
+      "pembahasan": "Dosen menyebut kelas berikutnya membahas upaya melindungi lokasi bertelur.",
+      "passageId": "l-c1"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part C · Topik",
+      "difficulty": 1,
+      "text": "What is the main purpose of the talk?",
+      "options": [
+        "To discuss the history of Jakarta's name",
+        "To compare trade routes in Southeast Asia",
+        "To describe the grammar of Javanese",
+        "To explain how Indonesian became the national language"
+      ],
+      "answer": "D",
+      "pembahasan": "Pembicara menjelaskan mengapa bahasa Indonesia dipilih sebagai bahasa nasional.",
+      "passageId": "l-c2"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part C · Detail",
+      "difficulty": 2,
+      "text": "When was the Youth Pledge made?",
+      "options": [
+        "In 1982",
+        "In 1918",
+        "In 1928",
+        "In 1945"
+      ],
+      "answer": "C",
+      "pembahasan": "'Nineteen twenty-eight' = 1928. Tahun 1945 adalah tahun UUD, bukan Sumpah Pemuda.",
+      "passageId": "l-c2"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part C · Detail",
+      "difficulty": 2,
+      "text": "According to the speaker, why was Malay a practical choice?",
+      "options": [
+        "It was spoken only in Batavia.",
+        "It had the most native speakers.",
+        "It was already widely understood as a language of trade.",
+        "It was the language of the colonial government."
+      ],
+      "answer": "C",
+      "pembahasan": "Bahasa Melayu sudah berabad-abad menjadi bahasa dagang di pelabuhan sehingga dipahami banyak kelompok.",
+      "passageId": "l-c2"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part C · Inferensi",
+      "difficulty": 3,
+      "text": "What does the speaker imply about choosing Javanese?",
+      "options": [
+        "It was easier to learn than Malay.",
+        "It was required by the Constitution.",
+        "It might have favored one ethnic group.",
+        "It was the delegates' first choice."
+      ],
+      "answer": "C",
+      "pembahasan": "Memilih Melayu berarti tidak ada satu suku yang tampak mendominasi; memilih Jawa bisa terkesan mengutamakan satu suku.",
+      "passageId": "l-c2"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part C · Topik",
+      "difficulty": 1,
+      "text": "What is the main purpose of the talk?",
+      "options": [
+        "To introduce a new lecturer",
+        "To teach students how to edit papers",
+        "To announce a writing competition",
+        "To explain the services of the Writing Center"
+      ],
+      "answer": "D",
+      "pembahasan": "Pembicara menjelaskan layanan Writing Center kepada mahasiswa baru.",
+      "passageId": "l-c3"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part C · Detail",
+      "difficulty": 2,
+      "text": "According to the speaker, what will tutors NOT do?",
+      "options": [
+        "Correct students' papers for them",
+        "Help students organize their ideas",
+        "Discuss assignment instructions",
+        "Meet students for forty-five minutes"
+      ],
+      "answer": "A",
+      "pembahasan": "Tutor tidak mengoreksi tulisan untuk mahasiswa; mereka membantu mahasiswa memperbaikinya sendiri.",
+      "passageId": "l-c3"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part C · Detail",
+      "difficulty": 1,
+      "text": "How many sessions can a student book per week?",
+      "options": [
+        "One",
+        "Four",
+        "Two",
+        "Three"
+      ],
+      "answer": "C",
+      "pembahasan": "'Up to two sessions per week'.",
+      "passageId": "l-c3"
+    },
+    {
+      "packageId": "bank-toefl-bappenas-05",
+      "subject": "Listening Comprehension",
+      "subtopic": "Part C · Detail",
+      "difficulty": 2,
+      "text": "According to the speaker, when are sessions most useful?",
+      "options": [
+        "On the first day of the semester",
+        "A week or more before the deadline",
+        "The night before the deadline",
+        "After the paper has been graded"
+      ],
+      "answer": "B",
+      "pembahasan": "Sesi paling berguna seminggu atau lebih sebelum tenggat.",
+      "passageId": "l-c3"
     }
   ]
 }

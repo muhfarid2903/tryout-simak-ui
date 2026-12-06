@@ -13,7 +13,7 @@ test("bank Bappenas: semua soal lolos validator & jumlahnya sesuai", () => {
   banks.forEach(b => assert.deepEqual(b.issues, [], b.file));
   const by = (prog) => content.questions.filter(q => content.packages.find(p => p.id === q.packageId).program === prog).length;
   assert.equal(by("TPA Bappenas"), 90);
-  assert.equal(by("TOEFL Bappenas"), 270);
+  assert.equal(by("TOEFL Bappenas"), 320);
   content.questions.forEach(q => assert.ok(!/\bJawaban\s*:/.test(q.pembahasan), q.text));
 });
 
@@ -146,16 +146,16 @@ test("daftar tryout: label tombol ringkas tanpa nama ruangan & jumlah soal ganda
   assert.ok(!/Paket Latihan/.test(text) && text.split("\n").length <= 2, text);
 });
 
-test("Simulasi ITP 1: format penuh ITP (Structure 15 + WE 25 / 25 mnt, Reading 5 bacaan × 10 / 55 mnt)", () => {
+test("Simulasi ITP 1: format penuh ITP (Listening 50/35, Structure 15 + WE 25 / 25 mnt, Reading 5 × 10 / 55 mnt)", () => {
   const L = new Learner(content, {}, clock);
   const pkg = content.packages.find(p => p.id === "bank-toefl-bappenas-05");
   const secs = L.examSections(pkg);
   assert.deepEqual(secs.map(s => [s.subject, s.qs.length, s.minutes]),
-    [["Structure & Written Expression", 40, 25], ["Reading Comprehension", 50, 55]]);
+    [["Listening Comprehension", 50, 35], ["Structure & Written Expression", 40, 25], ["Reading Comprehension", 50, 55]]);
   const qs = L.questionsOf(pkg.id);
   assert.equal(qs.filter(q => q.subtopic.startsWith("Structure ·")).length, 15);
   assert.equal(qs.filter(q => q.subtopic.startsWith("Written Expression ·")).length, 25);
-  const per = {}; qs.filter(q => q.passageId).forEach(q => { per[q.passageId] = (per[q.passageId] || 0) + 1; });
+  const per = {}; qs.filter(q => q.passageId && q.subject === "Reading Comprehension").forEach(q => { per[q.passageId] = (per[q.passageId] || 0) + 1; });
   assert.deepEqual(Object.values(per), [10, 10, 10, 10, 10]);
   // tipe Reading yang sebelumnya belum ada
   ["Definition (Structural Clue)", "Transition (Paragraph Following)", "Vocabulary (Word Parts)", "Author's Attitude"]
@@ -166,6 +166,31 @@ test("Simulasi ITP 1: format penuh ITP (Structure 15 + WE 25 / 25 mnt, Reading 5
     const line = pkg.passages.find(p => p.id === q.passageId).text.split("\n")[Number(n) - 1];
     assert.equal((line.match(new RegExp(`\\b${w}\\b`, "gi")) || []).length, 1, `${w} @ ${n}: ${line}`);
   });
+});
+
+test("Listening Simulasi ITP 1: Part A/B/C, audio ada di public/, id soal lama tidak bergeser", async () => {
+  const { existsSync } = await import("node:fs");
+  const pkg = content.packages.find(p => p.id === "bank-toefl-bappenas-05");
+  const qs = content.questions.filter(q => q.packageId === pkg.id);
+  const lc = qs.filter(q => q.subject === "Listening Comprehension");
+  assert.equal(lc.filter(q => q.subtopic.startsWith("Part A")).length, 30);
+  assert.equal(lc.filter(q => q.subtopic.startsWith("Part B")).length, 8);
+  assert.equal(lc.filter(q => q.subtopic.startsWith("Part C")).length, 12);
+  // soal Listening di akhir berkas → id q091–q140; 90 soal lama tetap q001–q090
+  assert.deepEqual(lc.map(q => q.id), Array.from({ length: 50 }, (_, i) => `${pkg.id}-q${String(91 + i).padStart(3, "0")}`));
+  assert.equal(qs[0].id, `${pkg.id}-q001`); assert.equal(qs[0].subject, "Structure & Written Expression");
+  const L = new Learner(content, {}, clock);
+  lc.forEach(q => {
+    const au = L.audioOf(q);
+    assert.ok(au && /^\/audio\/toefl\/itp1\/[a-z0-9]+\.mp3$/.test(au.src), q.text);
+    assert.ok(existsSync(new URL(`../public${au.src}`, import.meta.url)), au.src);
+    assert.ok(au.durationSec > 3 && au.transcript.includes("[["), au.src);
+  });
+  // bacaan ber-audio (Part B/C) tidak dikirim sebagai teks bacaan; skor total ITP kini lengkap
+  const exam = L.buildExam(pkg);
+  exam.sections.forEach(s => { s.answers = s.qids.map((id, i) => s.orders[i].indexOf(L.byId.get(id).answer)); });
+  const r = L.examResult(exam);
+  assert.equal(r.scaled.total, 677);
 });
 
 test("semua soal Structure & WE TOEFL berlabel skill (statistik kelemahan per skill)", () => {

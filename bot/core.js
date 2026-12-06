@@ -33,6 +33,13 @@ export const ACHIEVEMENTS = [
   { id: "persistent",      icon: "🔥", name: "Gigih" },
   { id: "marathon",        icon: "🏃", name: "Maraton" },
 ];
+// Urutan sesi: pkg.sectionOrder (opsional) bila ada, selain itu urutan kemunculan soal. Setara di app.js.
+export function sortSections(order, pref) {
+  if (!Array.isArray(pref) || !pref.length) return order;
+  const rank = (s) => { const i = pref.indexOf(s); return i < 0 ? pref.length : i; };
+  const pos = new Map(order.map((s, i) => [s, i]));
+  return order.sort((a, b) => rank(a) - rank(b) || pos.get(a) - pos.get(b));
+}
 export function programOf(p) { return (p && p.program) ? p.program : PROGRAM_OTHER; }
 
 export function shuffle(arr) {
@@ -290,6 +297,7 @@ export class Learner {
     if (pkg.mode === "sections") {
       const order = [], map = {};
       qs.forEach(q => { const s = q.subject || "Lainnya"; if (!map[s]) { map[s] = []; order.push(s); } map[s].push(q); });
+      sortSections(order, pkg.sectionOrder);
       const mins = pkg.sectionMinutes || {};
       return order.map(s => ({ subject: s, minutes: Number(mins[s]) || DEFAULT_SECTION_MIN, qs: map[s] }));
     }
