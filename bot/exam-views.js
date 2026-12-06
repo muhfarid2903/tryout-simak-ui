@@ -92,7 +92,7 @@ export function tryoutIntroView(L, pkg, idx) {
   const title = shortPkgName(pkg, programOf(pkg)).split(" · ")[0];
   const lines = [`📝 <b>${esc(title)}</b> · ${roomLabel(programOf(pkg))}`,
     `${total} soal · ${mins} menit`];
-  if (sectioned) secs.forEach((s, i) => lines.push(`${i + 1}) ${esc(s.subject)} — ${s.qs.length} soal · ${s.minutes} mnt`));
+  if (sectioned) secs.forEach((s, i) => lines.push(`${i + 1}) ${esc(s.subject)} — ${s.qs.length} soal · ${TSRules.fmtMin(s.minutes)} mnt`));
   lines.push("",
     `• Nilai: ${scoringText(L.scoringFor(pkg))}.`,
     sectioned ? "• Tiap sesi berwaktu sendiri; tidak bisa kembali ke sesi sebelumnya." : "• Satu waktu untuk seluruh soal.",
@@ -193,7 +193,7 @@ export function examConfirmView(exam, { now = Date.now(), clock, fromCommand = f
     return {
       text: `${examHeader(exam, now, clock)}\n\n⏭ <b>Selesaikan sesi ini?</b>\n${esc(sec.subject)}: ${t.answered} dijawab, ${t.empty} kosong, ${t.flagged} ragu.` +
         emptyAdvice(t.empty, exam.scoring) +
-        `\nSetelah lanjut ke <b>${esc(next.subject)}</b> (${next.qids.length} soal, ${next.minutes} menit), kamu tidak bisa kembali. Sisa waktu sesi ini hangus.`,
+        `\nSetelah lanjut ke <b>${esc(next.subject)}</b> (${next.qids.length} soal, ${TSRules.fmtMin(next.minutes)} menit), kamu tidak bisa kembali. Sisa waktu sesi ini hangus.`,
       reply_markup: kb([[btn("Ya, lanjut sesi berikutnya", `${base}:S:${exam.si}`)], review, [btn("« Kembali ke soal", `${base}:j:${exam.si}:${exam.qi}`)]]),
     };
   }
