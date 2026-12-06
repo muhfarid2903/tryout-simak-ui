@@ -36,6 +36,22 @@ function totalTally(exam) {
 const isSectioned = (exam) => exam.mode === "sections" && exam.sections.length > 1;
 
 /* ---------- Daftar paket ---------- */
+// Nama paket ringkas untuk daftar di dalam ruangan: buang awalan nama ruangan ("TOEFL Bappenas — ")
+// dan jumlah soal di dalam kurung (sudah ditampilkan terpisah).
+// "TOEFL Bappenas — Paket Latihan 3 (Structure & Reading, 60 soal)" → "Paket Latihan 3 · Structure & Reading"
+export function shortPkgName(pkg, program) {
+  let name = String((pkg && pkg.name) || "Paket").trim();
+  if (program && name.toLowerCase().startsWith(program.toLowerCase())) {
+    const rest = name.slice(program.length).replace(/^\s*[—–\-:·|]\s*/, "");
+    if (rest && rest !== name.slice(program.length)) name = rest;
+  }
+  name = name.replace(/\s*\(([^()]*)\)\s*$/, (_, inner) => {
+    const kept = inner.split(",").map(x => x.trim()).filter(x => x && !/^\d+\s*soal$/i.test(x)).join(", ");
+    return kept ? ` · ${kept}` : "";
+  });
+  return name || "Paket";
+}
+
 export function tryoutListView(L, { active = null, now = Date.now() } = {}) {
   const list = L.examPackages();
   const lines = [`📝 <b>Tryout berwaktu</b> · ${roomLabel(L.program)}`];
@@ -55,14 +71,14 @@ export function tryoutListView(L, { active = null, now = Date.now() } = {}) {
     const mins = L.examSections(pkg).reduce((a, s) => a + s.minutes, 0);
     const rec = L.p.records[pkg.id];
     const best = rec && rec.best ? ` · terbaik ${rec.best.pct}%` : "";
-    lines.push(`${i + 1}. <b>${esc(pkg.name || "Paket")}</b>\n    ${count} soal · ${mins} menit${best}`);
+    lines.push(`${i + 1}. <b>${esc(shortPkgName(pkg, L.program))}</b>\n    ${count} soal · ${mins} menit${best}`);
   });
   if (elsewhere) lines.push("", `Ada juga paket di ruangan lain: ${elsewhere} — ketuk 🏠 Ruangan.`);
   return {
     text: lines.join("\n"),
     reply_markup: kb([
       active ? [btn("▶️ Lanjutkan tryout", `x:${active.sid}:r`)] : null,
-      ...list.slice(0, 30).map(({ pkg, count }, i) => [btn(`${i + 1}. ${pkg.name || "Paket"} · ${count} soal`, `t:i:${i}`)]),
+      ...list.slice(0, 30).map(({ pkg, count }, i) => [btn(`${i + 1}. ${shortPkgName(pkg, L.program).split(" · ")[0]} · ${count} soal · ${L.examSections(pkg).reduce((a, s) => a + s.minutes, 0)} mnt`, `t:i:${i}`)]),
       [btn("🏠 Ruangan", "go:room"), btn("« Menu", "go:menu")],
     ]),
   };

@@ -129,6 +129,18 @@ test("bank TOEFL lanjutan: format mini-ITP (15 Structure + 25 Written Expression
   });
 });
 
+test("daftar tryout: label tombol ringkas tanpa nama ruangan & jumlah soal ganda", () => {
+  assert.equal(X.shortPkgName({ name: "TOEFL Bappenas — Paket Latihan 3 (Structure & Reading, 60 soal)" }, "TOEFL Bappenas"), "Paket Latihan 3 · Structure & Reading");
+  assert.equal(X.shortPkgName({ name: "TPA Bappenas — Paket Latihan 1 (45 soal)" }, "TPA Bappenas"), "Paket Latihan 1");
+  assert.equal(X.shortPkgName({ name: "SIMAK UI Pascasarjana TO 1" }, "SIMAK UI"), "SIMAK UI Pascasarjana TO 1"); // bukan awalan ruangan
+  assert.equal(X.shortPkgName({ name: "TOEFL Bappenas" }, "TOEFL Bappenas"), "TOEFL Bappenas");
+  const L = new Learner(content, {}, clock);
+  L.setProgram("TOEFL Bappenas");
+  const labels = X.tryoutListView(L).reply_markup.inline_keyboard.flat().map(b => b.text).filter(t => /^\d+\./.test(t));
+  assert.deepEqual(labels.slice(0, 2), ["1. Paket Latihan 1 · 30 soal · 24 mnt", "2. Paket Latihan 2 · 30 soal · 24 mnt"]);
+  labels.forEach(t => assert.ok(t.length <= 40, t));
+});
+
 test("format jam & rentang skala tetap sejalan dengan web", () => {
   assert.equal(X.fmtClock(61_000), "1:01");
   assert.equal(X.fmtClock(3_600_000 + 5_000), "1:00:05");
