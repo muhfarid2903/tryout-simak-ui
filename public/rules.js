@@ -213,12 +213,124 @@
   };
   function roomExam(prog) { return ROOM_EXAM[prog] || {}; }
 
+  /* ---------- Perkiraan skor ujian sungguhan (dipakai web & bot) ----------
+     Masukan: { exam: roomExam(prog) (scale/blueprint/scoring), scoring, history: riwayat tryout ruangan
+     [{date, pct, scaled, bySubject:{mapel:{correct,wrong,empty,total}}}], practice: {mapel:{correct,answered}},
+     target: skor target (skala ruangan, atau persen bila tanpa skala) }.
+     • Ruangan berskala (TPA 200–800, TOEFL ITP 310–677): diperkirakan PER BAGIAN — akurasi tiap bagian dari
+       tryout terbaru (bobot 1,5^i, terbaru paling berat), ditambah latihan bila data tryout bagian itu sedikit.
+       TOEFL: total hanya "lengkap" bila ketiga bagian pernah diukur; bagian yang belum ada diisi rata-rata
+       bagian lain dan ditandai `assumed` (jujur, bukan ditebak diam-diam).
+     • Ruangan tanpa skala (mis. SIMAK +4/−1): persen dari riwayat tryout (+ koreksi tren), jatuh ke latihan.
+     Rentang = interval Wilson 80% ditambah ±3 poin persen untuk selisih tingkat kesulitan tryout vs tes asli.
+     Semua estimasi internal — konversi resmi tidak dipublikasikan. */
+  const MOCK_MARGIN = 0.03;
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function scoreEstimate(opts) {
+    opts = opts || {};
+    const exam = opts.exam || {}, scale = exam.scale || null, blueprint = exam.blueprint || [];
+    const scoring = normScoring(opts.scoring || exam.scoring);
+    const hist = (opts.history || []).filter(h => h && h.bySubject).slice().sort((a, b) => a.date - b.date);
+    const practice = opts.practice || {};
+    const subjects = [];
+    const add = (s) => { if (s && !subjects.includes(s)) subjects.push(s); };
+    blueprint.forEach(b => add(b.subject));
+    if (scale && scale.type === "toefl-itp") Object.keys(scale.sections || {}).forEach(add);
+    hist.forEach(h => Object.keys(h.bySubject).forEach(add));
+    Object.keys(practice).forEach(s => { if (!blueprint.length || subjects.includes(s)) add(s); });
+
+    const recent = hist.slice(-6);
+    const sections = subjects.map(subject => {
+      let wc = 0, wt = 0, nT = 0;
+      recent.forEach((h, i) => {
+        const d = h.bySubject[subject]; if (!d || !d.total) return;
+        const w = Math.pow(1.5, i); wc += w * (d.correct || 0); wt += w * d.total; nT += d.total;
+      });
+      const pr = practice[subject] || { correct: 0, answered: 0 };
+      let p = nT ? wc / wt : null, n = nT, source = nT ? "tryout" : null;
+      if (pr.answered >= 5 && nT < 20) { // tryout bagian ini sedikit → tambah latihan (bobot ½)
+        const pp = pr.correct / pr.answered, wP = 0.5 * pr.answered;
+        p = nT ? (p * nT + pp * wP) / (nT + wP) : pp; n = nT + wP; source = nT ? "gabungan" : "latihan";
+      }
+      if (p == null) return { subject, acc: null, n: 0, source: null };
+      const w = wilson(p * n, n);
+      return { subject, p, acc: Math.round(p * 100), lo: clamp01(w.lo - MOCK_MARGIN), hi: clamp01(w.hi + MOCK_MARGIN),
+               n: Math.round(n), tryoutQ: nT, practiceQ: pr.answered || 0, source };
+    });
+    const have = sections.filter(x => x.p != null);
+    const attempts = hist.length;
+    const last = hist.length ? hist[hist.length - 1] : null;
+    const valueOf = (h) => (scale ? (h.scaled != null ? h.scaled : null) : h.pct);
+    const out = { scaleType: scale ? scale.type : null, range: scale ? scaleRange(scale) : [0, 100], unit: scale ? "" : "%",
+                  attempts, sections, last: last ? { date: last.date, pct: last.pct, value: valueOf(last), parts: scale ? (toScale(scale, last.bySubject) || {}).parts || {} : {} } : null,
+                  trend: hist.slice(-5).map(h => (scale ? (h.scaled != null ? h.scaled : null) : h.pct)), estimate: null };
+    if (!have.length) return out;
+
+    const N = have.reduce((a, x) => a + x.n, 0);
+    let est;
+    if (scale && scale.type === "toefl-itp") {
+      const secs = scale.sections || {}, names = Object.keys(secs), meanP = have.reduce((a, x) => a + x.p, 0) / have.length;
+      const meanLo = have.reduce((a, x) => a + x.lo, 0) / have.length, meanHi = have.reduce((a, x) => a + x.hi, 0) / have.length;
+      let v = 0, lo = 0, hi = 0; const parts = {}, missing = [];
+      names.forEach(nm => {
+        const [a, b] = secs[nm], x = sections.find(s => s.subject === nm && s.p != null);
+        if (x) { parts[nm] = Math.round(a + (b - a) * x.p); x.value = parts[nm]; x.valueLo = Math.round(a + (b - a) * x.lo); x.valueHi = Math.round(a + (b - a) * x.hi); }
+        else missing.push(nm);
+        v += a + (b - a) * (x ? x.p : meanP); lo += a + (b - a) * (x ? x.lo : meanLo); hi += a + (b - a) * (x ? x.hi : meanHi);
+      });
+      est = { value: Math.round(v * 10 / 3), lo: Math.round(lo * 10 / 3), hi: Math.round(hi * 10 / 3), parts, missing, complete: !missing.length };
+    } else if (scale) { // linear (TPA): bobot bagian = jumlah soal di blueprint
+      const wOf = (s) => { const b = blueprint.find(x => x.subject === s.subject); return b ? b.n : s.n; };
+      const W = have.reduce((a, x) => a + wOf(x), 0);
+      const avg = (k) => have.reduce((a, x) => a + wOf(x) * pctFromAccuracy(x[k], scoring), 0) / W;
+      const missing = blueprint.map(b => b.subject).filter(s => !have.some(x => x.subject === s));
+      est = { value: pctToScale(scale, avg("p")), lo: pctToScale(scale, avg("lo")), hi: pctToScale(scale, avg("hi")), parts: {}, missing, complete: !missing.length };
+    } else { // tanpa skala: persen dari riwayat tryout (algoritme lama web), jatuh ke latihan
+      const fromEx = (() => {
+        if (!hist.length) return null;
+        const r = hist.slice(-6); let ws = 0, vs = 0;
+        r.forEach((h, i) => { const w = Math.pow(1.5, i); ws += w; vs += w * h.pct; });
+        let pred = vs / ws;
+        if (hist.length >= 4) {
+          const last3 = hist.slice(-3).reduce((a, h) => a + h.pct, 0) / 3, prev = hist.slice(Math.max(0, hist.length - 6), hist.length - 3);
+          if (prev.length) { const pAvg = prev.reduce((a, h) => a + h.pct, 0) / prev.length; pred += Math.max(-5, Math.min(5, (last3 - pAvg) * 0.5)); }
+        }
+        pred = Math.max(0, Math.min(100, Math.round(pred)));
+        const mean = r.reduce((a, h) => a + h.pct, 0) / r.length, sd = Math.sqrt(r.reduce((a, h) => a + (h.pct - mean) ** 2, 0) / r.length);
+        const margin = Math.round(Math.max(4, sd) + (r.length < 3 ? 6 : r.length < 5 ? 3 : 0));
+        return { value: pred, lo: Math.max(0, pred - margin), hi: Math.min(100, pred + margin) };
+      })();
+      const fromPr = (() => {
+        let c = 0, a = 0; Object.values(practice).forEach(x => { c += x.correct || 0; a += x.answered || 0; });
+        if (a < 20) return null;
+        const w = wilson(c, a);
+        return { value: Math.round(pctFromAccuracy(c / a, scoring)), lo: Math.round(pctFromAccuracy(w.lo, scoring)), hi: Math.round(pctFromAccuracy(w.hi, scoring)), n: a };
+      })();
+      if (hist.length >= 2 || (fromEx && !fromPr)) est = fromEx;
+      else if (fromEx && fromPr) { const v = Math.round((fromEx.value + fromPr.value) / 2), m = Math.max(fromEx.hi - fromEx.value, fromPr.hi - fromPr.value); est = { value: v, lo: Math.max(0, v - m), hi: Math.min(100, v + m) }; }
+      else est = fromPr;
+      if (!est) return out;
+      est = Object.assign({ parts: {}, missing: [], complete: true }, est);
+    }
+    const exams = hist.length;
+    est.source = exams >= 2 ? "tryout" : exams === 1 ? "gabungan" : "latihan";
+    est.confidence = !exams ? "rendah" : (N >= 150 && exams >= 2) ? "tinggi" : N >= 60 ? "sedang" : "rendah";
+    est.pct = scale ? Math.round(scaleToPct(scale, est.value)) : est.value;
+    out.estimate = est;
+    if (opts.target != null && opts.target !== "") out.target = { value: Number(opts.target), gap: Number(opts.target) - est.value };
+    // Fokus hanya bila satu bagian jelas tertinggal (≥5 poin persen di bawah rata-rata bagian lain).
+    const cand = have.filter(x => x.n >= 5).sort((a, b) => a.p - b.p), weak = cand[0];
+    const others = cand.slice(1), avgOthers = others.length ? others.reduce((a, x) => a + x.p, 0) / others.length : null;
+    out.weakest = weak && avgOthers != null && avgOthers - weak.p >= 0.05 ? weak.subject : null;
+    return out;
+  }
+
   const TSRules = {
     ROOM_EXAM, roomExam,
     OPT_KEYS, DEFAULT_SCORING, normScoring, scoreOf, maxScoreOf, hasPenalty, pctFromAccuracy, wilson,
     scaleRange, pctToScale, scaleToPct, toScale,
     hasFixedOrderOptions, shouldShuffle, stripAnswerLetter,
-    numericValue, validateQuestion, paceTargetSec,
+    numericValue, validateQuestion, paceTargetSec, scoreEstimate,
   };
   globalThis.TSRules = TSRules;
 })();
